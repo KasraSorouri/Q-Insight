@@ -1,0 +1,39 @@
+export const isString = (text: unknown): text is string => {
+  return typeof text === 'string' || text instanceof String;
+};
+
+export const isBoolean = (value: unknown): value is boolean => {
+  return typeof value === 'boolean';
+};
+
+export const isNumber = (value: unknown): value is number => {
+  return typeof value === 'number';
+};
+
+export const stringLengthCheck = (text: string, length: number, subject: string): boolean => {
+  if (text.length < length) {
+    throw new Error(`${subject} is too short, minimum length is ${length}.`);
+  }
+  return true;
+};
+
+export const parseDate = (date: unknown): Date => {
+  if (!isString(date) || !date) {
+    throw new Error('Incorrect or missing date!');
+  }
+  return new Date(date);
+};
+
+export const parseBoolean = (value: unknown): boolean => {
+  if (!isBoolean(value)) {
+    throw new Error('Incorrect or missing data - parseBoolean !');
+  }
+  return value;
+};
+
+export const parseId = (id: unknown): number => {
+  if (!isNumber(id)) {
+    throw new Error('Incorrect or missing data - parseId !');
+  }
+  return id;
+};

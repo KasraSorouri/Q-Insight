@@ -1,0 +1,205 @@
+import {
+  Rework,
+  Product,
+  Station,
+  ReworkQuery,
+  RwDismantledMaterials,
+  NokCode,
+  RecipeBoms,
+  Material,
+  Recipe,
+} from '../../../models';
+import { NewRwDismantledMaterialData, RwDismantledMaterialData } from '../types';
+import { reworkDataProcessor } from '../utils/reworkDataProcessor';
+
+// Define Rework query
+const query: ReworkQuery = {
+  attributes: { exclude: [] },
+  include: [
+    {
+      model: Product,
+      as: 'product',
+      attributes: ['id', 'productName', 'productCode'],
+    },
+    {
+      model: Station,
+      as: 'station',
+      attributes: ['id', 'stationName', 'stationCode'],
+    },
+    {
+      model: NokCode,
+      as: 'nokCode',
+      attributes: ['id', 'nokCode'],
+    },
+    {
+      model: RwDismantledMaterials,
+      as: 'rwDismantledMaterials',
+      attributes: ['id', 'dismantledQty', 'note', 'mandatoryRemove'],
+
+      include: [
+        {
+          model: RecipeBoms,
+          as: 'recipeBom',
+          attributes: ['id', 'qty', 'reusable'],
+          include: [
+            {
+              model: Material,
+              as: 'material',
+              attributes: ['id', 'itemShortName', 'itemLongName', 'itemCode', 'price', 'unit', 'traceable', 'active'],
+            },
+            {
+              model: Recipe,
+              as: 'recipe',
+              attributes: ['recipeCode'],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+// Get all Reworks
+const getAllReworks = async (): Promise<Rework[]> => {
+  try {
+    const reworks = await Rework.findAll(query);
+
+    return reworks;
+  } catch (err: unknown) {
+    let errorMessage = '';
+    if (err instanceof Error) {
+      errorMessage += ' Error: ' + err.message;
+    }
+    throw new Error(errorMessage);
+  }
+};
+
+// Get a Rework based on ID
+const getRework = async (id: number): Promise<Rework> => {
+  const rework = await Rework.findByPk(id, query);
+
+  if (!rework) {
+    throw new Error('the rework not found');
+  }
+  return rework;
+};
+
+// Get Reworks by product
+const getReworksByProduct = async (productId: number): Promise<Rework[]> => {
+  try {
+    const reworks = await Rework.findAll({
+      where: { productId },
+      ...query,
+    });
+
+    return reworks;
+  } catch (err: unknown) {
+    let errorMessage = '';
+    if (err instanceof Error) {
+      errorMessage += ' Error: ' + err.message;
+    }
+    throw new Error(errorMessage);
+  }
+};
+
+// Create a new Rework
+const createRework = async (reworkData: unknown): Promise<null> => {
+  // test data
+  const newReworkData = reworkDataProcessor(reworkData);
+
+  try {
+    const rework = await Rework.create(newReworkData);
+
+    if (rework.id && 'dismantledMaterials' in newReworkData && newReworkData.dismantledMaterials) {
+      await handleDismantledMaterials(rework.id, newReworkData.dismantledMaterials);
+    }
+  } catch (err: unknown) {
+    let errorMessage = '';
+    if (err instanceof Error) {
+      errorMessage += ' Error: ' + err.message;
+    }
+    throw new Error(errorMessage);
+  }
+
+  return null;
+};
+
+// Update an Rework
+const updateRework = async (id: number, reworkData: unknown): Promise<Rework> => {
+  // test data
+  const newReworkData = reworkDataProcessor(reworkData);
+
+  try {
+    const rework = await Rework.findByPk(id);
+    if (!rework) {
+      throw new Error('Rework not found!');
+    }
+    // check that the rework is deprecated before
+    const isDeprecated = rework.deprecatedDate;
+
+    if (!isDeprecated && newReworkData.deprecated) {
+      newReworkData.deprecatedDate = new Date();
+    }
+
+    const updatedRework = await rework.update(newReworkData);
+    await handleDismantledMaterials(id, newReworkData.dismantledMaterials || []);
+
+    return updatedRework;
+  } catch (err: unknown) {
+    let errorMessage = '';
+    if (err instanceof Error) {
+      errorMessage += ' Error: ' + err.message;
+    }
+    throw new Error(errorMessage);
+  }
+};
+
+const handleDismantledMaterials = async (
+  reworkId: number,
+  dismantledMaterialData: NewRwDismantledMaterialData[],
+): Promise<Rework> => {
+  const rework = await Rework.findByPk(reworkId);
+  if (rework) {
+    // delete previous rework Boms
+
+    // create new rework Boms
+    const dismantledMaterials: RwDismantledMaterialData[] = [];
+
+    for (const item of dismantledMaterialData) {
+      const dismantled = {
+        reworkId: rework.id,
+        recipeBomId: item.recipeBomId,
+        dismantledQty: item.dismantledQty,
+        note: item.note,
+        mandatoryRemove: item.mandatoryRemove,
+      };
+      await RwDismantledMaterials.create(dismantled);
+      dismantledMaterials.push(dismantled);
+    }
+    try {
+      const result = await Rework.findByPk(reworkId, query);
+
+      if (!result) {
+        throw new Error('Rework not found!');
+      }
+
+      return result;
+    } catch (err: unknown) {
+      let errorMessage = '';
+      if (err instanceof Error) {
+        errorMessage += ' Error: ' + err.message;
+      }
+      throw new Error(errorMessage);
+    }
+  } else {
+    throw new Error('Rework not found!');
+  }
+};
+
+export default {
+  getAllReworks,
+  getRework,
+  getReworksByProduct,
+  createRework,
+  updateRework,
+};

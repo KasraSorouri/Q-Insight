@@ -1,0 +1,20 @@
+### Node_Modules
+node_modules/
+
+### Environment Variables
+
+.env*
+
+### Logs
+logs
+*.log
+
+
+### Dist and build directories
+dist/
+build/
+
+
+### Backup files
+Backups/
+*.bak
