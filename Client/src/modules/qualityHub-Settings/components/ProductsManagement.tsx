@@ -17,61 +17,114 @@ const ProductsManagement = () => {
   const [showListForm, setShowListForm] = useState<ShowListForm>('NONE');
 
   return (
-    <Paper
-      sx={{ marginTop: 1, border: 'solid', borderRadius: 2, borderColor: '#1976d270', width: '99.7%' , height: '88vh', overflow: 'hidden' }}
+<Paper
+  sx={{
+    marginTop: 1,
+    border: 'solid',
+    borderRadius: 2,
+    borderColor: '#1976d270',
+    width: '99.7%',
+    height: '88vh',
+    overflow: 'hidden',
+    display: 'flex',
+    flexDirection: 'column',
+  }}
+>
+  {/* Header */}
+  <Box
+    display="flex"
+    justifyContent="space-between"
+    alignItems="center"
+    borderRadius={2}
+    bgcolor="#1976d270"
+    sx={{ flexShrink: 0 }}
+  >
+    <Grid
+      container
+      bgcolor="#1976d2d9"
+      color="white"
+      justifyContent="space-between"
+      alignItems="center"
+      flexDirection="row"
     >
-      <Box display="flex" justifyContent="space-between" alignItems="center" borderRadius={2} bgcolor={'#1976d270'}>
-        <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-          <Typography margin={1}>PRODUCT SETTINGS</Typography>
-          <Button onClick={() => navigate('/quality-setting')} variant="contained" sx={{ height: '39px' }}>
-            close
-          </Button>
-        </Grid>
-      </Box>
-      <Grid container display={'flex'} direction={'row'}>
-        <Grid
-          item
-          p={2}
-          width={'180x'}
-          bgcolor={'#E5E7E9'}
-          color={'white'}
-          flexDirection={'column'}
-          borderColor={'#1976d270'}
-          height={'100vh'}
-        >
-          <List>
-            <ListItem onClick={() => setShowListForm('PRODUCT_GRP')}>
-              <ListItemText primary="Product Groups" sx={{ color: 'black' }} />
-            </ListItem>
-            <Divider />
-            <ListItem onClick={() => setShowListForm('PRODUCT')}>
-              <ListItemText primary="Products" sx={{ color: 'black' }} />
-            </ListItem>
-            <Divider />
-            <ListItem onClick={() => setShowListForm('MATERIAL')}>
-              <ListItemText primary="Materials" sx={{ color: 'black' }} />
-            </ListItem>
-            <Divider />
-            <ListItem onClick={() => setShowListForm('RECIPE')}>
-              <ListItemText primary="Recipes" sx={{ color: 'black' }} />
-            </ListItem>
-            <Divider />
-            <ListItem onClick={() => setShowListForm('REWORK')}>
-              <ListItemText primary="Rework" sx={{ color: 'black' }} />
-            </ListItem>
-          </List>
-        </Grid>
-        <Grid item xs={10} p={2}>
-          <Box>
-            {showListForm === 'PRODUCT' && <Product />}
-            {showListForm === 'PRODUCT_GRP' && <ProductGrp />}
-            {showListForm === 'MATERIAL' && <Material />}
-            {showListForm === 'RECIPE' && <RecipeProductChoice />}
-            {showListForm === 'REWORK' && <Reworks />}
-          </Box>
-        </Grid>
-      </Grid>
-    </Paper>
+      <Typography margin={1}>PRODUCT SETTINGS</Typography>
+      <Button
+        onClick={() => navigate('/quality-setting')}
+        variant="contained"
+        sx={{ height: '39px', marginRight: 1 }}
+      >
+        close
+      </Button>
+    </Grid>
+  </Box>
+
+  {/* Body: Fixed Left Menu + Scrollable Full-Width Right Content */}
+  <Box
+    sx={{
+      display: 'flex',
+      flexDirection: 'row',
+      flex: 1,
+      minHeight: 0,
+      width: 'full',
+      overflow: 'hidden',
+    }}
+  >
+    {/* Fixed Left Sidebar */}
+    <Box
+      p={2}
+      sx={{
+        width: '180px',
+        flexShrink: 0,
+        bgcolor: '#E5E7E9',
+        height: '100%',
+        overflowY: 'auto',
+        borderRight: '1px solid #1976d270',
+      }}
+    >
+      <List disablePadding>
+        <ListItem button onClick={() => setShowListForm('PRODUCT_GRP')}>
+          <ListItemText primary="Product Groups" sx={{ color: 'black' }} />
+        </ListItem>
+        <Divider />
+        <ListItem button onClick={() => setShowListForm('PRODUCT')}>
+          <ListItemText primary="Products" sx={{ color: 'black' }} />
+        </ListItem>
+        <Divider />
+        <ListItem button onClick={() => setShowListForm('MATERIAL')}>
+          <ListItemText primary="Materials" sx={{ color: 'black' }} />
+        </ListItem>
+        <Divider />
+        <ListItem button onClick={() => setShowListForm('RECIPE')}>
+          <ListItemText primary="Recipes" sx={{ color: 'black' }} />
+        </ListItem>
+        <Divider />
+        <ListItem button onClick={() => setShowListForm('REWORK')}>
+          <ListItemText primary="Rework" sx={{ color: 'black' }} />
+        </ListItem>
+      </List>
+    </Box>
+
+    {/* Full-Width Scrollable Right Pane */}
+    <Box
+      p={2}
+      sx={{
+        flex: 1,
+        minWidth: 0,
+        height: '100%',
+        overflowY: 'auto',
+        overflowX: 'hidden',
+        boxSizing: 'border-box',
+        width: '98%',
+      }}
+    >
+      {showListForm === 'PRODUCT' && <Product />}
+      {showListForm === 'PRODUCT_GRP' && <ProductGrp />}
+      {showListForm === 'MATERIAL' && <Material />}
+      {showListForm === 'RECIPE' && <RecipeProductChoice />}
+      {showListForm === 'REWORK' && <Reworks />}
+    </Box>
+  </Box>
+</Paper>
   );
 };
 

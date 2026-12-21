@@ -161,7 +161,7 @@ const IqcManagement = () => {
         <Typography margin={1}>Iqcs Dismantle</Typography>
         <Typography margin={1}>{iqcList.length} Iqcs</Typography>
       </Grid>
-      <TableContainer sx={{ maxHeight: '300px', overflow: 'auto', marginLeft: 1, width: '99%' }}>
+      <TableContainer sx={{overflow: 'auto', marginLeft: 1, width: '99%' }}>
         <Table stickyHeader aria-label="sticky table" size="small" sx={{ tableLayout: 'auto' }}>
           <EnhancedTableHead
             order={order}
