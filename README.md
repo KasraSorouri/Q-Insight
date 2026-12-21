@@ -10,9 +10,9 @@
 
 ### Manufacturing Quality Management & Defect Cost Intelligence
 
-**One platform for capturing, investigating, managing, and analyzing non-conformities across the entire product lifecycle.**
+**One platform for capturing, investigating, managing, and analysing non-conformities across the entire product lifecycle.**
 
-**Q-Insight** (this repository) is  a manufacturing quality management and defect tracking platform developed by [CasraSoft](https://casrasoft.com). 
+**Q-Insight** is a manufacturing quality management and defect tracking platform developed by [CasraSoft](https://casrasoft.com). 
 It centralises non-conformity (NOK) management across the entire product lifecycle, connecting quality information from production lines, inspection checkpoints, testing equipment, laboratories, service centres, and after-sales operations.
 
 Beyond defect registration, Q-Insight connects root cause investigation, rework management, component inspection, supplier claims, and defect cost analysis in one traceable workflow.
@@ -75,7 +75,7 @@ Q-Insight is the operational source of truth for NOK data so teams can trace how
 
 | Area | Capability |
 | --- | --- |
-| **Capture anywhere** | Record NOKs from the production line, QC checkpoints, lab, or after-sales. Every defect is searchable and auditable. |
+| **Capture anywhere** | Record NOKs from production lines, QC checkpoints, laboratories, service centres, and after-sales operations. Every defect is searchable and traceable. |
 | **Investigation workspace** | Link defects to stations, machines, operators, materials, batches, RCA codes, and evidence (including images). |
 | **Rework orchestration** | Apply predefined rework procedures or author new ones; record dismantled part condition and reusability. |
 | **Parts lifecycle & claims** | Rework operators mark parts OK, scrapped, or sent to IQC. IQC records final disposition (OK, scrapped, or claimed) and claim amounts. |
@@ -104,17 +104,17 @@ Detection sources include:
 
 - **Laboratories:** Defects and non-conformities identified through laboratory testing and analysis.
 
-- **Service Centers:** Product issues discovered during maintenance, troubleshooting, and repair.
+- **Service Centres:** Product issues discovered during maintenance, troubleshooting, and repair.
 
 - **After-Sales Operations:**  Customer-reported problems, warranty cases, and field failures.
 
-Every NOK record is captured in a centralized quality database, regardless of its detection source, providing a consistent investigation and traceability process.
-![RegisterNOK](https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Screenshots/RegisterNOK2.png)
+Every NOK record is captured in a centralised quality database, regardless of its detection source, providing a consistent investigation and traceability process.
+![Q-Insight - Register New NOK](https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Screenshots/RegisterNOK2.png)
 
 
 ### 2. Root Cause Investigation
 
-A dedicated investigation workspace helps quality teams analyze defects and document their findings.
+A dedicated investigation workspace helps quality teams analyse defects and document their findings.
 
 - Associate defects with relevant production and product information.
 
@@ -126,11 +126,11 @@ A dedicated investigation workspace helps quality teams analyze defects and docu
 
 - Maintain an auditable investigation history.
 
-![AnalyseNOK](https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Screenshots/AnalyseNOK.png)
+![Q-Insight - NOK Analysis](https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Screenshots/AnalyseNOK.png)
 
 ### 3. Rework Orchestration
 
-Manage rework activities using standardized procedures and structured execution records.
+Manage rework activities using standardised procedures and structured execution records.
 
 - Select predefined rework procedures or create new ones.
 
@@ -141,7 +141,7 @@ Manage rework activities using standardized procedures and structured execution 
 - Track component reusability and replacement.
 
 - Maintain visibility of rework execution.
-![AnalyseNOK](https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Screenshots/ReworkInstruction.png)
+![Q-Insight - Rework Instructions](https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Screenshots/ReworkInstruction.png)
 
 
 ### 4. Parts Lifecycle & Incoming Quality Control (IQC)
@@ -172,7 +172,7 @@ Connect supplier-related quality issues with the original defect and component r
 
 - Maintain traceability between defects, components, and supplier-related costs.
 
-![AnalyseNOK](https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Screenshots/Claim_Management.png)
+![Q-Insight - Supplier Claim Management](https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Screenshots/Claim_Management.png)
 
 ### 6. Real-Time Defect Cost Calculation
 
@@ -188,7 +188,7 @@ Q-Insight calculates and consolidates:
 
 - Total cost of non-quality.
 
-Cost information can be analyzed at different levels, including individual defects, product families, production lines, and suppliers.
+Cost information can be analysed at different levels, including individual defects, product families, production lines, and suppliers.
 
 ### 7. Quality Analytics & Dashboards
 
@@ -198,7 +198,7 @@ Key analytical views include:
 
 - Total NOK detections.
 
-- Analyzed versus unanalyzed defects.
+- Analysed versus unanalysed defects.
 
 - Top defect trends and classifications.
 
@@ -225,11 +225,11 @@ Centralize the information required to configure quality workflows.
 - Root Cause Analysis (RCA) codes.
 
 - Defect classification codes.
-![AnalyseNOK](https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Screenshots/NOK_Code.png)
+![Q-Insight - NOK Code Management](https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Screenshots/NOK_Code.png)
 
 ### 9. User & Access Management
 
-Manage application users and access permissions through a role-based authorization system.
+Manage application users and access permissions through a role-based authorisation system.
 
 - User account management.
 
@@ -274,7 +274,7 @@ Q-Insight connects the major stages of manufacturing quality management into one
 
 | Module | Main functionality |
 | --- | --- |
-| **Dashboard** | NOK statistics, analyzed defects, and top-N quality trends |
+| **Dashboard** | NOK statistics, analysed defects, and top-N quality trends |
 | **Register New NOK** | Defect registration and evidence collection |
 | **NOK Analysis** | Root cause investigation and analysis |
 | **Rework** | Rework execution and dismantled component tracking |
@@ -317,23 +317,6 @@ flowchart TB
     Backend --> H
 ```
 
-## Architecture Overview
-
-| Layer | Stack |
-| --- | --- |
-| **Frontend:** | React 18, TypeScript, Vite, Material UI, React Query, React Router, Axios, Socket.IO client |
-| **Backend:** | Node.js, Express, TypeScript, Sequelize, Umzug migrations, JWT + bcrypt, Socket.IO |
-| **Database:**  | PostgreSQL |
-| **Object storage** | MinIO (local) or S3-compatible storage for defect images and attachments |
-
-The frontend communicates with the backend through REST endpoints and Socket.IO. File uploads are processed through the API and stored in object storage.
-
-![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![MinIO](https://img.shields.io/badge/MinIO-C72E49?logo=minio&logoColor=fff)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-
 ---
 ## Technology Stack
 
@@ -352,6 +335,14 @@ The frontend communicates with the backend through REST endpoints and Socket.IO.
 | **Object Storage** | MinIO / S3-compatible storage |
 | **Deployment** | GitHub Actions |
 | **Development Environment** | Docker, npm |
+
+The frontend communicates with the backend through REST endpoints and Socket.IO. File uploads are processed through the API and stored in object storage.
+
+![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![MinIO](https://img.shields.io/badge/MinIO-C72E49?logo=minio&logoColor=fff)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 
 ## Prerequisites
 
@@ -446,7 +437,7 @@ MinIO data is persisted under **../Data/minio_data/** relative to the **docker-c
 ### 3. Configure the Backend
 
 Create a **.env** file inside the **Server/** directory.
-```ts
+```bash
 # Application Configuration
 PORT=3006
 ENVIRONMENT=dev
@@ -469,11 +460,11 @@ Make sure PostgreSQL is running and the configured database exists.
 
 **Migration configuration:** The application uses Umzug for database migrations. The **ENVIRONMENT** variable supports **dev**, **test**, and **init** modes, which run pending migrations during startup.
 
-## 4. Configure the Frontend
+### 4. Configure the Frontend
 
 Create a **.env** file inside the **Client/** directory.
 
-```ts
+```bash
 # Backend API URL
 VITE_API_URL=http://localhost:3006/api
 ```
@@ -481,7 +472,7 @@ The frontend development server runs on port **3000**.
 
 The backend API is expected to run on port **3006**.
 
-## 5. Run the Application
+### 5. Run the Application
 
 Start the backend API:
 ```sh
@@ -499,7 +490,7 @@ http://localhost:3000
 ```
 Once the application is running, you can sign in and access the available modules according to your assigned permissions.
 
-## 6. Verify the Backend
+### 6. Verify the Backend
 
 The backend provides a simple health-check endpoint:
 ```html
@@ -540,45 +531,47 @@ All backend API endpoints are organized under the **/api** base path.
 
 ### Authentication & Access Management
 
-| **Method** | **Endpoint** | **Description** |
-| --- | --- | --- |
-| POST | /api/auth/login | User authentication
-| Various | /api/auth/users | User management
-| Various | /api/auth/roles | Role management
-| Various | /api/auth/rights | Permission management
+| **Endpoint** | **Description** |
+| --- | --- |
+| /api/auth/login | User authentication
+| /api/auth/users | User management
+| /api/auth/roles | Role management
+| /api/auth/rights | Permission management
 
 
 ## Quality Master Data
 
 The following endpoints manage manufacturing and quality configuration:
-```html
-/api/quality/products   
-/api/quality/product_grps   
-/api/quality/materials  
-/api/quality/recipes  
-/api/quality/stations     
-/api/quality/machines     
-/api/quality/shifts     
-/api/quality/reworks  
-/api/quality/nok_codes      
-/api/quality/nok_grps     
-/api/quality/rca_codes  
-/api/quality/class_codes  
-```
+| **Endpoint** | **Description** |
+| --- | --- |
+|/api/quality/products | Product data management |  
+|/api/quality/product_grps | Product group management |  
+|/api/quality/materials  | Managing Materials |
+|/api/quality/recipes | Production instructions, BOMs, and cycle times |
+|/api/quality/stations | Workstation management |    
+|/api/quality/machines | Machine, tool, and equipment management|
+|/api/quality/shifts | Shift management |
+|/api/quality/reworks | Rework instructions and dismantled-material management |
+|/api/quality/nok_codes | Defining NOK Codes |
+|/api/quality/nok_grps | NOK group management |
+|/api/quality/rca_codes | Defining Root-Cause Codes | 
+|/api/quality/class_codes | NOK severity classification |
+
 ## Quality Operations
 
 The following endpoints support operational quality workflows:
-```
-/api/quality/nok_detect   
-/api/quality/nok_analyses   
-/api/quality/nok_rcas   
-/api/quality/nok_rework   
-/api/quality/nok_costs    
-/api/quality/iqcs   
-/api/quality/claims   
-/api/quality/dashboard    
-/api/quality/files    
-```
+| **Endpoint** | **Description** |
+| --- | --- |
+|/api/quality/nok_detect | NOK registration |
+|/api/quality/nok_analyses | NOK analysis |
+|/api/quality/nok_rcas | Root cause management |  
+|/api/quality/nok_rework | NOK Rework |  
+|/api/quality/nok_costs | NOK Costs |   
+|/api/quality/iqcs | Dismantled-component quality management |  
+|/api/quality/claims | Claims Management | 
+|/api/quality/dashboard | Reports Dashboard |    
+|/api/quality/files | Document Management |
+
 The API uses JWT-based authentication for protected operations.
 
 ## Deployment
@@ -605,11 +598,20 @@ A production deployment requires:
 ## Contact
 
 **Developer:** Kasra Sorouri  
-**Contact:** casrasoft.com
+**Contact:** [CasraSoft.com](https://casrasoft.com)
 
 For product inquiries, technical discussions, collaboration, or business opportunities, feel free to get in touch.
 
-Copyright © CasraSoft.
+<p align="center">
+  Copyright © 2026 CasraSoft.
+  <br/>
+  <img
+    src="https://raw.githubusercontent.com/KasraSorouri/Q-Insight-assets/master/Logos/CasraSoft.svg"
+    alt="CasraSoft Logo"
+    width="50"
+  />
+</p>
+
 
 
 
