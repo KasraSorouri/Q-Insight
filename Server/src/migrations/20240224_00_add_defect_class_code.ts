@@ -1,32 +1,31 @@
-import { DataTypes } from 'sequelize';
+import { DataTypes, QueryInterface } from 'sequelize';
 
-module.exports = {
-  up: async ({ context: queryInterface }: any) => {
-    await queryInterface.createTable('class_codes', {
-      id: {
-        type: DataTypes.INTEGER,
-        primaryKey: true,
-        autoIncrement: true,
-      },
-      class_name: {
-        type: DataTypes.STRING,
-        allowNull: false,
-        unique: true,
-      },
-      class_code: {
-        type: DataTypes.STRING,
-        allowNull: false,
-        unique: true,
-      },
-      class_desc: {
-        type: DataTypes.STRING,
-      },
-      active: {
-        type: DataTypes.BOOLEAN,
-      },
-    });
-  },
-  down: async ({ context: queryInterface }: any) => {
-    await queryInterface.dropTable('class_codes');
-  },
+export const up = async ({ context }: { context: QueryInterface }): Promise<void> => {
+  await context.createTable('class_codes', {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    class_name: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+    },
+    class_code: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+    },
+    class_desc: {
+      type: DataTypes.STRING,
+    },
+    active: {
+      type: DataTypes.BOOLEAN,
+    },
+  });
+};
+
+export const down = async ({ context }: { context: QueryInterface }) => {
+  await context.dropTable('class_codes');
 };
