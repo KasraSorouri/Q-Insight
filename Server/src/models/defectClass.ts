@@ -7,7 +7,6 @@ class ClassCode extends Model<InferAttributes<ClassCode>, InferCreationAttribute
   declare classCode: string;
   declare classDesc?: string;
   declare active: boolean;
-
 }
 
 ClassCode.init(

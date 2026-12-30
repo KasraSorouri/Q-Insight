@@ -8,7 +8,6 @@ class NokCode extends Model<InferAttributes<NokCode>, InferCreationAttributes<No
   declare nokDesc?: string;
   declare active: boolean;
   declare nokGrpId: number;
-
 }
 
 // define Product Model

@@ -1,7 +1,7 @@
 import { Server as httpServer } from 'http';
 import { Server } from 'socket.io';
 
-let io : Server;
+let io: Server;
 
 export const initSocketIO = (server: httpServer): Server => {
   io = new Server(server, {

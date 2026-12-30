@@ -19,12 +19,12 @@ RoleRights.init(
     roleId: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: { model: Role , key: 'id' },
+      references: { model: Role, key: 'id' },
     },
     rightId: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: { model: Right , key: 'id' },
+      references: { model: Right, key: 'id' },
     },
   },
   {

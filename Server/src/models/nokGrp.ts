@@ -3,7 +3,7 @@ import { sequelize } from '../configs/db';
 
 class NokGrp extends Model<InferAttributes<NokGrp>, InferCreationAttributes<NokGrp>> {
   declare id?: number;
-  declare nokGrpName  : string;
+  declare nokGrpName: string;
   declare nokGrpCode: string;
   declare nokGrpDesc?: string;
   declare active: boolean;

@@ -10,7 +10,6 @@ const server = http.createServer(app);
 
 initSocketIO(server);
 
-
 const start = async (): Promise<void> => {
   try {
     await connectToDatabase();

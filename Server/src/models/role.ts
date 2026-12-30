@@ -9,7 +9,6 @@ class Role extends Model {
   declare active: boolean;
   declare rights?: Right[];
   declare setRights: BelongsToManySetAssociationsMixin<Right, number>;
-
 }
 
 Role.init(

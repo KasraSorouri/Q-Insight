@@ -244,11 +244,10 @@ export interface Rework {
   rwDismantledMaterials?: RwDismantledMaterial[];
 }
 
-export interface NewReworkData
-  extends Omit<
-    Rework,
-    'id' | 'product' | 'nokCode' | 'station' | 'reworkRecipes' | 'affectedRecipes' | 'dismantledMaterials'
-  > {
+export interface NewReworkData extends Omit<
+  Rework,
+  'id' | 'product' | 'nokCode' | 'station' | 'reworkRecipes' | 'affectedRecipes' | 'dismantledMaterials'
+> {
   id?: number;
   productId: number;
   nokCodeId: number;
@@ -301,11 +300,10 @@ export interface NokRework {
   recipesWastedTime?: number;
 }
 
-export interface NokReworkData
-  extends Omit<
-    NokRework,
-    'id' | 'nok' | 'reworkActions' | 'dismantledMaterials' | 'AffectedRecipes' | 'reworkShift' | 'reworkStation'
-  > {
+export interface NokReworkData extends Omit<
+  NokRework,
+  'id' | 'nok' | 'reworkActions' | 'dismantledMaterials' | 'AffectedRecipes' | 'reworkShift' | 'reworkStation'
+> {
   id?: number;
   nokId: number;
   reworkActionsId?: number[];
@@ -374,8 +372,10 @@ export interface Analyse {
   cost?: NokCost;
 }
 
-export interface NewAnalyseData
-  extends Omit<Analyse, 'id' | 'nok' | 'nokCode' | 'causeStation' | 'causeShift' | 'classCode' | 'rca'> {
+export interface NewAnalyseData extends Omit<
+  Analyse,
+  'id' | 'nok' | 'nokCode' | 'causeStation' | 'causeShift' | 'classCode' | 'rca'
+> {
   id?: number;
   nokId: number;
   nokCodeId: number;

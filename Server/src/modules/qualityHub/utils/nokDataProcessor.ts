@@ -172,7 +172,7 @@ const nokDataProcessor = (nokData: unknown): NewNokData => {
   if (!nokData || typeof nokData !== 'object') {
     throw new Error('Incorrect or missing Data **!');
   }
-  console.log('NOK register -> ', nokData)
+  console.log('NOK register -> ', nokData);
   if (
     'productId' in nokData &&
     'productSN' in nokData &&

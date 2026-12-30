@@ -153,7 +153,6 @@ const createNokCost = async (costData: unknown): Promise<NokCost> => {
       const newCost = await NokCost.create(nokCost);
       return newCost;
     }
-
   } catch (err: unknown) {
     let errorMessage = '';
     if (err instanceof Error) {

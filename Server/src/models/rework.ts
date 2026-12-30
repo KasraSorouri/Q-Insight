@@ -38,7 +38,6 @@ class Rework extends Model<ReworkAttributes, ReworkCreationAttributes> implement
   declare creationDate: Date;
   declare deprecatedDate: Date;
   declare rwDismantledMaterials?: RwDismantledMaterials;
-
 }
 
 // define Product Model
