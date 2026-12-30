@@ -9,7 +9,7 @@ export const up = async ({ context }: { context: QueryInterface }): Promise<void
     },
     username: {
       type: DataTypes.TEXT,
-      allowNull: false,
+      allowNull: true,
       unique: true,
     },
     password: {
@@ -25,6 +25,7 @@ export const up = async ({ context }: { context: QueryInterface }): Promise<void
     email: {
       type: DataTypes.TEXT,
       unique: true,
+      allowNull: true,
     },
     phone: {
       type: DataTypes.TEXT,

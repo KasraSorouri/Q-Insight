@@ -1,5 +1,5 @@
 import { User, Role, Right, UserQuery } from '../../../models';
-import { NewUser, UpdateUser } from '../types';
+import { NewUser } from '../types';
 import { userProcessor } from '../utils/dataProcessor';
 
 // Define User query
@@ -45,19 +45,23 @@ const getUser = async (id: number): Promise<User> => {
 
 // Create a new User
 const createUser = async (userData: unknown): Promise<User> => {
-  const newUserData = await userProcessor(userData);
+  const processedUserData = await userProcessor(userData);
 
-  if ('password' in newUserData) {
+  if (typeof processedUserData.password === 'string') {
+    const newUserData = processedUserData as NewUser;
     try {
-      const newUser = await User.create(newUserData as NewUser);
-      if ('roles' in newUserData && newUserData.roles) {
-        const { roles } = newUserData;
+      const newUser: User = await User.create(newUserData);
+      if ('roles' in newUserData && Array.isArray(newUserData.roles)) {
+        const roles = newUserData.roles.filter(
+          (role): role is number => typeof role === 'number',
+        );
         const updatedUser = await updateUserRoles(newUser.id, roles);
         return updatedUser;
       } else {
         return newUser;
       }
     } catch (err: unknown) {
+      console.error('Error creating user:', err);
       let errorMessage = '';
       if (err instanceof Error) {
         errorMessage += ' Error: ' + err.message;
@@ -78,7 +82,7 @@ const updateUser = async (id: number, userData: unknown): Promise<User> => {
     if (!user) {
       throw new Error('User not found!');
     }
-    await user.update(newUserData as UpdateUser);
+    await user.update(newUserData);
     if ('roles' in newUserData && newUserData.roles) {
       const { roles } = newUserData;
       const updatedUser = await updateUserRoles(id, roles);
@@ -130,4 +134,5 @@ export default {
   getUser,
   createUser,
   updateUser,
+  updateUserRoles
 };

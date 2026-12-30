@@ -54,6 +54,7 @@ User.init(
     email: {
       type: DataTypes.TEXT,
       unique: true,
+      allowNull: true,
     },
     phone: {
       type: DataTypes.TEXT,
