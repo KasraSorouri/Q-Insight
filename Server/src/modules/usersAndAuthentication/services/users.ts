@@ -63,7 +63,7 @@ const createUser = async (userData: unknown): Promise<User> => {
       if (err instanceof Error) {
         errorMessage += ' Error: ' + err.message;
       }
-      throw new Error(errorMessage);
+      throw new Error(errorMessage, { cause: err });
     }
   } else {
     throw new Error('Incorrect or missing data!');
@@ -92,7 +92,7 @@ const updateUser = async (id: number, userData: unknown): Promise<User> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -122,7 +122,7 @@ const updateUserRoles = async (id: number, roles: number[]): Promise<User> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

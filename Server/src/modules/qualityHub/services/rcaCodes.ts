@@ -17,7 +17,7 @@ const getAllRcaCodes = async (): Promise<RcaCode[]> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -43,7 +43,7 @@ const createRcaCode = async (rcaCodeData: unknown): Promise<RcaCode> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -63,7 +63,7 @@ const updateRcaCode = async (id: number, rcaCodeData: unknown): Promise<RcaCode>
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

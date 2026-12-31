@@ -66,9 +66,9 @@ const getNokAnalyseByNok = async (nokId: number): Promise<Analyse> => {
     let errorMessage = '';
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
-      throw new Error(errorMessage);
+      throw new Error(errorMessage, { cause: err });
     }
-    throw new Error('No analyses found for the given nokId');
+    throw new Error('No analyses found for the given nokId', { cause: err });
   }
 };
 
@@ -86,7 +86,7 @@ const createNokAnalyse = async (nokAnalyseData: unknown): Promise<Analyse> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -103,7 +103,7 @@ const deleteAnalyse = async (id: number): Promise<boolean> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -131,7 +131,7 @@ const updateAnalyseStatue = async (nokId: number, newAnalyseStatusData: unknown)
       if (err instanceof Error) {
         errorMessage += ' Error: ' + err.message;
       }
-      throw new Error(errorMessage);
+      throw new Error(errorMessage, { cause: err });
     }
 
     if (newAnalyseStatus.analyseStatus === NokStatus.ANALYSED) {
@@ -149,7 +149,7 @@ const updateAnalyseStatue = async (nokId: number, newAnalyseStatusData: unknown)
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

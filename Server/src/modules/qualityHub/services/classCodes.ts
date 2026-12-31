@@ -16,9 +16,9 @@ const getAllClassCodes = async (): Promise<ClassCode[]> => {
     let errorMessage = '';
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
-      throw new Error(errorMessage);
+      throw new Error(errorMessage, { cause: err });
     }
-    throw new Error('No ClassCodes found');
+    throw new Error('No ClassCodes found', { cause: err });
   }
 };
 
@@ -41,9 +41,9 @@ const createClassCode = async (classCodeData: unknown): Promise<ClassCode> => {
     return classCode;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      throw new Error(' Error: ' + err.message);
+      throw new Error(' Error: ' + err.message, { cause: err });
     }
-    throw new Error('Failed to create ClassCode');
+    throw new Error('Failed to create ClassCode', { cause: err });
   }
 };
 
@@ -62,9 +62,9 @@ const updateClassCode = async (id: number, classCodeData: unknown): Promise<Clas
     let errorMessage = '';
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
-      throw new Error(errorMessage);
+      throw new Error(errorMessage, { cause: err });
     }
-    throw new Error('ClassCode not found');
+    throw new Error('ClassCode not found', { cause: err });
   }
 };
 

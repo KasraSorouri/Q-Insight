@@ -58,9 +58,9 @@ const uploadNokImages = async (
     return savedFiles;
   } catch (error) {
     if (error instanceof Error) {
-      throw new Error(`Error uploading files: ${error.message}`);
+      throw new Error(`Error uploading files: ${error.message}`, { cause: error });
     } else {
-      throw new Error('An unknown error occurred during file upload');
+      throw new Error('An unknown error occurred during file upload', { cause: error });
     }
   }
 };
@@ -87,9 +87,9 @@ const getNokImages = async (nokId: number): Promise<NokImage[]> => {
     return images;
   } catch (error) {
     if (error instanceof Error) {
-      throw new Error(`Error fetching images: ${error.message}`);
+      throw new Error(`Error fetching images: ${error.message}`, { cause: error });
     } else {
-      throw new Error('An unknown error occurred while fetching images');
+      throw new Error('An unknown error occurred while fetching images', { cause: error });
     }
   }
 };

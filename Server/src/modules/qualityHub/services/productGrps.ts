@@ -31,7 +31,7 @@ const createProductGrp = async (productGrpData: unknown): Promise<ProductGrp> =>
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -51,7 +51,7 @@ const updateProductGrp = async (id: number, productGrpData: unknown): Promise<Pr
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

@@ -1,4 +1,3 @@
-import logger from '../../../utils/logger';
 import { Role, Right, RoleQuery } from '../../../models';
 import { RoleWithRights, updateRole } from '../types';
 import { roleProcessor } from '../utils/dataProcessor';
@@ -55,7 +54,7 @@ const createRole = async (roleData: unknown): Promise<Role> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -80,7 +79,7 @@ const updateRole = async (id: number, roleData: unknown): Promise<Role> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -116,7 +115,7 @@ const updateRoleRights = async (id: number, rights: number[]): Promise<Role> => 
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -125,4 +124,5 @@ export default {
   getRole,
   createRole,
   updateRole,
+  updateRoleRights,
 };

@@ -42,7 +42,7 @@ const getAllRecipes = async (): Promise<Recipe[]> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -70,7 +70,7 @@ const getRecipesByProduct = async (productId: number): Promise<Recipe[]> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -89,7 +89,7 @@ const createRecipe = async (recipeData: unknown): Promise<Recipe> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -110,7 +110,7 @@ const updateRecipe = async (id: number, recipeData: unknown): Promise<Recipe> =>
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -147,7 +147,7 @@ const updateBoms = async (id: number, bomData: ConsumingMaterial[]): Promise<Rec
       if (err instanceof Error) {
         errorMessage += ' Error: ' + err.message;
       }
-      throw new Error(errorMessage);
+      throw new Error(errorMessage, { cause: err });
     }
   } else {
     throw new Error('Recipe not found!');

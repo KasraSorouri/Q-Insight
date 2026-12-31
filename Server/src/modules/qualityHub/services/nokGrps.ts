@@ -31,7 +31,7 @@ const createNokGrp = async (nokGrpData: unknown): Promise<NokGrp> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -51,7 +51,7 @@ const updateNokGrp = async (id: number, nokGrpData: unknown): Promise<NokGrp> =>
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

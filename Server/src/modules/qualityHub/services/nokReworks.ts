@@ -69,7 +69,7 @@ const getAllReworks = async (): Promise<NokRework[]> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -99,7 +99,7 @@ const getReworksByNok = async (nokId: number): Promise<NokRework> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -129,7 +129,7 @@ const createRework = async (reworkData: unknown): Promise<NokRework> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -170,7 +170,7 @@ const handleDismantledMaterials = async (
       if (err instanceof Error) {
         errorMessage += ' Error: ' + err.message;
       }
-      throw new Error(errorMessage);
+      throw new Error(errorMessage, { cause: err });
     }
   } else {
     throw new Error('Rework not found!');

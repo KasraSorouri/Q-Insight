@@ -88,9 +88,9 @@ const nokDashboard = async (params: QueryParams): Promise<DashboardNokData[]> =>
     return dashboardNokDataFormatted;
   } catch (error: unknown) {
     if (error instanceof Error) {
-      throw new Error('Failed to fetch NOK dashboard data: ' + error.message);
+      throw new Error('Failed to fetch NOK dashboard data: ' + error.message, { cause: error });
     }
-    throw new Error('Failed to fetch NOK dashboard data');
+    throw new Error('Failed to fetch NOK dashboard data', { cause: error });
   }
 };
 
@@ -166,7 +166,7 @@ const nokAnalysedDashboard = async (params: QueryParams): Promise<DashboardNokAn
 
     return analysedNokDataFormatted;
   } catch (error: unknown) {
-    throw new Error('Failed to fetch NOK analysed dashboard data');
+    throw new Error('Failed to fetch NOK analysed dashboard data', { cause: error });
   }
 };
 
@@ -249,7 +249,7 @@ const topNokCodes = async (params: QueryParams): Promise<DashboardTopNokData> =>
 
     return topNokCodesFormatted;
   } catch (error: unknown) {
-    throw new Error('Failed to fetch top NOK codes');
+    throw new Error('Failed to fetch top NOK codes', { cause: error });
   }
 };
 

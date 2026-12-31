@@ -43,7 +43,7 @@ const createNokCode = async (nokCodeData: unknown): Promise<NokCode> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -63,7 +63,7 @@ const updateNokCode = async (id: number, nokCodeData: unknown): Promise<NokCode>
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

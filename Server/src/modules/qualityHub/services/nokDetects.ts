@@ -39,7 +39,7 @@ const getAllNokDetects = async (): Promise<NokDetect[]> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -67,7 +67,7 @@ const getNokDetectsByProduct = async (productId: number): Promise<NokDetect[]> =
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -83,7 +83,7 @@ const createNokDetect = async (nokDetectData: unknown): Promise<NokDetect> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -103,7 +103,7 @@ const updateNokDetect = async (id: number, nokDetectData: unknown): Promise<NokD
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

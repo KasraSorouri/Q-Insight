@@ -70,7 +70,7 @@ const getAllReworks = async (): Promise<Rework[]> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -98,7 +98,7 @@ const getReworksByProduct = async (productId: number): Promise<Rework[]> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -118,7 +118,7 @@ const createRework = async (reworkData: unknown): Promise<null> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 
   return null;
@@ -150,7 +150,7 @@ const updateRework = async (id: number, reworkData: unknown): Promise<Rework> =>
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -189,7 +189,7 @@ const handleDismantledMaterials = async (
       if (err instanceof Error) {
         errorMessage += ' Error: ' + err.message;
       }
-      throw new Error(errorMessage);
+      throw new Error(errorMessage, { cause: err });
     }
   } else {
     throw new Error('Rework not found!');

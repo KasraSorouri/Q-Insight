@@ -29,7 +29,7 @@ const createRight = async (rightData: unknown): Promise<Right> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -49,7 +49,7 @@ const updateRight = async (id: number, rightData: unknown): Promise<Right> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
