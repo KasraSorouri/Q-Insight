@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -24,29 +24,39 @@ const Stations = () => {
   const queryClient = useQueryClient();
 
   // Add New station
-  const newStationMutation = useMutation(stationServices.createStation, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('stations');
-      setNotification({ message: 'Station added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newStationMutation = useMutation({
+    mutationFn: stationServices.createStation,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['stations'] });
+        setNotification({ message: 'Station added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit Station
-  const editStationMutation = useMutation(stationServices.editStation, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('stations');
-      setNotification({ message: 'Station updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editStationMutation = useMutation({
+    mutationFn: stationServices.editStation,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['stations'] });
+        setNotification({ message: 'Station updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get Station List
-  const stationResults = useQuery('stations', stationServices.getStation, { refetchOnWindowFocus: false });
+  const stationResults = useQuery({
+    queryKey: ['stations'],
+    queryFn: stationServices.getStation,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const stations: Station[] = stationResults.data || [];
 

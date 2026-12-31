@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useQuery, useQueryClient } from 'react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -25,7 +25,7 @@ const Reworks = () => {
 
   useEffect(() => {
     const updateReworkQuery = async () => {
-      await queryClient.invalidateQueries('reworks');
+      await queryClient.invalidateQueries({ queryKey: ['reworks'] });
     };
     updateReworkQuery();
   }, [product, queryClient, update]);
@@ -37,14 +37,14 @@ const Reworks = () => {
   const productId: number = product ? product.id : 0;
 
   // Get Reworks based on Selected product
-  const reworkResults = useQuery(
-    ['reworks', productId],
-    async () => {
+  const reworkResults = useQuery({
+    queryKey: ['reworks', productId],
+    queryFn: async () => {
       const response = productId > 0 && reworkServices.getReworkByProduct(productId);
       return response;
     },
-    { refetchOnWindowFocus: false, enabled: true },
-  );
+    ...{ refetchOnWindowFocus: false, enabled: true },
+  });
 
   const reworks: Rework[] = reworkResults.data || [];
 

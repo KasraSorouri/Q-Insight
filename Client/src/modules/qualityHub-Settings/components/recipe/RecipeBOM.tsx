@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import {
   Paper,
@@ -81,7 +81,11 @@ const RecipeBOM = ({ bom, updateBOM, readonly }: RecipeBomProps) => {
   }, [bom]);
 
   // Get Material List
-  const materialResults = useQuery('materials', materialServices.getMaterial, { refetchOnWindowFocus: false });
+  const materialResults = useQuery({
+    queryKey: ['materials'],
+    queryFn: materialServices.getMaterial,
+    ...{ refetchOnWindowFocus: false },
+  });
   const materials: Material[] = materialResults.data || [];
 
   // Sort Items

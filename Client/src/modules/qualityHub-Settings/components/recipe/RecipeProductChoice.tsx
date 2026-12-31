@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import {
   Autocomplete,
@@ -20,7 +20,11 @@ const RecipeProductChoice = () => {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   // Get Product List
-  const productResults = useQuery('products', productServices.getProduct, { refetchOnWindowFocus: false });
+  const productResults = useQuery({
+    queryKey: ['products'],
+    queryFn: productServices.getProduct,
+    ...{ refetchOnWindowFocus: false },
+  });
   const products: Product[] = productResults.data || [];
 
   const handleSelectedProduct = async (product: Product) => {

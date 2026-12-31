@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import {
   Box,
@@ -63,8 +63,12 @@ const NokCostForm = ({ nokId, readonly }: NokCostProps) => {
   // find rework for Nok Id
   //const rework = nokReworkServices.getNokReworkByNokId(nokId);
 
-  const result = useQuery(['NokReworks', nokId], () => nokCostServices.getDismantledMaterialByNokId(nokId), {
-    refetchOnWindowFocus: false,
+  const result = useQuery({
+    queryKey: ['NokReworks', nokId],
+    queryFn: () => nokCostServices.getDismantledMaterialByNokId(nokId),
+    ...{
+      refetchOnWindowFocus: false,
+    },
   });
 
   const materialList: DismanteledMaterialData[] = useMemo(() => result.data || [], [result.data]);

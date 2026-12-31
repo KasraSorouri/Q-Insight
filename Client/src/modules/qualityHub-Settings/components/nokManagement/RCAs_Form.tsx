@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import {
   Paper,
@@ -88,7 +88,11 @@ const RCAsForm = ({ nokId, rcas, updateRCA, formType }: RCAsProps) => {
   }, [rcas]);
 
   // Get RCA Code List
-  const rcaCodeResults = useQuery('rcaCode', rcaCodeServices.getRcaCode, { refetchOnWindowFocus: false });
+  const rcaCodeResults = useQuery({
+    queryKey: ['rcaCode'],
+    queryFn: rcaCodeServices.getRcaCode,
+    ...{ refetchOnWindowFocus: false },
+  });
   const rcaCodeList: RcaCode[] = rcaCodeResults.data || [];
 
   // Sort Items

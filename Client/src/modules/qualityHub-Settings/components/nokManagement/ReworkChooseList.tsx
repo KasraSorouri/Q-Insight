@@ -21,7 +21,7 @@ import { visuallyHidden } from '@mui/utils';
 
 import { Rework } from '../../../../types/QualityHubTypes';
 import React from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import reworkServices from '../../services/reworkServices';
 import dayjs from 'dayjs';
 
@@ -57,14 +57,14 @@ const ReworkChooseList = ({
     productId: productId,
   };
 
-  const reworkResults = useQuery(
-    ['reworks', filterParameters],
-    async () => {
+  const reworkResults = useQuery({
+    queryKey: ['reworks', filterParameters],
+    queryFn: async () => {
       const response = await reworkServices.getFilteredRework(filterParameters);
       return response;
     },
-    { refetchOnWindowFocus: false, enabled: true },
-  );
+    ...{ refetchOnWindowFocus: false, enabled: true },
+  });
 
   const reworks: Rework[] = reworkResults.data || [];
 

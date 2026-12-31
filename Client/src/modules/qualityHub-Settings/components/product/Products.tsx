@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -24,29 +24,39 @@ const Products = () => {
   const queryClient = useQueryClient();
 
   // Add New product
-  const newProductMutation = useMutation(productServices.createProduct, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('products');
-      setNotification({ message: 'Product added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newProductMutation = useMutation({
+    mutationFn: productServices.createProduct,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['products'] });
+        setNotification({ message: 'Product added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit Product
-  const editProductMutation = useMutation(productServices.editProduct, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('products');
-      setNotification({ message: 'Product updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editProductMutation = useMutation({
+    mutationFn: productServices.editProduct,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['products'] });
+        setNotification({ message: 'Product updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get Product List
-  const productResults = useQuery('products', productServices.getProduct, { refetchOnWindowFocus: false });
+  const productResults = useQuery({
+    queryKey: ['products'],
+    queryFn: productServices.getProduct,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const products: Product[] = productResults.data || [];
 

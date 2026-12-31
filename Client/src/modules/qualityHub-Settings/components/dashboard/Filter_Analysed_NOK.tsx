@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import workShiftServices from '../../services/workShiftServices';
 import {
   Autocomplete,
@@ -38,9 +38,17 @@ const Filter_Analysed_NOK = ({ closeFilter, applyFilter }: FilterProps) => {
       : {},
   );
 
-  const shiftList = useQuery('workShifts', workShiftServices.getShift, { refetchOnWindowFocus: false, retry: 1 });
+  const shiftList = useQuery({
+    queryKey: ['workShifts'],
+    queryFn: workShiftServices.getShift,
+    ...{ refetchOnWindowFocus: false, retry: 1 },
+  });
 
-  const productList = useQuery('productList', productServices.getProduct, { refetchOnWindowFocus: false, retry: 1 });
+  const productList = useQuery({
+    queryKey: ['productList'],
+    queryFn: productServices.getProduct,
+    ...{ refetchOnWindowFocus: false, retry: 1 },
+  });
 
   const handleShiftChange = (_event: unknown, value: WorkShift[]) => {
     setFilterParams({ ...filterParams, shifts: JSON.stringify(value) });

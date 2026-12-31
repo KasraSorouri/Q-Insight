@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import {
   Autocomplete,
@@ -174,26 +174,46 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
   }, [nokId]);
 
   // Get RCAs for NOK ID
-  const rcaResults = useQuery(['rcas', nokId], () => nokrcaServices.getNokRcaByNokId(nokId), {
-    refetchOnWindowFocus: false,
+  const rcaResults = useQuery({
+    queryKey: ['rcas', nokId],
+    queryFn: () => nokrcaServices.getNokRcaByNokId(nokId),
+    ...{
+      refetchOnWindowFocus: false,
+    },
   });
   let rcaList: RCA[] = rcaResults.data || [];
 
   // get Station List
-  const stationResults = useQuery('stations', stationServices.getStation, { refetchOnWindowFocus: false });
+  const stationResults = useQuery({
+    queryKey: ['stations'],
+    queryFn: stationServices.getStation,
+    ...{ refetchOnWindowFocus: false },
+  });
   const stationList: Station[] = stationResults.data || [];
 
   // Get NOK Code List
-  const nokCodeResults = useQuery('nokCodes', nokCodeServices.getNokCode, { refetchOnWindowFocus: false });
+  const nokCodeResults = useQuery({
+    queryKey: ['nokCodes'],
+    queryFn: nokCodeServices.getNokCode,
+    ...{ refetchOnWindowFocus: false },
+  });
   const nokCodeList: NokCode[] = nokCodeResults.data || [];
 
   // Get Work Shift List
-  const workShiftResults = useQuery('workShifts', workShiftServices.getShift, { refetchOnWindowFocus: false });
+  const workShiftResults = useQuery({
+    queryKey: ['workShifts'],
+    queryFn: workShiftServices.getShift,
+    ...{ refetchOnWindowFocus: false },
+  });
   const workShiftList: WorkShift[] = workShiftResults.data || [];
 
   // Get Nok Class Code List
-  const nokClassCodeResults = useQuery('nokClassCodes', classCodeServices.getClassCode, {
-    refetchOnWindowFocus: false,
+  const nokClassCodeResults = useQuery({
+    queryKey: ['nokClassCodes'],
+    queryFn: classCodeServices.getClassCode,
+    ...{
+      refetchOnWindowFocus: false,
+    },
   });
   const nokClassCodeList: ClassCode[] = nokClassCodeResults.data || [];
 

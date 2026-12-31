@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -29,45 +29,51 @@ const Recipes = ({ product }: RecipeProps) => {
 
   useEffect(() => {
     const updateRecipeQuery = async () => {
-      await queryClient.invalidateQueries('recipes');
+      await queryClient.invalidateQueries({ queryKey: ['recipes'] });
     };
     updateRecipeQuery();
   }, [product, queryClient]);
 
   // Add New recipe
-  const newRecipeMutation = useMutation(recipeServices.createRecipe, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('recipes');
-      setNotification({ message: 'Recipe added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newRecipeMutation = useMutation({
+    mutationFn: recipeServices.createRecipe,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['recipes'] });
+        setNotification({ message: 'Recipe added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit Recipe
-  const editRecipeMutation = useMutation(recipeServices.editRecipe, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('recipes');
-      setNotification({ message: 'Recipe updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editRecipeMutation = useMutation({
+    mutationFn: recipeServices.editRecipe,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['recipes'] });
+        setNotification({ message: 'Recipe updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get Recipes based on Selected product
-  const recipeResults = useQuery(
-    ['recipes', product.id],
-    async () => {
+  const recipeResults = useQuery({
+    queryKey: ['recipes', product.id],
+    queryFn: async () => {
       const response = recipeServices.getRecipeByProduct(product.id);
       if (!response) {
         throw new Error('Failed to fetch recipes');
       }
       return response;
     },
-    { refetchOnWindowFocus: false, enabled: true },
-  );
+    ...{ refetchOnWindowFocus: false, enabled: true },
+  });
 
   const recipes: Recipe[] = recipeResults.data || [];
 

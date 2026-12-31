@@ -31,7 +31,7 @@ import {
 } from '../../../../types/QualityHubTypes';
 import { useEffect, useState } from 'react';
 import productServices from '../../services/productServices';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import stationServices from '../../services/stationServices';
 import nokCodeServices from '../../services/nokCodeServices';
 import workShiftServices from '../../services/workShiftServices';
@@ -112,19 +112,35 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
   }, [formType, nokData]);
 
   // Get Production List
-  const productResults = useQuery('productions', productServices.getProduct, { refetchOnWindowFocus: false });
+  const productResults = useQuery({
+    queryKey: ['productions'],
+    queryFn: productServices.getProduct,
+    ...{ refetchOnWindowFocus: false },
+  });
   const productList: Product[] = productResults.data || [];
 
   // get Station List
-  const stationResults = useQuery('stations', stationServices.getStation, { refetchOnWindowFocus: false });
+  const stationResults = useQuery({
+    queryKey: ['stations'],
+    queryFn: stationServices.getStation,
+    ...{ refetchOnWindowFocus: false },
+  });
   const stationList: Station[] = stationResults.data || [];
 
   // Get NOK Code List
-  const nokCodeResults = useQuery('nokCodes', nokCodeServices.getNokCode, { refetchOnWindowFocus: false });
+  const nokCodeResults = useQuery({
+    queryKey: ['nokCodes'],
+    queryFn: nokCodeServices.getNokCode,
+    ...{ refetchOnWindowFocus: false },
+  });
   const nokCodeList: NokCode[] = nokCodeResults.data || [];
 
   // Get Work Shift List
-  const workShiftResults = useQuery('workShifts', workShiftServices.getShift, { refetchOnWindowFocus: false });
+  const workShiftResults = useQuery({
+    queryKey: ['workShifts'],
+    queryFn: workShiftServices.getShift,
+    ...{ refetchOnWindowFocus: false },
+  });
   const workShiftList: WorkShift[] = workShiftResults.data || [];
 
   // handle Changes

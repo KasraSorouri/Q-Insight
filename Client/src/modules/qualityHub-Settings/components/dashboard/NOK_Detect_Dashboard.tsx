@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery, useQueryClient } from 'react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import dashboardServices from '../../services/dashboardServices';
@@ -14,13 +14,17 @@ const NokDetectDashboard = () => {
 
   const [showFilter, setShowFilter] = useState(false);
 
-  const queryResult = useQuery('nokDashboard', () => dashboardServices.getNokDashboardData(), {
-    refetchOnWindowFocus: false,
-    retry: 1,
+  const queryResult = useQuery({
+    queryKey: ['nokDashboard'],
+    queryFn: () => dashboardServices.getNokDashboardData(),
+    ...{
+      refetchOnWindowFocus: false,
+      retry: 1,
+    },
   });
 
   useSocketEvent('nokDashboardUpdate', () => {
-    queryClient.invalidateQueries('nokDashboard');
+    queryClient.invalidateQueries({ queryKey: ['nokDashboard'] });
   });
 
   const nokDashboardData = queryResult?.data || ([] as DetectedNokData[]);
@@ -31,7 +35,7 @@ const NokDetectDashboard = () => {
 
   const applyFilter = (apply: boolean) => {
     if (apply) {
-      queryClient.invalidateQueries('nokDashboard');
+      queryClient.invalidateQueries({ queryKey: ['nokDashboard'] });
     }
   };
 

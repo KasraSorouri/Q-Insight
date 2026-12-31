@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -24,29 +24,39 @@ const ProductGrps = () => {
   const queryClient = useQueryClient();
 
   // Add New productGrp
-  const newProductGrpMutation = useMutation(productGrpServices.createProductGrp, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('productGrps');
-      setNotification({ message: 'Product Group added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newProductGrpMutation = useMutation({
+    mutationFn: productGrpServices.createProductGrp,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['productGrps'] });
+        setNotification({ message: 'Product Group added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit ProductGrp
-  const editProductGrpMutation = useMutation(productGrpServices.editProductGrp, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('productGrps');
-      setNotification({ message: 'Product Group updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editProductGrpMutation = useMutation({
+    mutationFn: productGrpServices.editProductGrp,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['productGrps'] });
+        setNotification({ message: 'Product Group updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get ProductGrp List
-  const productGrpResults = useQuery('productGrps', productGrpServices.getProductGrp, { refetchOnWindowFocus: false });
+  const productGrpResults = useQuery({
+    queryKey: ['productGrps'],
+    queryFn: productGrpServices.getProductGrp,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const productGrps: ProductGroup[] = productGrpResults.data || [];
 

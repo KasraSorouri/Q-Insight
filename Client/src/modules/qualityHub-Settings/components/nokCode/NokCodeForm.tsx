@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 
 import { NokCode, NokCodeData, NokGroup } from '../../../../types/QualityHubTypes';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import nokGrpServices from '../../services/nokGrpServices';
 
 interface FormData {
@@ -61,7 +61,11 @@ const NokCodeForm = ({ nokCodeData, formType, submitHandler, displayNokCodeForm 
   }, [formType, nokCodeData]);
 
   // Get NOK Group List
-  const nokGrpResults = useQuery('NokGrps', nokGrpServices.getNokGrp, { refetchOnWindowFocus: false });
+  const nokGrpResults = useQuery({
+    queryKey: ['NokGrps'],
+    queryFn: nokGrpServices.getNokGrp,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const nokGrpsList: NokGroup[] = nokGrpResults.data || [];
 

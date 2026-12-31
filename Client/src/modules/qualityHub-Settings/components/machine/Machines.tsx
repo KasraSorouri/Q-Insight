@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -24,29 +24,39 @@ const Machines = () => {
   const queryClient = useQueryClient();
 
   // Add New machine
-  const newMachineMutation = useMutation(machineServices.createMachine, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('machines');
-      setNotification({ message: 'Machine added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newMachineMutation = useMutation({
+    mutationFn: machineServices.createMachine,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['machines'] });
+        setNotification({ message: 'Machine added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit Machine
-  const editMachineMutation = useMutation(machineServices.editMachine, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('machines');
-      setNotification({ message: 'Machine updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editMachineMutation = useMutation({
+    mutationFn: machineServices.editMachine,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['machines'] });
+        setNotification({ message: 'Machine updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get Machine List
-  const machineResults = useQuery('machines', machineServices.getMachine, { refetchOnWindowFocus: false });
+  const machineResults = useQuery({
+    queryKey: ['machines'],
+    queryFn: machineServices.getMachine,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const machines: Machine[] = machineResults.data || [];
 

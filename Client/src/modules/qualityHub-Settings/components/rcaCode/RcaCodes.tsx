@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -24,29 +24,39 @@ const RcaCodes = () => {
   const queryClient = useQueryClient();
 
   // Add New rcaCode
-  const newRcaCodeMutation = useMutation(rcaCodeServices.createRcaCode, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('rcaCodes');
-      setNotification({ message: 'RcaCode added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newRcaCodeMutation = useMutation({
+    mutationFn: rcaCodeServices.createRcaCode,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['rcaCodes'] });
+        setNotification({ message: 'RcaCode added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit RcaCode
-  const editRcaCodeMutation = useMutation(rcaCodeServices.editRcaCode, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('rcaCodes');
-      setNotification({ message: 'RcaCode updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editRcaCodeMutation = useMutation({
+    mutationFn: rcaCodeServices.editRcaCode,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['rcaCodes'] });
+        setNotification({ message: 'RcaCode updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get RcaCode List
-  const rcaCodeResults = useQuery('rcaCodes', rcaCodeServices.getRcaCode, { refetchOnWindowFocus: false });
+  const rcaCodeResults = useQuery({
+    queryKey: ['rcaCodes'],
+    queryFn: rcaCodeServices.getRcaCode,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const rcaCodes: RcaCode[] = rcaCodeResults.data || [];
 

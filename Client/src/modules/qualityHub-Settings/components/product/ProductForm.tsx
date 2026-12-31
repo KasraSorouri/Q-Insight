@@ -19,7 +19,7 @@ import {
 import { NewProduct, ProductGroup, UpdateProductData } from '../../../../types/QualityHubTypes';
 import { Product } from '../../../../types/QualityHubTypes';
 import productGrpServices from '../../services/productGrpServices';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { JSX } from 'react/jsx-runtime';
 
 interface FormData {
@@ -66,7 +66,11 @@ const ProductForm = ({ productData, formType, submitHandler, displayProductForm 
   }, [formType, productData]);
 
   // Get Product List
-  const productGrpResults = useQuery('productGrps', productGrpServices.getProductGrp, { refetchOnWindowFocus: false });
+  const productGrpResults = useQuery({
+    queryKey: ['productGrps'],
+    queryFn: productGrpServices.getProductGrp,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const productGrps: ProductGroup[] = productGrpResults.data || [];
 

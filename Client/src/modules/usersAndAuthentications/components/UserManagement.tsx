@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Grid, Paper, Stack, LinearProgress, Box, Typography, Button } from '@mui/material';
 
 import { useNotificationSet } from '../../../contexts/NotificationContext';
@@ -56,72 +56,102 @@ const UserManagement = () => {
   const queryClient = useQueryClient();
 
   // Add New Opjects
-  const newRoleMutation = useMutation(roleServices.createRole, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('roles');
-      setNotification({ message: 'Role added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
-    },
-  });
-
-  const newRightMutation = useMutation(rightServices.createRight, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('rights');
-      setNotification({ message: 'Right added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newRoleMutation = useMutation({
+    mutationFn: roleServices.createRole,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['roles'] });
+        setNotification({ message: 'Role added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
-  const newUserMutation = useMutation(userServices.createUser, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('users');
-      setSelectedUser(null);
-      setNotification({ message: 'User added successfully!', type: 'info', time: 3 });
+  const newRightMutation = useMutation({
+    mutationFn: rightServices.createRight,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['rights'] });
+        setNotification({ message: 'Right added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  });
+
+  const newUserMutation = useMutation({
+    mutationFn: userServices.createUser,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['users'] });
+        setSelectedUser(null);
+        setNotification({ message: 'User added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit Objects
-  const editUserMutation = useMutation(userServices.editUser, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('users');
-      setNotification({ message: 'User updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
-    },
-  });
-
-  const editRoleMutation = useMutation(roleServices.editRole, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('roles');
-      setNotification({ message: 'Role updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editUserMutation = useMutation({
+    mutationFn: userServices.editUser,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['users'] });
+        setNotification({ message: 'User updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
-  const editRightMutation = useMutation(rightServices.editRight, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('rights');
-      setNotification({ message: 'rightupdated successfully!', type: 'info', time: 3 });
+  const editRoleMutation = useMutation({
+    mutationFn: roleServices.editRole,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['roles'] });
+        setNotification({ message: 'Role updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  });
+
+  const editRightMutation = useMutation({
+    mutationFn: rightServices.editRight,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['rights'] });
+        setNotification({ message: 'rightupdated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get Objects
-  const userResults = useQuery('users', userServices.getUsers, { refetchOnWindowFocus: false });
-  const roleResults = useQuery('roles', roleServices.getRoles, { refetchOnWindowFocus: false });
-  const rightResults = useQuery('rights', rightServices.getRights, { refetchOnWindowFocus: false });
+  const userResults = useQuery({
+    queryKey: ['users'],
+    queryFn: userServices.getUsers,
+    ...{ refetchOnWindowFocus: false },
+  });
+  const roleResults = useQuery({
+    queryKey: ['roles'],
+    queryFn: roleServices.getRoles,
+    ...{ refetchOnWindowFocus: false },
+  });
+  const rightResults = useQuery({
+    queryKey: ['rights'],
+    queryFn: rightServices.getRights,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   // filter Objects
   const handleFilter = (filterParams: FilterParamData) => {

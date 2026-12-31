@@ -17,7 +17,7 @@ import {
 import { visuallyHidden } from '@mui/utils';
 
 import { NokData } from '../../../../types/QualityHubTypes';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import nokDetectServices from '../../services/nokDetectServices';
 
 interface EnhancedTableHeadProps {
@@ -33,7 +33,11 @@ type NokListProps = {
 
 const NokList = ({ listType, selectNok }: NokListProps) => {
   // Get NOKs
-  const nokResults = useQuery('noks', nokDetectServices.getNokDetect, { refetchOnWindowFocus: false });
+  const nokResults = useQuery({
+    queryKey: ['noks'],
+    queryFn: nokDetectServices.getNokDetect,
+    ...{ refetchOnWindowFocus: false },
+  });
   const noks = nokResults.data ? nokResults.data : [];
 
   // Sort Items

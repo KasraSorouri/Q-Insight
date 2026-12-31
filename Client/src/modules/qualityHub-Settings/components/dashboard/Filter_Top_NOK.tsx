@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import {
   Autocomplete,
@@ -40,9 +40,17 @@ const Filter_NOK_Detect = ({ closeFilter, applyFilter }: FilterProps) => {
       : {},
   );
 
-  const shiftList = useQuery('workShifts', workShiftServices.getShift, { refetchOnWindowFocus: false, retry: 1 });
+  const shiftList = useQuery({
+    queryKey: ['workShifts'],
+    queryFn: workShiftServices.getShift,
+    ...{ refetchOnWindowFocus: false, retry: 1 },
+  });
 
-  const productList = useQuery('productList', productServices.getProduct, { refetchOnWindowFocus: false, retry: 1 });
+  const productList = useQuery({
+    queryKey: ['productList'],
+    queryFn: productServices.getProduct,
+    ...{ refetchOnWindowFocus: false, retry: 1 },
+  });
 
   const handleTopN = (newValue: string) => {
     setFilterParams({ ...filterParams, topN: newValue });

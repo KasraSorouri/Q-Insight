@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import {
   Paper,
@@ -137,7 +137,11 @@ const NokDismantledMaterialForm = ({
   }, [affectedMaterials, nokDismantledMaterials]);
 
   // Get Material List
-  const materialResult = useQuery('materialList', materialServices.getMaterial, { refetchOnWindowFocus: false });
+  const materialResult = useQuery({
+    queryKey: ['materialList'],
+    queryFn: materialServices.getMaterial,
+    ...{ refetchOnWindowFocus: false },
+  });
   const materialList = materialResult.data ? materialResult.data : [];
 
   // Sort Items

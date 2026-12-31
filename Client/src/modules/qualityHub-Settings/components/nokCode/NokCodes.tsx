@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -24,29 +24,39 @@ const NokCodes = () => {
   const queryClient = useQueryClient();
 
   // Add New nokCode
-  const newNokCodeMutation = useMutation(nokCodeServices.createNokCode, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('nokCodes');
-      setNotification({ message: 'Nok Group added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newNokCodeMutation = useMutation({
+    mutationFn: nokCodeServices.createNokCode,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['nokCodes'] });
+        setNotification({ message: 'Nok Group added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit NokCode
-  const editNokCodeMutation = useMutation(nokCodeServices.editNokCode, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('nokCodes');
-      setNotification({ message: 'Nok Code updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editNokCodeMutation = useMutation({
+    mutationFn: nokCodeServices.editNokCode,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['nokCodes'] });
+        setNotification({ message: 'Nok Code updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get NokCode List
-  const nokCodeResults = useQuery('nokCodes', nokCodeServices.getNokCode, { refetchOnWindowFocus: false });
+  const nokCodeResults = useQuery({
+    queryKey: ['nokCodes'],
+    queryFn: nokCodeServices.getNokCode,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const nokCodes: NokCode[] = nokCodeResults.data || [];
 

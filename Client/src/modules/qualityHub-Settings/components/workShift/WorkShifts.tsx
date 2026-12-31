@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -24,29 +24,39 @@ const Shifts = () => {
   const queryClient = useQueryClient();
 
   // Add New shift
-  const newShiftMutation = useMutation(shiftServices.createShift, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('shifts');
-      setNotification({ message: 'Shift added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newShiftMutation = useMutation({
+    mutationFn: shiftServices.createShift,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['shifts'] });
+        setNotification({ message: 'Shift added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit Shift
-  const editShiftMutation = useMutation(shiftServices.editShift, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('shifts');
-      setNotification({ message: 'Shift updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editShiftMutation = useMutation({
+    mutationFn: shiftServices.editShift,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['shifts'] });
+        setNotification({ message: 'Shift updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get Shift List
-  const shiftResults = useQuery('shifts', shiftServices.getShift, { refetchOnWindowFocus: false });
+  const shiftResults = useQuery({
+    queryKey: ['shifts'],
+    queryFn: shiftServices.getShift,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const shifts: WorkShift[] = shiftResults.data || [];
 

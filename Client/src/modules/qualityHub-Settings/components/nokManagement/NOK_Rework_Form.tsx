@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import {
   Autocomplete,
   Button,
@@ -134,11 +134,19 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
   }, [nokId]);
 
   // get Station List
-  const stationResults = useQuery('stations', stationServices.getStation, { refetchOnWindowFocus: false });
+  const stationResults = useQuery({
+    queryKey: ['stations'],
+    queryFn: stationServices.getStation,
+    ...{ refetchOnWindowFocus: false },
+  });
   const stationList: Station[] = stationResults.data || [];
 
   // Get Work Shift List
-  const workShiftResults = useQuery('workShifts', workShiftServices.getShift, { refetchOnWindowFocus: false });
+  const workShiftResults = useQuery({
+    queryKey: ['workShifts'],
+    queryFn: workShiftServices.getShift,
+    ...{ refetchOnWindowFocus: false },
+  });
   const workShiftList: WorkShift[] = workShiftResults.data || [];
 
   // handle Changes

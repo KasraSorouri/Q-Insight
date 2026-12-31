@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -24,29 +24,39 @@ const Materials = () => {
   const queryClient = useQueryClient();
 
   // Add New material
-  const newMaterialMutation = useMutation(materialServices.createMaterial, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('materials');
-      setNotification({ message: 'Material added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newMaterialMutation = useMutation({
+    mutationFn: materialServices.createMaterial,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['materials'] });
+        setNotification({ message: 'Material added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit Material
-  const editMaterialMutation = useMutation(materialServices.editMaterial, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('materials');
-      setNotification({ message: 'Material updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editMaterialMutation = useMutation({
+    mutationFn: materialServices.editMaterial,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['materials'] });
+        setNotification({ message: 'Material updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get Material List
-  const materialResults = useQuery('materials', materialServices.getMaterial, { refetchOnWindowFocus: false });
+  const materialResults = useQuery({
+    queryKey: ['materials'],
+    queryFn: materialServices.getMaterial,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const materials: Material[] = materialResults.data || [];
 

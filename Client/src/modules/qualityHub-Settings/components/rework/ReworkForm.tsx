@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import {
   Autocomplete,
@@ -94,32 +94,34 @@ const ReworkForm = ({ reworkData, formType, product, displayReworkForm, updateRe
   }>({ reworkRecipes: false, affectedRecipes: false, dismantledMaterials: false });
 
   // get Station List
-  const stationResults = useQuery('stations', stationServices.getStation, { refetchOnWindowFocus: false });
+  const stationResults = useQuery({
+    queryKey: ['stations'],
+    queryFn: stationServices.getStation,
+    ...{ refetchOnWindowFocus: false },
+  });
   const stationList: Station[] = stationResults.data || [];
 
   // Get NOK Code List
-  const nokCodeResults = useQuery('nokCodes', nokCodeServices.getNokCode, { refetchOnWindowFocus: false });
+  const nokCodeResults = useQuery({
+    queryKey: ['nokCodes'],
+    queryFn: nokCodeServices.getNokCode,
+    ...{ refetchOnWindowFocus: false },
+  });
   const nokCodeList: NokCode[] = nokCodeResults.data || [];
 
   // Get Recipe List
-  useQuery(
-    ['recipes', formValues.product.id],
-    async () => {
+  const recipeResults = useQuery({
+    queryKey: ['recipes', formValues.product.id],
+    queryFn: async () => {
       const response = recipeServices.getRecipeByProduct(formValues.product.id);
       if (!response) {
         throw new Error('Failed to fetch recipes');
       }
       return response;
     },
-    {
-      refetchOnWindowFocus: false,
-      enabled: true,
-      onSuccess: (data) => {
-        setRecipeList(data);
-        updateAffectedMaterial(data, initFormValues.affectedRecipes);
-      },
-    },
-  );
+    refetchOnWindowFocus: false,
+    enabled: true,
+  });
 
   const reworkRecipes: Recipe[] = recipeList?.filter((r) => r.recipeType === 'REWORK') || [];
   const productionRecipes: Recipe[] = recipeList?.filter((r) => r.recipeType === 'PRODUCTION') || [];
@@ -154,6 +156,13 @@ const ReworkForm = ({ reworkData, formType, product, displayReworkForm, updateRe
     });
     setAffectedMaterial(affectedMaterials);
   };
+
+  useEffect(() => {
+    if (recipeResults.data) {
+      setRecipeList(recipeResults.data);
+      updateAffectedMaterial(recipeResults.data, reworkData?.affectedRecipes ?? []);
+    }
+  }, [recipeResults.data, reworkData?.affectedRecipes]);
 
   useEffect(() => {
     setFormValues(initFormValues);

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -24,29 +24,39 @@ const ClassCodes = () => {
   const queryClient = useQueryClient();
 
   // Add New classCode
-  const newClassCodeMutation = useMutation(classCodeServices.createClassCode, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('classCodes');
-      setNotification({ message: 'ClassCode added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newClassCodeMutation = useMutation({
+    mutationFn: classCodeServices.createClassCode,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['classCodes'] });
+        setNotification({ message: 'ClassCode added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit ClassCode
-  const editClassCodeMutation = useMutation(classCodeServices.editClassCode, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('classCodes');
-      setNotification({ message: 'ClassCode updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editClassCodeMutation = useMutation({
+    mutationFn: classCodeServices.editClassCode,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['classCodes'] });
+        setNotification({ message: 'ClassCode updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get ClassCode List
-  const classCodeResults = useQuery('classCodes', classCodeServices.getClassCode, { refetchOnWindowFocus: false });
+  const classCodeResults = useQuery({
+    queryKey: ['classCodes'],
+    queryFn: classCodeServices.getClassCode,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const classCodes: ClassCode[] = classCodeResults.data || [];
 

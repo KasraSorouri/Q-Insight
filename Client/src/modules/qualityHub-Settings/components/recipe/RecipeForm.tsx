@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { JSX } from 'react/jsx-runtime';
 import {
   TextField,
@@ -93,7 +93,11 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
   }, [formType, recipeData]);
 
   // get Station List
-  const stationResults = useQuery('stations', stationServices.getStation, { refetchOnWindowFocus: false });
+  const stationResults = useQuery({
+    queryKey: ['stations'],
+    queryFn: stationServices.getStation,
+    ...{ refetchOnWindowFocus: false },
+  });
   const stationList: Station[] = stationResults.data || [];
 
   const handleChange = (event: { target: { name: string; value: unknown; checked: boolean } }) => {

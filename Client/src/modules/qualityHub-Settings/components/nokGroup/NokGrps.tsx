@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { Grid, LinearProgress } from '@mui/material';
 
@@ -24,29 +24,39 @@ const NokGrps = () => {
   const queryClient = useQueryClient();
 
   // Add New nokGrp
-  const newNokGrpMutation = useMutation(nokGrpServices.createNokGrp, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('nokGrps');
-      setNotification({ message: 'Nok Group added successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const newNokGrpMutation = useMutation({
+    mutationFn: nokGrpServices.createNokGrp,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['nokGrps'] });
+        setNotification({ message: 'Nok Group added successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Edit NokGrp
-  const editNokGrpMutation = useMutation(nokGrpServices.editNokGrp, {
-    onSuccess: () => {
-      queryClient.invalidateQueries('nokGrps');
-      setNotification({ message: 'Nok Group updated successfully!', type: 'info', time: 3 });
-    },
-    onError: (err) => {
-      setNotification({ message: `${err}`, type: 'error', time: 8 });
+  const editNokGrpMutation = useMutation({
+    mutationFn: nokGrpServices.editNokGrp,
+    ...{
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ['nokGrps'] });
+        setNotification({ message: 'Nok Group updated successfully!', type: 'info', time: 3 });
+      },
+      onError: (err) => {
+        setNotification({ message: `${err}`, type: 'error', time: 8 });
+      },
     },
   });
 
   // Get NokGrp List
-  const nokGrpResults = useQuery('nokGrps', nokGrpServices.getNokGrp, { refetchOnWindowFocus: false });
+  const nokGrpResults = useQuery({
+    queryKey: ['nokGrps'],
+    queryFn: nokGrpServices.getNokGrp,
+    ...{ refetchOnWindowFocus: false },
+  });
 
   const nokGrps: NokGroup[] = nokGrpResults.data || [];
 
