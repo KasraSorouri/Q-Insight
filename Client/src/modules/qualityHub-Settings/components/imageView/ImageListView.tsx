@@ -1,13 +1,5 @@
 import { useRef, useState } from 'react';
-import {
-  Box,
-  IconButton,
-  ImageList,
-  ImageListItem,
-  ImageListItemBar,
-  useMediaQuery,
-  useTheme
-} from '@mui/material';
+import { Box, IconButton, ImageList, ImageListItem, ImageListItemBar, useMediaQuery, useTheme } from '@mui/material';
 import { Delete } from '@mui/icons-material';
 
 import Lightbox, { ZoomRef } from 'yet-another-react-lightbox';
@@ -20,7 +12,7 @@ interface ImageListViewProps {
   imagesData: IImageData[];
 }
 
-const ImageListView = ({ imagesData } :ImageListViewProps) => {
+const ImageListView = ({ imagesData }: ImageListViewProps) => {
   const [photoIndex, setPhotoIndex] = useState<number>(-1);
   const theme = useTheme();
 
@@ -40,7 +32,7 @@ const ImageListView = ({ imagesData } :ImageListViewProps) => {
 
   return (
     <Box sx={{ width: '100%', height: 470, overflowY: 'auto' }}>
-      <ImageList variant='standard' cols={getCols()} gap={8}>
+      <ImageList variant="standard" cols={getCols()} gap={8}>
         {imagesData.map((item, index) => (
           <ImageListItem key={item.id}>
             <img
@@ -68,7 +60,6 @@ const ImageListView = ({ imagesData } :ImageListViewProps) => {
                   aria-label={`info about ${item.qualityStatus}`}
                   onClick={(e) => {
                     e.stopPropagation(); // Prevent triggering PhotoView
-                    console.info(`Delete image ${item.id}`);
                   }}
                 >
                   <Delete />
@@ -88,7 +79,7 @@ const ImageListView = ({ imagesData } :ImageListViewProps) => {
           ref: zoomRef,
           zoomInMultiplier: 2,
           maxZoomPixelRatio: 5, // Allows very deep zoom for inspections 🔍
-          scrollToZoom: true,   // Enables mouse-wheel/touchpad zoom
+          scrollToZoom: true, // Enables mouse-wheel/touchpad zoom
           pinchZoomV4: true,
         }}
         animation={{ fade: 300 }}

@@ -18,7 +18,7 @@ const ConfigurationPage = ({ signedUser }: { signedUser: Token | null }) => {
   const ShowConfigBom = signedUser && signedUser.roles?.includes('Admin');
 
   return (
-    <Grid container justifyContent="space-between" flexGrow={1} >
+    <Grid container justifyContent="space-between" flexGrow={1}>
       <Grid item margin={5}>
         {showConfigUser && (
           <Button

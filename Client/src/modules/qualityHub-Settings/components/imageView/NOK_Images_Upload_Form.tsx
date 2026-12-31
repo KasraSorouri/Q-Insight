@@ -17,45 +17,47 @@ import nokImageService from '../../services/nokImageService';
 import { IImageData } from '../../../../types/QualityHubTypes';
 
 interface IProps {
-  nokId : number;
+  nokId: number;
   qualityStatus: 'NOK' | 'OK';
-  nokCode : number;
-  station : number;
-  closeForm : (show: boolean, qualityStatus: 'NOK' | 'OK') => void;
-  setNokImages : (imagesData: IImageData[]) => void;
+  nokCode: number;
+  station: number;
+  closeForm: (show: boolean, qualityStatus: 'NOK' | 'OK') => void;
+  setNokImages: (imagesData: IImageData[]) => void;
 }
 
-const ImageFileUploader = ({ nokId, qualityStatus, nokCode, station, closeForm, setNokImages } : IProps) => {
+const ImageFileUploader = ({ nokId, qualityStatus, nokCode, station, closeForm, setNokImages }: IProps) => {
   const [files, setFiles] = useState<File[]>([]);
   const onDrop = useCallback((acceptedFiles: File[]) => {
-    const newFiles = acceptedFiles.map(file => Object.assign(file, {
-      preview: URL.createObjectURL(file),
-      statusbar: 'pending'
-    }));
-    setFiles((prev: File[]) => [ ...prev, ...newFiles ]);
+    const newFiles = acceptedFiles.map((file) =>
+      Object.assign(file, {
+        preview: URL.createObjectURL(file),
+        statusbar: 'pending',
+      }),
+    );
+    setFiles((prev: File[]) => [...prev, ...newFiles]);
   }, []);
   const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
 
-  const handleUploadFiles = async() => {
+  const handleUploadFiles = async () => {
     try {
       const formData = new FormData();
       files.forEach((file) => {
         formData.append('images', file);
       });
-      formData.append('nokId', nokId.toString() );
+      formData.append('nokId', nokId.toString());
       formData.append('qualityStatus', qualityStatus);
       formData.append('nokCode', nokCode.toString());
       formData.append('station', station.toString());
       const response = await nokImageService.uploadImage(formData);
       setNokImages(response);
       closeForm(false, qualityStatus);
-    } catch (error) {
-      console.error('Error uploading files:', error);
+    } catch {
+      return;
     }
   };
 
   const removeFile = (fileName: string) => {
-    setFiles(files.filter(file => file.name !== fileName));
+    setFiles(files.filter((file) => file.name !== fileName));
   };
 
   return (
@@ -69,7 +71,7 @@ const ImageFileUploader = ({ nokId, qualityStatus, nokCode, station, closeForm, 
           bgcolor: isDragActive ? 'action.hover' : 'background.paper',
           textAlign: 'center',
           cursor: 'pointer',
-          transition: 'all 0.2s ease'
+          transition: 'all 0.2s ease',
         }}
       >
         <input {...getInputProps()} />
@@ -87,7 +89,9 @@ const ImageFileUploader = ({ nokId, qualityStatus, nokCode, station, closeForm, 
       {/* File List*/}
       <List>
         {files.map((file, index) => (
-          <ListItem key={index} sx={{ py: 1 }}
+          <ListItem
+            key={index}
+            sx={{ py: 1 }}
             secondaryAction={
               <IconButton edge="end" onClick={() => removeFile(file.name)}>
                 <Delete color="error" />
@@ -95,12 +99,9 @@ const ImageFileUploader = ({ nokId, qualityStatus, nokCode, station, closeForm, 
             }
           >
             <ListItemIcon>
-              <InsertDriveFile color='primary' />
+              <InsertDriveFile color="primary" />
             </ListItemIcon>
-            <ListItemText
-              primary={file.name}
-              secondary={`${(file.size / 1024).toFixed(2)} KB` }
-            />
+            <ListItemText primary={file.name} secondary={`${(file.size / 1024).toFixed(2)} KB`} />
           </ListItem>
         ))}
       </List>
@@ -108,10 +109,10 @@ const ImageFileUploader = ({ nokId, qualityStatus, nokCode, station, closeForm, 
         <Button
           variant="contained"
           color="primary"
-          sx={{ ml: 2, alignSelf: 'flex-end'  }}
+          sx={{ ml: 2, alignSelf: 'flex-end' }}
           onClick={() => closeForm(false, qualityStatus)}
         >
-        cancel
+          cancel
         </Button>
         <Button
           variant="contained"
@@ -120,7 +121,7 @@ const ImageFileUploader = ({ nokId, qualityStatus, nokCode, station, closeForm, 
           onClick={() => handleUploadFiles()}
           disabled={files.length === 0}
         >
-        Upload
+          Upload
         </Button>
       </Stack>
     </Box>

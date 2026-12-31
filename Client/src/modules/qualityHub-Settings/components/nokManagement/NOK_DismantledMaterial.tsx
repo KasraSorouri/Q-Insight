@@ -71,7 +71,6 @@ const NokDismantledMaterialForm = ({
   confirmChange,
   editable,
 }: DismantleMaterialListProps) => {
-
   const [selectedMaterials, setSelectedMaterials] = useState<string[]>([]);
   const [formValues, setFormValues] = useState<FormDismantledMaterialData[]>([]);
   const [confirmActive, setConfirmActive] = useState<boolean>(false);
@@ -135,7 +134,6 @@ const NokDismantledMaterialForm = ({
     });
     setFormValues(initialFormValues);
     setSelectedMaterials(select);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [affectedMaterials, nokDismantledMaterials]);
 
   // Get Material List
@@ -455,103 +453,103 @@ const NokDismantledMaterialForm = ({
           <TableBody>
             {extraAffectedMaterials.length > 0
               ? extraAffectedMaterials.map((eMaterial) => {
-                return (
-                  <TableRow key={eMaterial.index2}>
-                    <TableCell padding="none" sx={{ width: '22px', padding: '7px' }}>
-                      <IconButton
-                        title="remove"
-                        color="primary"
-                        sx={{ width: '20px', height: '20px', padding: '0px', margin: '0px' }}
-                        onClick={() => handleExtraMatrialRemove(eMaterial.index2)}
-                      >
-                        <DeleteIcon />
-                      </IconButton>
-                    </TableCell>
-                    <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                  return (
+                    <TableRow key={eMaterial.index2}>
+                      <TableCell padding="none" sx={{ width: '22px', padding: '7px' }}>
+                        <IconButton
+                          title="remove"
+                          color="primary"
+                          sx={{ width: '20px', height: '20px', padding: '0px', margin: '0px' }}
+                          onClick={() => handleExtraMatrialRemove(eMaterial.index2)}
+                        >
+                          <DeleteIcon />
+                        </IconButton>
+                      </TableCell>
+                      <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
                         Extra
-                    </TableCell>
-                    <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
-                      <Autocomplete
-                        id="materilas"
-                        sx={{
-                          '& .MuiInputBase-input': { maxHeight: '15px', padding: '0px', width: '100px' },
-                          overflow: 'hidden',
-                          marginLeft: '-8px',
-                        }}
-                        size="small"
-                        aria-required
-                        disableClearable={true}
-                        options={materialList}
-                        isOptionEqualToValue={(option: Material, value: Material) => option.id === value.id}
-                        value={eMaterial.material}
-                        onChange={(_event, newValue) => newValue && handleAddMaterial(newValue, eMaterial.index2)}
-                        getOptionLabel={(option: { itemShortName: string }) => option.itemShortName}
-                        renderInput={(
-                          params: JSX.IntrinsicAttributes & { variant?: TextFieldVariants | undefined } & Omit<
+                      </TableCell>
+                      <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                        <Autocomplete
+                          id="materilas"
+                          sx={{
+                            '& .MuiInputBase-input': { maxHeight: '15px', padding: '0px', width: '100px' },
+                            overflow: 'hidden',
+                            marginLeft: '-8px',
+                          }}
+                          size="small"
+                          aria-required
+                          disableClearable={true}
+                          options={materialList}
+                          isOptionEqualToValue={(option: Material, value: Material) => option.id === value.id}
+                          value={eMaterial.material}
+                          onChange={(_event, newValue) => newValue && handleAddMaterial(newValue, eMaterial.index2)}
+                          getOptionLabel={(option: { itemShortName: string }) => option.itemShortName}
+                          renderInput={(
+                            params: JSX.IntrinsicAttributes & { variant?: TextFieldVariants | undefined } & Omit<
                                 OutlinedTextFieldProps | FilledTextFieldProps | StandardTextFieldProps,
                                 'variant'
                               >,
-                        ) => (
-                          <TextField
-                            {...params}
-                            placeholder="Add Material"
-                            size="small"
-                            sx={{ width: '98%', margin: '2' }}
-                            required
-                          />
-                        )}
-                      />
-                    </TableCell>
-                    <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                          ) => (
+                            <TextField
+                              {...params}
+                              placeholder="Add Material"
+                              size="small"
+                              sx={{ width: '98%', margin: '2' }}
+                              required
+                            />
+                          )}
+                        />
+                      </TableCell>
+                      <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
                         -
-                    </TableCell>
-                    <TableCell
-                      align="center"
-                      sx={{
-                        borderRight: '1px solid gray',
-                        background: eMaterial.material
-                          ? eMaterial.material.traceable
-                            ? '#FCFEA0'
-                            : '#A0F1FE'
-                          : null,
-                      }}
-                    >
-                      {eMaterial.material ? (eMaterial.material.traceable ? 'Yes' : 'No') : ''}
-                    </TableCell>
-                    <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
-                        -
-                    </TableCell>
-                    <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
-                        -
-                    </TableCell>
-                    <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
-                        -
-                    </TableCell>
-                    <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
-                      <TextField
-                        name="actualDismantledQty"
+                      </TableCell>
+                      <TableCell
+                        align="center"
                         sx={{
-                          '& .MuiInputBase-input': { maxHeight: '10px', padding: '8px', textAlign: 'center' },
-                          overflow: 'hidden',
+                          borderRight: '1px solid gray',
+                          background: eMaterial.material
+                            ? eMaterial.material.traceable
+                              ? '#FCFEA0'
+                              : '#A0F1FE'
+                            : null,
                         }}
-                        variant="filled"
-                        value={eMaterial.actualDismantledQty}
-                        //defaultValue={1}
-                        onChange={(event) => handleExtraMatrialQty(parseInt(event.target.value), eMaterial.index2)}
-                        required
-                      />
-                    </TableCell>
-                    <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
-                      <TextField
-                        name="status"
-                        sx={{
-                          '& .MuiInputBase-input': {
-                            maxHeight: '15px',
-                            padding: '5px',
-                            textAlign: 'center',
-                            width: '100px',
-                          },
-                          backgroundColor:
+                      >
+                        {eMaterial.material ? (eMaterial.material.traceable ? 'Yes' : 'No') : ''}
+                      </TableCell>
+                      <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                        -
+                      </TableCell>
+                      <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                        -
+                      </TableCell>
+                      <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                        -
+                      </TableCell>
+                      <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                        <TextField
+                          name="actualDismantledQty"
+                          sx={{
+                            '& .MuiInputBase-input': { maxHeight: '10px', padding: '8px', textAlign: 'center' },
+                            overflow: 'hidden',
+                          }}
+                          variant="filled"
+                          value={eMaterial.actualDismantledQty}
+                          //defaultValue={1}
+                          onChange={(event) => handleExtraMatrialQty(parseInt(event.target.value), eMaterial.index2)}
+                          required
+                        />
+                      </TableCell>
+                      <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                        <TextField
+                          name="status"
+                          sx={{
+                            '& .MuiInputBase-input': {
+                              maxHeight: '15px',
+                              padding: '5px',
+                              textAlign: 'center',
+                              width: '100px',
+                            },
+                            backgroundColor:
                               eMaterial.materialStatus === MaterialStatus.OK
                                 ? '#A8F285'
                                 : eMaterial.materialStatus === MaterialStatus.IQC
@@ -559,25 +557,25 @@ const NokDismantledMaterialForm = ({
                                   : eMaterial.materialStatus === MaterialStatus.CLAIMABLE
                                     ? '#44bafc'
                                     : '#f93a00',
-                          overflow: 'hidden',
-                          marginLeft: '-10px',
-                        }}
-                        select
-                        value={eMaterial.materialStatus}
-                        onChange={(event) =>
-                          handleExtraMatrialStatus(event.target.value as MaterialStatus, eMaterial.index2)
-                        }
-                      >
-                        {Object.values(MaterialStatus).map((option) => (
-                          <MenuItem key={option} value={option}>
-                            {option}
-                          </MenuItem>
-                        ))}
-                      </TextField>
-                    </TableCell>
-                  </TableRow>
-                );
-              })
+                            overflow: 'hidden',
+                            marginLeft: '-10px',
+                          }}
+                          select
+                          value={eMaterial.materialStatus}
+                          onChange={(event) =>
+                            handleExtraMatrialStatus(event.target.value as MaterialStatus, eMaterial.index2)
+                          }
+                        >
+                          {Object.values(MaterialStatus).map((option) => (
+                            <MenuItem key={option} value={option}>
+                              {option}
+                            </MenuItem>
+                          ))}
+                        </TextField>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
               : null}
             {sortedMaterials.map((material) => {
               const isItemSelected = isSelected(material.index2);
@@ -694,17 +692,17 @@ const NokDismantledMaterialForm = ({
                       >
                         {material.reusable === 'NO'
                           ? Object.values(MaterialStatus)
-                            .filter((status) => status !== 'OK')
-                            .map((option) => (
+                              .filter((status) => status !== 'OK')
+                              .map((option) => (
+                                <MenuItem key={option} value={option}>
+                                  {option}
+                                </MenuItem>
+                              ))
+                          : Object.values(MaterialStatus).map((option) => (
                               <MenuItem key={option} value={option}>
                                 {option}
                               </MenuItem>
-                            ))
-                          : Object.values(MaterialStatus).map((option) => (
-                            <MenuItem key={option} value={option}>
-                              {option}
-                            </MenuItem>
-                          ))}
+                            ))}
                       </TextField>
                     ) : (
                       ''

@@ -14,14 +14,12 @@ interface IImageViewerProps {
   closeWindow: () => void;
 }
 
-
 const ImageViewer = ({ images, closeWindow }: IImageViewerProps) => {
-  const [selectedNokImage, setSelectedNokImage] = useState<IImage|null>(null);
-  const [selectedOkImage, setSelectedOkImage] = useState<IImage|null>(null);
+  const [selectedNokImage, setSelectedNokImage] = useState<IImage | null>(null);
+  const [selectedOkImage, setSelectedOkImage] = useState<IImage | null>(null);
 
-  const nokImagesData = images.filter(image => image.qualityStatus === 'NOK');
-  const okImagesData = images.filter(image => image.qualityStatus === 'OK');
-
+  const nokImagesData = images.filter((image) => image.qualityStatus === 'NOK');
+  const okImagesData = images.filter((image) => image.qualityStatus === 'OK');
 
   return (
     <Paper
@@ -36,13 +34,34 @@ const ImageViewer = ({ images, closeWindow }: IImageViewerProps) => {
         </Grid>
       </Box>
       <Grid>
-        <Box sx={{ width: '100%', height: 'auto', display:'flex', alignItems:'center', overflowX: 'hidden', gap: 1 }}>
-          <ImageListBar imagesData={nokImagesData} status={'NOK'} selectImage={setSelectedNokImage} selected={selectedNokImage?.id} />
-          <ImageListBar imagesData={okImagesData} status={'OK'} selectImage={setSelectedOkImage} selected={selectedOkImage?.id} />
+        <Box sx={{ width: '100%', height: 'auto', display: 'flex', alignItems: 'center', overflowX: 'hidden', gap: 1 }}>
+          <ImageListBar
+            imagesData={nokImagesData}
+            status={'NOK'}
+            selectImage={setSelectedNokImage}
+            selected={selectedNokImage?.id}
+          />
+          <ImageListBar
+            imagesData={okImagesData}
+            status={'OK'}
+            selectImage={setSelectedOkImage}
+            selected={selectedOkImage?.id}
+          />
         </Box>
         <Divider sx={{ marginY: 0.5 }} />
-        {(selectedNokImage && selectedOkImage) ? <ImageComparisonView left={selectedNokImage?.filePath || ''} right={selectedOkImage?.filePath || ''} onCloseLeft={() => setSelectedNokImage(null)}  onCloseRight={() => setSelectedOkImage(null)}/> :
-          <ImageView image={selectedNokImage?.filePath || selectedOkImage?.filePath || ''} qualityStatus={selectedNokImage ? 'NOK' : 'OK'} />}
+        {selectedNokImage && selectedOkImage ? (
+          <ImageComparisonView
+            left={selectedNokImage?.filePath || ''}
+            right={selectedOkImage?.filePath || ''}
+            onCloseLeft={() => setSelectedNokImage(null)}
+            onCloseRight={() => setSelectedOkImage(null)}
+          />
+        ) : (
+          <ImageView
+            image={selectedNokImage?.filePath || selectedOkImage?.filePath || ''}
+            qualityStatus={selectedNokImage ? 'NOK' : 'OK'}
+          />
+        )}
       </Grid>
     </Paper>
   );

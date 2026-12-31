@@ -44,7 +44,6 @@ interface EnhancedTableHeadProps {
 }
 
 const NokCostForm = ({ nokId, readonly }: NokCostProps) => {
-
   const blankMaterialData: MaterialData = {
     materialId: 0,
     materialName: '',
@@ -191,8 +190,10 @@ const NokCostForm = ({ nokId, readonly }: NokCostProps) => {
           name="totalPrice"
           label="Total Price"
           sx={{ width: '20%', margin: '10px' }}
-          type='number'
-          value={materialData.reduce((total, material) => total + Number(material.unitPrice) * Number(material.dismantledQty), 0).toFixed(2)}
+          type="number"
+          value={materialData
+            .reduce((total, material) => total + Number(material.unitPrice) * Number(material.dismantledQty), 0)
+            .toFixed(2)}
           InputProps={{ readOnly: true }}
         />
       </Box>

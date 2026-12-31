@@ -36,7 +36,6 @@ type NokCodeListProps = {
 };
 
 const NokCodeList = ({ nokCodes, displayNokCodeForm, selectNokCode }: NokCodeListProps) => {
-
   // Sort Items
   const [sort, setSort] = useState<{ sortItem: keyof NokCode; sortOrder: number }>({
     sortItem: 'nokCode',

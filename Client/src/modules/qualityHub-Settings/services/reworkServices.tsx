@@ -42,10 +42,9 @@ const createRework = async (reworkData: NewRework): Promise<Rework | unknown> =>
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create rework fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -63,10 +62,9 @@ const editRework = async (reworkData: NewRework): Promise<Rework | unknown> => {
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create rework fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

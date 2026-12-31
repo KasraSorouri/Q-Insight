@@ -133,31 +133,31 @@ const UserManagement = () => {
   let filteredUsers = userResults.data;
 
   switch (filterParameter?.userActive) {
-  case 'yes':
-    filteredUsers = filteredUsers?.filter((user) => user.active === true);
-    break;
-  case 'no':
-    filteredUsers = filteredUsers?.filter((user) => user.active === false);
-    break;
-  case 'all':
-    filteredUsers;
-    break;
-  default:
-    filteredUsers;
+    case 'yes':
+      filteredUsers = filteredUsers?.filter((user) => user.active === true);
+      break;
+    case 'no':
+      filteredUsers = filteredUsers?.filter((user) => user.active === false);
+      break;
+    case 'all':
+      filteredUsers;
+      break;
+    default:
+      filteredUsers;
   }
 
   switch (filterParameter?.roleActive) {
-  case 'yes':
-    filteredRoles = filteredRoles?.filter((role) => role.active === true);
-    break;
-  case 'no':
-    filteredRoles = filteredRoles?.filter((role) => role.active === false);
-    break;
-  case 'all':
-    filteredRoles;
-    break;
-  default:
-    filteredRoles;
+    case 'yes':
+      filteredRoles = filteredRoles?.filter((role) => role.active === true);
+      break;
+    case 'no':
+      filteredRoles = filteredRoles?.filter((role) => role.active === false);
+      break;
+    case 'all':
+      filteredRoles;
+      break;
+    default:
+      filteredRoles;
   }
 
   if (filterParameter && filterParameter.right) {
@@ -229,7 +229,15 @@ const UserManagement = () => {
 
   return (
     <Paper
-      sx={{ border: 'solid', borderRadius: 2, borderColor: '#1976d270', width: '100%', marginTop: 1, marginRight: '2px' , height: '98%' }}
+      sx={{
+        border: 'solid',
+        borderRadius: 2,
+        borderColor: '#1976d270',
+        width: '100%',
+        marginTop: 1,
+        marginRight: '2px',
+        height: '98%',
+      }}
     >
       <Box display="flex" justifyContent="space-between" alignItems="center" borderRadius={2} bgcolor={'#1976d270'}>
         <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>

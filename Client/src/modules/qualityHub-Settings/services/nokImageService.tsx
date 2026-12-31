@@ -4,10 +4,8 @@ import { api_url } from '../../../configs/config';
 import setToken from '../../usersAndAuthentications/services/authentication';
 import { IImageData } from '../../../types/QualityHubTypes';
 
-
-
 // Upload NOK Images
-const uploadImage  = async(formData: FormData): Promise< IImageData[]> => {
+const uploadImage = async (formData: FormData): Promise<IImageData[]> => {
   const token = setToken();
   const config = {
     headers: {
@@ -21,10 +19,9 @@ const uploadImage  = async(formData: FormData): Promise< IImageData[]> => {
     return res.data.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nokImage fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }
@@ -41,10 +38,9 @@ const getNokImages = async (nokId: number): Promise<IImageData[]> => {
     return res.data.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('get nokImages fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }

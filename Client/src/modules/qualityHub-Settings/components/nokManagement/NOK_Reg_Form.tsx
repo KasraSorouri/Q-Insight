@@ -109,7 +109,6 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
 
   useEffect(() => {
     setFormValues(initFormValues);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formType, nokData]);
 
   // Get Production List
@@ -156,13 +155,13 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
   };
 
   // Register NOK
-  const registerNok = async() : Promise<NokData> => {
+  const registerNok = async (): Promise<NokData> => {
     if (
       formValues.product &&
-        formValues.initNokCode &&
-        formValues.detectedStation &&
-        formValues.detectedShift &&
-        formValues.detectTime
+      formValues.initNokCode &&
+      formValues.detectedStation &&
+      formValues.detectedShift &&
+      formValues.detectTime
     ) {
       const newNokData: NewNokData = {
         productId: formValues.product.id,
@@ -196,9 +195,9 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
       const form = event.currentTarget.form;
       if (form && form.reportValidity()) {
         const result = await registerNok();
-        setFormValues(prevValues => ({
+        setFormValues((prevValues) => ({
           ...prevValues,
-          nokId: result.id
+          nokId: result.id,
         }));
         setOpenFileUpload(true);
       }
@@ -228,7 +227,16 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                       OutlinedTextFieldProps | FilledTextFieldProps | StandardTextFieldProps,
                       'variant'
                     >,
-                ) => <TextField {...params} label="Product" placeholder="Product" size="small" required sx={compactTextFieldSx} />}
+                ) => (
+                  <TextField
+                    {...params}
+                    label="Product"
+                    placeholder="Product"
+                    size="small"
+                    required
+                    sx={compactTextFieldSx}
+                  />
+                )}
               />
             </Grid>
             <Grid item xs={12} sm={6} lg={3}>
@@ -262,7 +270,16 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                       OutlinedTextFieldProps | FilledTextFieldProps | StandardTextFieldProps,
                       'variant'
                     >,
-                ) => <TextField {...params} label="Shift" placeholder="Shift" size="small" required sx={compactTextFieldSx} />}
+                ) => (
+                  <TextField
+                    {...params}
+                    label="Shift"
+                    placeholder="Shift"
+                    size="small"
+                    required
+                    sx={compactTextFieldSx}
+                  />
+                )}
               />
             </Grid>
             <Grid item xs={12} sm={6} lg={3}>
@@ -306,7 +323,16 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                       OutlinedTextFieldProps | FilledTextFieldProps | StandardTextFieldProps,
                       'variant'
                     >,
-                ) => <TextField {...params} label="Station" placeholder="Add Station" size="small" required sx={compactTextFieldSx} />}
+                ) => (
+                  <TextField
+                    {...params}
+                    label="Station"
+                    placeholder="Add Station"
+                    size="small"
+                    required
+                    sx={compactTextFieldSx}
+                  />
+                )}
               />
             </Grid>
             <Grid item xs={12} sm={6} lg={4}>
@@ -327,7 +353,16 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                       OutlinedTextFieldProps | FilledTextFieldProps | StandardTextFieldProps,
                       'variant'
                     >,
-                ) => <TextField {...params} label="NOK Code" placeholder="NOK Code" size="small" required sx={compactTextFieldSx} />}
+                ) => (
+                  <TextField
+                    {...params}
+                    label="NOK Code"
+                    placeholder="NOK Code"
+                    size="small"
+                    required
+                    sx={compactTextFieldSx}
+                  />
+                )}
               />
             </Grid>
             <Grid item xs={12} lg={5}>
@@ -345,13 +380,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
             </Grid>
           </Grid>
           {formType !== 'VIEW' && (
-            <Grid
-              container
-              spacing={1}
-              alignItems="stretch"
-              sx={{ mt: 0 }}
-              justifyContent="flex-end"
-            >
+            <Grid container spacing={1} alignItems="stretch" sx={{ mt: 0 }} justifyContent="flex-end">
               <Grid
                 item
                 xs={12}
@@ -397,12 +426,19 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
         </Grid>
       </form>
       <Divider />
-      { formType === 'ADD' && <ImageListView imagesData={nokImages} /> }
-      <Dialog open={openfileUpload} onClose={() => setOpenFileUpload(false)} fullWidth maxWidth='md'>
+      {formType === 'ADD' && <ImageListView imagesData={nokImages} />}
+      <Dialog open={openfileUpload} onClose={() => setOpenFileUpload(false)} fullWidth maxWidth="md">
         <DialogTitle>Upload Images</DialogTitle>
         <Divider />
         <DialogContent>
-          <ImageFileUploader  nokId={nokData?.id||0} qualityStatus='NOK' nokCode={nokData?.initNokCode?.id || 0} station={nokData?.detectedStation?.id || 0} closeForm={setOpenFileUpload}  setNokImages={setNokImages} />
+          <ImageFileUploader
+            nokId={nokData?.id || 0}
+            qualityStatus="NOK"
+            nokCode={nokData?.initNokCode?.id || 0}
+            station={nokData?.detectedStation?.id || 0}
+            closeForm={setOpenFileUpload}
+            setNokImages={setNokImages}
+          />
         </DialogContent>
       </Dialog>
     </Box>

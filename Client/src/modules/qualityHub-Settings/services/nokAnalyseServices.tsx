@@ -39,10 +39,9 @@ const createNokAnalyse = async (nokAnalyseData: NewNokAnalyseData): Promise<NokA
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nokDetect fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }
@@ -60,10 +59,9 @@ const removeNokAnalyse = async (nokAnalyseId: number): Promise<boolean> => {
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('remove nokAnalyse fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }
@@ -81,10 +79,9 @@ const updateStatus = async (nokAnalyseId: number, status: AnalyzeStatus): Promis
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('set Analyse is Done fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }

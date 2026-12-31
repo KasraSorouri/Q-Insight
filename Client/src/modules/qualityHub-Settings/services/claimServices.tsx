@@ -30,7 +30,7 @@ const editClaimStatus = async (id: number, claimData: Claim): Promise<ClaimListD
     if (err instanceof Error) {
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

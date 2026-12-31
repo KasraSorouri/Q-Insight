@@ -26,7 +26,7 @@ function App() {
   }, []);
 
   return (
-    <div style={{ width: '99vw', display: 'flex', height:'98vh', flexDirection: 'column' }}>
+    <div style={{ width: '99vw', display: 'flex', height: '98vh', flexDirection: 'column' }}>
       <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Navigation signedUser={user} />
         <Notification />

@@ -296,7 +296,7 @@ const ReworkForm = ({ reworkData, formType, product, displayReworkForm, updateRe
                   sx={{ marginLeft: 2, marginTop: 1, width: '18%', minWidth: '200px' }}
                   size="small"
                   aria-required
-                  disabled={(formType === 'VIEW')}
+                  disabled={formType === 'VIEW'}
                   options={stationList}
                   isOptionEqualToValue={(option: Station, value: Station) => option.stationName === value.stationName}
                   value={formValues.station ? formValues.station : null}
@@ -314,7 +314,7 @@ const ReworkForm = ({ reworkData, formType, product, displayReworkForm, updateRe
                   sx={{ marginLeft: 2, marginTop: 1, width: '12%', minWidth: '130px' }}
                   size="small"
                   aria-required
-                  disabled={(formType === 'VIEW')}
+                  disabled={formType === 'VIEW'}
                   options={nokCodeList}
                   isOptionEqualToValue={(option: NokCode, value: NokCode) => option.nokCode === value.nokCode}
                   value={formValues.nokCode ? formValues.nokCode : null}

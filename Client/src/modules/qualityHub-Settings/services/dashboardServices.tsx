@@ -36,7 +36,7 @@ const getNokDashboardData = async (): Promise<DetectedNokData[]> => {
     if (err instanceof Error) {
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }
@@ -68,7 +68,7 @@ const getNokAnanysedData = async (): Promise<DashboardNokAnalysedData> => {
     if (err instanceof Error) {
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }
@@ -99,10 +99,9 @@ const getTop_N_NokData = async (): Promise<DashboardTopNokData> => {
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('get Top N NOK Dashboard Data fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }

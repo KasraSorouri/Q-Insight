@@ -34,10 +34,9 @@ const createNokDetect = async (nokDetectData: NewNokData): Promise<NokData> => {
     return res.data as NokData;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nokDetect fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }
@@ -56,10 +55,9 @@ const editNokDetect = async (nokDetectData: NewNokData): Promise<NokData | unkno
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nokDetect fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

@@ -131,7 +131,6 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
       });
     };
     getInitData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nokId]);
 
   // get Station List
@@ -167,7 +166,6 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
 
   // Handle Select Rework
   const handleSelectRework = (reworks: Rework[]) => {
-
     const affectedMaterials: AffectedMaterial[] = [];
     let affectedReciepies: number[] = [];
     const newNokReworks = reworks.map((rework) => {

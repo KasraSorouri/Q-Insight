@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useQuery, useQueryClient } from 'react-query';
 
 import { Grid, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
@@ -19,10 +19,9 @@ const NokDetectDashboard = () => {
     retry: 1,
   });
 
-  console.log('NOK Dashboard Data:', queryResult.data);
   useSocketEvent('nokDashboardUpdate', () => {
     queryClient.invalidateQueries('nokDashboard');
-  });    
+  });
 
   const nokDashboardData = queryResult?.data || ([] as DetectedNokData[]);
 

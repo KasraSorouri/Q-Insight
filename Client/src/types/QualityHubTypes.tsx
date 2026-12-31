@@ -191,8 +191,10 @@ export interface NokData {
   removeReport?: boolean;
 }
 
-export interface NewNokData
-  extends Omit<NokData, 'id' | 'product' | 'initNokCode' | 'detectedStation' | 'detectedShift'> {
+export interface NewNokData extends Omit<
+  NokData,
+  'id' | 'product' | 'initNokCode' | 'detectedStation' | 'detectedShift'
+> {
   id?: number;
   productId: number;
   detectStationId: number;
@@ -248,8 +250,10 @@ export interface NokAnalyseData {
   costResult?: { [key: string]: number };
 }
 
-export interface NewNokAnalyseData
-  extends Omit<NokAnalyseData, 'id' | 'nok' | 'nokCode' | 'causeStation' | 'causeShift' | 'classCode' | 'costResult'> {
+export interface NewNokAnalyseData extends Omit<
+  NokAnalyseData,
+  'id' | 'nok' | 'nokCode' | 'causeStation' | 'causeShift' | 'classCode' | 'costResult'
+> {
   id?: number;
   nokId: number;
   nokCodeId: number;
@@ -291,11 +295,10 @@ export interface Rework {
   rwDismantledMaterials?: RwDismantledMaterial[];
 }
 
-export interface NewRework
-  extends Omit<
-    Rework,
-    'id' | 'product' | 'nokCode' | 'station' | 'useRecipe' | 'reworkRecipes' | 'affectedRecipes' | 'creationDate'
-  > {
+export interface NewRework extends Omit<
+  Rework,
+  'id' | 'product' | 'nokCode' | 'station' | 'useRecipe' | 'reworkRecipes' | 'affectedRecipes' | 'creationDate'
+> {
   id?: number;
   productId: number;
   nokCodeId: number;
@@ -397,8 +400,10 @@ export interface NokRework {
   reworkStatus: ReworkStatus;
 }
 
-export interface NewNokReworkData
-  extends Omit<NokRework, 'operator' | 'reworkShift' | 'reworkStation' | 'affectedRecipes' | 'nokDismantleMaterials'> {
+export interface NewNokReworkData extends Omit<
+  NokRework,
+  'operator' | 'reworkShift' | 'reworkStation' | 'affectedRecipes' | 'nokDismantleMaterials'
+> {
   reworkOperator: string;
   reworkShift: number;
   reworkStation: number | undefined;
@@ -493,9 +498,8 @@ export interface IImageData {
 export interface IImage {
   id: number;
   filePath: string;
-  qualityStatus?: string
+  qualityStatus?: string;
   imageDescription?: string;
   imageType?: string;
   nokId?: number;
 }
-

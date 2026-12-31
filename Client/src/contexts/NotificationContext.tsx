@@ -20,7 +20,6 @@ export const NotificationContextProvider = ({ children }: NotificationContextPro
   return <NotificationContext.Provider value={value}>{children}</NotificationContext.Provider>;
 };
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const useNotificationValue = (): NotificationType | null => {
   const context = useContext(NotificationContext);
   if (!context) {
@@ -29,7 +28,6 @@ export const useNotificationValue = (): NotificationType | null => {
   return context.notification;
 };
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const useNotificationSet = (): React.Dispatch<React.SetStateAction<NotificationType | null>> => {
   const context = useContext(NotificationContext);
   if (!context) {

@@ -117,7 +117,6 @@ const compactAutocompleteListboxSx = {
 };
 
 const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromProps) => {
-
   const submitTitle = formType === 'ADD' ? 'Add' : 'Update';
 
   const initFormValues: FormData = {
@@ -141,10 +140,12 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
   const [showCostForm, setShowCostForm] = useState<boolean>(false);
   const [status, setStatus] = useState<AnalyzeStatus>(initAnalyseStatus);
 
-  const [openImagesUpload, setOpenImagesUpload] = useState<{ show: boolean , qualityStatus: 'OK' | 'NOK' }>({show:false, qualityStatus: 'NOK'});
-  const [openImages, setOpenImages] = useState<boolean>(false)
+  const [openImagesUpload, setOpenImagesUpload] = useState<{ show: boolean; qualityStatus: 'OK' | 'NOK' }>({
+    show: false,
+    qualityStatus: 'NOK',
+  });
+  const [openImages, setOpenImages] = useState<boolean>(false);
   const [_nokImages, setNokImages] = useState<IImageData[]>([]);
-  
 
   useEffect(() => {
     const getInitData = async () => {
@@ -222,7 +223,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
       const result = await nokRcaServices.createNokRca(rca);
       rcaList = rcaList.concat(result);
       return true;
-    } catch (error) {
+    } catch {
       return false;
     }
   };
@@ -278,14 +279,14 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
 
   // Handle NOK Images Upload
   const handleNokImageUpload = () => {
-    setOpenImagesUpload({show:true, qualityStatus: 'NOK'});
-  }
+    setOpenImagesUpload({ show: true, qualityStatus: 'NOK' });
+  };
 
   // Handle Ok Images Upload
   const handleOkImageUpload = () => {
-    setOpenImagesUpload({show:true, qualityStatus: 'OK'});
-  }
-  
+    setOpenImagesUpload({ show: true, qualityStatus: 'OK' });
+  };
+
   return (
     <Grid container direction={'column'}>
       <Grid container direction={'row'}>
@@ -298,23 +299,16 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
           </Grid>
           <Divider sx={{ margin: 1 }} />
           <Grid item sx={{ background: '#FEC0D4', marginLeft: 1 }}>
-            <Stack
-              direction="row"
-              justifyContent="space-between"
-              alignItems="center"
-              sx={{ px: 1.5, pt: 1.5 }}
-            >
-              <Typography variant="h5">
-                Origin of NOK
-              </Typography>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ px: 1.5, pt: 1.5 }}>
+              <Typography variant="h5">Origin of NOK</Typography>
               <Stack direction="row" spacing={1}>
                 <Button
                   type="button"
                   variant="contained"
                   size="small"
-                  sx={{ height: '38px', minWidth: '38px', backgroundColor:'#50fc50' }}
+                  sx={{ height: '38px', minWidth: '38px', backgroundColor: '#50fc50' }}
                   onClick={handleOkImageUpload}
-                  title='Add OK Images'
+                  title="Add OK Images"
                 >
                   <AddAPhotoIcon />
                 </Button>
@@ -322,9 +316,9 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
                   type="button"
                   variant="contained"
                   size="small"
-                  sx={{ height: '38px', minWidth: '38px', backgroundColor:'#fc5050' }}
+                  sx={{ height: '38px', minWidth: '38px', backgroundColor: '#fc5050' }}
                   onClick={handleNokImageUpload}
-                  title='Add NOK Images'
+                  title="Add NOK Images"
                 >
                   <AddAPhotoIcon />
                 </Button>
@@ -357,7 +351,9 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
                             option.stationName === value.stationName
                           }
                           value={formValues.causeStation ? formValues.causeStation : null}
-                          onChange={(_event, newValue) => newValue && handleAutoCompeletChange('causeStation', newValue)}
+                          onChange={(_event, newValue) =>
+                            newValue && handleAutoCompeletChange('causeStation', newValue)
+                          }
                           getOptionLabel={(option: { stationName: string }) => option.stationName}
                           renderInput={(params) => (
                             <TextField
@@ -410,7 +406,14 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
                           onChange={(_event, newValue) => newValue && handleAutoCompeletChange('causeShift', newValue)}
                           getOptionLabel={(option: { shiftName: string }) => option.shiftName}
                           renderInput={(params) => (
-                            <TextField {...params} label="Shift" placeholder="Shift" size="small" required sx={compactTextFieldSx} />
+                            <TextField
+                              {...params}
+                              label="Shift"
+                              placeholder="Shift"
+                              size="small"
+                              required
+                              sx={compactTextFieldSx}
+                            />
                           )}
                         />
                       </Grid>
@@ -467,7 +470,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
               updateStatus={setStatus}
             />
             <Box marginLeft={2}>
-              <Typography variant='body1'>Dismantled Material Cost</Typography>
+              <Typography variant="body1">Dismantled Material Cost</Typography>
               <Table size="small" sx={{ maxWidth: '250px', marginTop: 1 }}>
                 <TableBody>
                   <TableRow>
@@ -494,13 +497,13 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
             </Box>
             <Stack direction={'column'} spacing={1} marginLeft={2}>
               <Button variant="contained" sx={{ marginLeft: 2 }} onClick={() => setShowReworkForm(true)}>
-              Rework
+                Rework
               </Button>
               <Button variant="contained" sx={{ marginLeft: 2 }} onClick={() => setShowCostForm(true)}>
-              Calculate Cost
+                Calculate Cost
               </Button>
               <Button variant="contained" sx={{ marginLeft: 2 }} onClick={() => analyseStatusHandler()}>
-              Update Status
+                Update Status
               </Button>
               <Button
                 onClick={() => removeNok(null)}
@@ -509,7 +512,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
                 size="small"
                 sx={{ margin: 1, marginLeft: 1, width: 'auto', height: '38px' }}
               >
-              Back
+                Back
               </Button>
               <Button
                 onClick={() => setOpenImages(true)}
@@ -517,7 +520,8 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
                 color="primary"
                 size="small"
                 sx={{ margin: 1, marginLeft: 1, width: 'auto', height: '38px' }}
-              >Images
+              >
+                Images
               </Button>
             </Stack>
           </Stack>
@@ -555,7 +559,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
           </IconButton>
         </DialogTitle>
         <DialogContent>
-          <NokReworkForm nokId={nokId} formType={'ADD'} removeNok={() => console.log()} />
+          <NokReworkForm nokId={nokId} formType={'ADD'} removeNok={() => removeNok(null)} />
         </DialogContent>
       </Dialog>
       <Dialog
@@ -585,13 +589,13 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
         <DialogContent>
           <NokCostForm nokId={nokId} formType={'ADD'} readonly={false} />
         </DialogContent>
-        </Dialog>
-        <Dialog
-          open={openImagesUpload.show}
-          onClose={() => setOpenImagesUpload({ show: false, qualityStatus: openImagesUpload.qualityStatus })}
-          fullWidth
-          maxWidth='md'
-        >
+      </Dialog>
+      <Dialog
+        open={openImagesUpload.show}
+        onClose={() => setOpenImagesUpload({ show: false, qualityStatus: openImagesUpload.qualityStatus })}
+        fullWidth
+        maxWidth="md"
+      >
         <DialogTitle>Upload Images</DialogTitle>
         <Divider />
         <DialogContent>
@@ -606,7 +610,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
         </DialogContent>
       </Dialog>
       <Dialog open={openImages} onClose={() => setOpenImages(false)} fullWidth maxWidth={'xl'}>
-          <ImageAnalyse nokId={nokId} closeWindow={() => setOpenImages(false)}/>
+        <ImageAnalyse nokId={nokId} closeWindow={() => setOpenImages(false)} />
       </Dialog>
     </Grid>
   );

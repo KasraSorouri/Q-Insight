@@ -34,10 +34,9 @@ const createNokRca = async (nokRcaData: NewRca): Promise<RCA> => {
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nokDetect fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }
@@ -55,10 +54,9 @@ const removeNokRca = async (nokRcaId: number): Promise<boolean> => {
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('remove nokRca fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
       throw new Error('An unexpected error occurred');
     }
   }

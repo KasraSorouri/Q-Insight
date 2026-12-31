@@ -39,13 +39,13 @@ const SignIn = () => {
       const response = await loginServices.login(credentials);
       const user = response
         ? {
-          firstName: response.firstName,
-          lastName: response.lastName,
-          username: response.username,
-          token: response.token,
-          roles: response.roles,
-          rights: response.rights,
-        }
+            firstName: response.firstName,
+            lastName: response.lastName,
+            username: response.username,
+            token: response.token,
+            roles: response.roles,
+            rights: response.rights,
+          }
         : null;
 
       window.localStorage.setItem('QualityHub_SignedUser', JSON.stringify(user));

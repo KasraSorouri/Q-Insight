@@ -22,10 +22,9 @@ const createMachine = async (machineData: MachineData): Promise<Machine | unknow
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create machine fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -43,10 +42,9 @@ const editMachine = async (machineData: MachineData): Promise<Machine | unknown>
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create machine fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

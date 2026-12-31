@@ -22,10 +22,9 @@ const createStation = async (stationData: NewStation): Promise<Station | unknown
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create station fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -43,10 +42,9 @@ const editStation = async (stationData: NewStation): Promise<Station | unknown> 
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create station fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

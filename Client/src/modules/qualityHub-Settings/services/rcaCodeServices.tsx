@@ -22,10 +22,9 @@ const createRcaCode = async (rcaCodeData: RcaCodeData): Promise<RcaCode | unknow
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create rcaCode fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -43,10 +42,9 @@ const editRcaCode = async (rcaCodeData: RcaCodeData): Promise<RcaCode | unknown>
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create rcaCode fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

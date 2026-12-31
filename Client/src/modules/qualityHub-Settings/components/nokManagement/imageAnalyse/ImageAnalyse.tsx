@@ -1,39 +1,29 @@
-import { useEffect, useState } from "react";
-import { IImage } from "../../../../../types/QualityHubTypes";
-import nokImageService from "../../../services/nokImageService";
-import ImageViewer from "../../imageView/ImageViewer";
-
-
+import { useEffect, useState } from 'react';
+import { IImage } from '../../../../../types/QualityHubTypes';
+import nokImageService from '../../../services/nokImageService';
+import ImageViewer from '../../imageView/ImageViewer';
 
 interface IImageAnalyseProps {
   nokId: number;
   closeWindow: () => void;
 }
 
-
-const ImageAnalyse = ({nokId, closeWindow} : IImageAnalyseProps) => {
-
+const ImageAnalyse = ({ nokId, closeWindow }: IImageAnalyseProps) => {
   const [nokImages, setNokImages] = useState<IImage[]>([]);
-  
-   // Download NOK Images
+
+  // Download NOK Images
   useEffect(() => {
-    // Fetch NOK Images 
+    // Fetch NOK Images
     const fetchNokImages = async () => {
       try {
         const response = await nokImageService.getNokImages(nokId);
         setNokImages(response);
-      } catch (err) {
-        console.log(err);
-      }
+      } catch {}
     };
     fetchNokImages();
-    
-  },[nokId]);
+  }, [nokId]);
 
-
-  return (
-    <ImageViewer images={nokImages} closeWindow={closeWindow} />
-  )
-}
+  return <ImageViewer images={nokImages} closeWindow={closeWindow} />;
+};
 
 export default ImageAnalyse;

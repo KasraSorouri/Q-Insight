@@ -34,10 +34,9 @@ const createNokCost = async (nokCostData: NewNokCostData): Promise<NokRework | u
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nokDetect fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -55,10 +54,9 @@ const editNokCost = async (nokReworkData: NewNokReworkData): Promise<NokRework |
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nokDetect fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

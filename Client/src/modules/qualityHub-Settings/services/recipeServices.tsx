@@ -28,10 +28,9 @@ const createRecipe = async (recipeData: RecipeData): Promise<Recipe | unknown> =
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create recipe fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -49,10 +48,9 @@ const editRecipe = async (recipeData: RecipeData): Promise<Recipe | unknown> => 
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create recipe fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

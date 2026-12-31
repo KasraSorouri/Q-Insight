@@ -22,7 +22,6 @@ export const UserContextProvider = ({ children }: UserContextProviderProps) => {
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
 };
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const useUserValue = (): Token | null => {
   const context = useContext(UserContext);
   if (!context) {
@@ -31,7 +30,6 @@ export const useUserValue = (): Token | null => {
   return context.user;
 };
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const useUserSet = (): React.Dispatch<React.SetStateAction<Token | null>> => {
   const context = useContext(UserContext);
   if (!context) {

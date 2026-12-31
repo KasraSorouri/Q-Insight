@@ -22,10 +22,9 @@ const createMaterial = async (materialData: NewMaterial): Promise<Material | unk
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create material fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -43,10 +42,9 @@ const editMaterial = async (materialData: NewMaterial): Promise<Material | unkno
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create material fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

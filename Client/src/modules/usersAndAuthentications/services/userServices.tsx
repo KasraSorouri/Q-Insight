@@ -22,10 +22,9 @@ const createUser = async (userData: NewUser): Promise<UserBase | unknown> => {
     return res.data;
   } catch (err: unknown) {
     if (axios.isAxiosError(err)) {
-      console.log('create user fail =>', err.response?.data.error);
       throw new Error(`${err.response?.data.error}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -43,10 +42,9 @@ const editUser = async (userData: UserUpdate): Promise<UserBase | unknown> => {
     return res.data;
   } catch (err: unknown) {
     if (axios.isAxiosError(err)) {
-      console.log('create user fail =>', err.response?.data.error);
       throw new Error(`${err.response?.data.error}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

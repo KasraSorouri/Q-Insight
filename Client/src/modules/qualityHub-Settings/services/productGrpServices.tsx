@@ -22,10 +22,9 @@ const createProductGrp = async (productGrpData: NewProductGrp): Promise<ProductG
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create product fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -43,10 +42,9 @@ const editProductGrp = async (productGrpData: NewProductGrp): Promise<ProductGro
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create product fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

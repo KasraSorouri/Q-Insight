@@ -40,7 +40,6 @@ const editRight = async (rightData: Right): Promise<Right | unknown> => {
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('update role fail =>', err.message);
       throw new Error(`${err.message}`);
     }
   }

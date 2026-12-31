@@ -30,7 +30,7 @@ const HomePageSubMenu = () => {
         width: '99.7%',
         height: '98.5%',
         display: 'flex',
-        flexGrow: 1
+        flexGrow: 1,
       }}
     >
       <Stack direction={'row'} width={'100%'} flexDirection={'row'} flexGrow={1}>

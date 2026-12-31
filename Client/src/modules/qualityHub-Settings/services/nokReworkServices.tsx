@@ -28,10 +28,9 @@ const createNokRework = async (nokReworkData: NewNokReworkData): Promise<NokRewo
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nokDetect fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -49,10 +48,9 @@ const editNokRework = async (nokReworkData: NewNokReworkData): Promise<NokRework
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nokDetect fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

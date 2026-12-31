@@ -15,20 +15,21 @@ const SystemSetting = () => {
   const navigate = useNavigate();
 
   type ShowListForm =
-    | 'NOK-CODE'
-    | 'NOK-GRP'
-    | 'RCA-CODE'
-    | 'CLASS-CODE'
-    | 'STATION'
-    | 'DEVICE-TOOLS'
-    | 'SHIFT'
-    | 'NONE';
+    'NOK-CODE' | 'NOK-GRP' | 'RCA-CODE' | 'CLASS-CODE' | 'STATION' | 'DEVICE-TOOLS' | 'SHIFT' | 'NONE';
 
   const [showListForm, setShowListForm] = useState<ShowListForm>('NONE');
 
   return (
     <Paper
-      sx={{ marginTop: 1, border: 'solid', borderRadius: 2, borderColor: '#1976d270', width: '99.7%', height: '88vh', overflow: 'hidden' }}
+      sx={{
+        marginTop: 1,
+        border: 'solid',
+        borderRadius: 2,
+        borderColor: '#1976d270',
+        width: '99.7%',
+        height: '88vh',
+        overflow: 'hidden',
+      }}
     >
       <Box display="flex" justifyContent="space-between" alignItems="center" borderRadius={2} bgcolor={'#1976d270'}>
         <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
@@ -38,7 +39,7 @@ const SystemSetting = () => {
           </Button>
         </Grid>
       </Box>
-      <Grid container display={'flex'} direction={'row'} >
+      <Grid container display={'flex'} direction={'row'}>
         <Grid
           item
           p={2}
@@ -48,7 +49,7 @@ const SystemSetting = () => {
           flexDirection={'column'}
           borderColor={'#1976d270'}
           height={'100vh'}
-          borderRadius={['2px' ,'2px' ,'2px' ,'2px']}
+          borderRadius={['2px', '2px', '2px', '2px']}
         >
           <List>
             <ListItem onClick={() => setShowListForm('NOK-CODE')}>

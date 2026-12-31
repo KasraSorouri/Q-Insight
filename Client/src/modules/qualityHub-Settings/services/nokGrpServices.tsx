@@ -23,10 +23,9 @@ const createNokGrp = async (nokGrpData: NokGrpData): Promise<NokGroup | unknown>
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nok fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -44,10 +43,9 @@ const editNokGrp = async (nokGrpData: NokGrpData): Promise<NokGroup | unknown> =
     return res.data;
   } catch (err: unknown) {
     if (err instanceof Error) {
-      console.log('create nok fail =>', err.message);
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };

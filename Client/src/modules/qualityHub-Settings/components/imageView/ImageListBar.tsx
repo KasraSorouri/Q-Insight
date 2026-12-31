@@ -7,7 +7,7 @@ interface IImageListBarProbs {
   imagesData: IImage[];
   status?: 'OK' | 'NOK';
   selectImage: React.Dispatch<React.SetStateAction<IImage | null>>;
-  selected: number | undefined
+  selected: number | undefined;
 }
 
 const ImageListBar = ({ imagesData, status, selectImage, selected }: IImageListBarProbs) => {
@@ -22,7 +22,7 @@ const ImageListBar = ({ imagesData, status, selectImage, selected }: IImageListB
   return (
     <Box
       sx={{
-        border: status === 'OK' ? '2px solid #45eb7f' : '2px solid #eb4545' ,
+        border: status === 'OK' ? '2px solid #45eb7f' : '2px solid #eb4545',
         borderRadius: '8px',
         width: '50%',
         position: 'relative',
@@ -47,7 +47,7 @@ const ImageListBar = ({ imagesData, status, selectImage, selected }: IImageListB
           p: 0.5,
           width: '100%',
           height: '100px',
-          overflowY: 'hidden'
+          overflowY: 'hidden',
         }}
       >
         {imagesData.map((item, index) => (
@@ -58,7 +58,7 @@ const ImageListBar = ({ imagesData, status, selectImage, selected }: IImageListB
               position: 'relative',
               flexShrink: 0,
               height: 'auto',
-              borderRadius: '8px'
+              borderRadius: '8px',
             }}
           >
             <img
@@ -72,31 +72,30 @@ const ImageListBar = ({ imagesData, status, selectImage, selected }: IImageListB
                 objectFit: 'cover',
                 border: item.id === selected ? 'solid 2px #020202' : undefined,
                 borderRadius: '8px',
-                cursor: 'pointer'
+                cursor: 'pointer',
               }}
               onClick={() => selectImage({ id: item.id, filePath: item.filePath, qualityStatus: item.qualityStatus })}
             />
-            { item.id === selected ?
+            {item.id === selected ? (
               <ImageListItemBar
                 subtitle={item.qualityStatus}
                 sx={{
                   borderBottomLeftRadius: '8px',
                   borderBottomRightRadius: '8px',
-                  '& .MuiImageListItemBar-subtitle': { color: item.qualityStatus === 'OK' ? 'green' : 'red' }
+                  '& .MuiImageListItemBar-subtitle': { color: item.qualityStatus === 'OK' ? 'green' : 'red' },
                 }}
                 actionIcon={
                   <IconButton
                     sx={{ color: 'white' }}
                     onClick={(e) => {
                       e.stopPropagation();
-                      console.info(`Delete ${item.id}`);
                     }}
                   >
                     <Delete fontSize="small" />
                   </IconButton>
                 }
               />
-              : null}
+            ) : null}
           </Box>
         ))}
       </Box>

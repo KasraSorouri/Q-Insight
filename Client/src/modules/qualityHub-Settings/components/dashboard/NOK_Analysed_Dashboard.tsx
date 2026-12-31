@@ -28,7 +28,6 @@ const NokAnalysedDashboard = () => {
   };
 
   const applyFilter = (apply: boolean) => {
-
     if (apply) {
       queryClient.invalidateQueries('nokAnalysedDashboard');
     }

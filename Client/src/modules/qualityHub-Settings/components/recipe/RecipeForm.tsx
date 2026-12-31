@@ -66,7 +66,7 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
     description: recipeData ? recipeData.description : '',
     station: recipeData ? recipeData.station : null,
     order: recipeData ? recipeData.order : 1,
-    
+
     timeDuration: recipeData ? recipeData.timeDuration : 0,
     manpower: recipeData ? recipeData.manpower : 0,
     recipeType: recipeData ? recipeData.recipeType : RecipeType.PRODUCTION,
@@ -131,7 +131,6 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
   };
 
   const handleRecipeType = (newValue: RecipeType) => {
-
     if (newValue !== null) {
       setFormValues((prevValues: FormData) => ({
         ...prevValues,

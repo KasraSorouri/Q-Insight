@@ -24,7 +24,7 @@ const createClassCode = async (classCodeData: ClassCodeData): Promise<ClassCode 
     if (err instanceof Error) {
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
@@ -44,7 +44,7 @@ const editClassCode = async (classCodeData: ClassCodeData): Promise<ClassCode | 
     if (err instanceof Error) {
       throw new Error(`${err.message}`);
     } else {
-      console.log('An unexpected error occurred:', err);
+      throw err;
     }
   }
 };
