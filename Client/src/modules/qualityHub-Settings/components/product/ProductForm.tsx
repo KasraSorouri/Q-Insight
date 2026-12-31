@@ -108,16 +108,21 @@ const ProductForm = ({ productData, formType, submitHandler, displayProductForm 
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976D2' }}>
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
-        <Button variant="contained" size="small" onClick={() => displayProductForm({ show: false, formType: 'ADD' })}>
+        <Button
+          variant="contained"
+          size="small"
+          onClick={() => displayProductForm({ show: false, formType: 'ADD' })}
+          sx={{ marginRight: 1, bgcolor: '#398adb' }}
+        >
           close
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box sx={{ display: 'flex', margin: 0 }}>
+        <Box sx={{ display: 'flex', margin: 2, padding: 1, flexDirection: 'row', alignItems: 'flex-start' }}>
           <Grid container sx={{ flexDirection: 'row' }}>
             <TextField
               label="Product Name"
@@ -141,7 +146,7 @@ const ProductForm = ({ productData, formType, submitHandler, displayProductForm 
             />
             <Autocomplete
               id="productGrp"
-              sx={{ margin: 1, width: '150px' }}
+              sx={{ width: '150px', marginLeft: 2, margin: 'dense' }}
               size="small"
               aria-required
               options={productGrps}
@@ -176,7 +181,7 @@ const ProductForm = ({ productData, formType, submitHandler, displayProductForm 
               type="submit"
               variant="contained"
               color="primary"
-              sx={{ margin: 1, minWidth: '200px', width: 'auto' }}
+              sx={{ marginLeft: 2, minWidth: '200px', width: 'auto' }}
             >
               {submitTitle}
             </Button>

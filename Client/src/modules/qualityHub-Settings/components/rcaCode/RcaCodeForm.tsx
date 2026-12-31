@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { TextField, Box, Typography, FormControlLabel, Checkbox, Button, Paper, Grid } from '@mui/material';
+import { TextField, Box, Typography, FormControlLabel, Checkbox, Button, Paper, Grid, Stack } from '@mui/material';
 
 import { RcaCode, RcaCodeData } from '../../../../types/QualityHubTypes';
 
@@ -64,51 +64,54 @@ const RcaCodeForm = ({ rcaCodeData, formType, submitHandler, displayRcaCodeForm 
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976D2' }}>
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
-        <Button variant="contained" size="small" onClick={() => displayRcaCodeForm({ show: false, formType: 'ADD' })}>
+        <Button
+          variant="contained"
+          size="small"
+          onClick={() => displayRcaCodeForm({ show: false, formType: 'ADD' })}
+          sx={{ marginRight: 1, bgcolor: '#398adb' }}
+        >
           close
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box sx={{ display: 'flex', margin: 0 }}>
-          <Grid container sx={{ flexDirection: 'column' }}>
-            <Grid container sx={{ flexDirection: 'row' }}>
-              <TextField
-                label="RCA Code"
-                name="rcaCode"
-                value={formValues.rcaCode}
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                variant="outlined"
-                size="small"
-                required
-                sx={{ ...{ marginLeft: 2, width: '15%' }, margin: 'dense' }}
-              />
-              <TextField
-                label="Description"
-                name="rcaDesc"
-                value={formValues.rcaDesc}
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                variant="outlined"
-                size="small"
-                required
-                sx={{ ...{ marginLeft: 2, width: '65%' }, margin: 'dense' }}
-              />
-              <FormControlLabel
-                sx={{ marginLeft: 2 }}
-                control={<Checkbox checked={formValues.active} onChange={handleChange} name="active" color="primary" />}
-                label="Active"
-              />
-            </Grid>
-          </Grid>
+        <Box sx={{ display: 'flex', margin: 2, padding: 1, flexDirection: 'row', alignItems: 'flex-start' }}>
+          <Stack sx={{ flexDirection: 'row' }}>
+            <TextField
+              label="RCA Code"
+              name="rcaCode"
+              value={formValues.rcaCode}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+              variant="outlined"
+              size="small"
+              required
+              sx={{ ...{ marginLeft: 2, width: '15%' }, margin: 'dense' }}
+            />
+            <TextField
+              label="Description"
+              name="rcaDesc"
+              value={formValues.rcaDesc}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+              variant="outlined"
+              size="small"
+              required
+              sx={{ ...{ marginLeft: 2, width: '65%' }, margin: 'dense' }}
+            />
+            <FormControlLabel
+              sx={{ marginLeft: 2 }}
+              control={<Checkbox checked={formValues.active} onChange={handleChange} name="active" color="primary" />}
+              label="Active"
+            />
+          </Stack>
           <Grid>
             <Button
               type="submit"
               variant="contained"
               color="primary"
-              sx={{ margin: 1, minWidth: '120px', width: 'auto' }}
+              sx={{ marginLeft: 1, minWidth: '120px', width: 'auto' }}
             >
               {submitTitle}
             </Button>

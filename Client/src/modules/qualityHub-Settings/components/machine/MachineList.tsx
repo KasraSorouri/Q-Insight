@@ -60,10 +60,10 @@ const MachineList = ({ machines, displayMachineForm, selectMachine }: MachineLis
   });
 
   const columnHeader = [
-    { id: 'machineName', lable: 'Device / Tool Name', width: '25%', borderRight: true },
-    { id: 'machineCode', lable: 'Device / Tool Code', width: '10%', borderRight: true },
-    { id: 'description', lable: 'Description', width: '35%', borderRight: true },
-    { id: 'station', lable: 'Place', width: '30%', borderRight: true },
+    { id: 'machineName', lable: 'Device / Tool Name', width: '20%', borderRight: true },
+    { id: 'machineCode', lable: 'Device / Tool Code', width: '15%', borderRight: true },
+    { id: 'description', lable: 'Description', width: '40%', borderRight: true },
+    { id: 'station', lable: 'Place', width: '20%', borderRight: true },
     { id: 'active', lable: 'Active', width: 3 },
   ];
 

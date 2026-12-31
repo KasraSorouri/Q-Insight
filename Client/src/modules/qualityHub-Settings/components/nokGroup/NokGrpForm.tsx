@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { TextField, Box, Typography, FormControlLabel, Checkbox, Button, Paper, Grid } from '@mui/material';
+import { TextField, Box, Typography, FormControlLabel, Checkbox, Button, Paper, Grid, Stack } from '@mui/material';
 
 import { NokGroup, NokGrpData } from '../../../../types/QualityHubTypes';
 
@@ -68,17 +68,22 @@ const NokGrpForm = ({ nokGrpData, formType, submitHandler, displayNokGrpForm }: 
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976D2' }}>
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
-        <Button variant="contained" size="small" onClick={() => displayNokGrpForm({ show: false, formType: 'ADD' })}>
+        <Button
+          variant="contained"
+          size="small"
+          onClick={() => displayNokGrpForm({ show: false, formType: 'ADD' })}
+          sx={{ marginRight: 1, bgcolor: '#398adb' }}
+        >
           close
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box sx={{ display: 'flex', margin: 0 }}>
-          <Grid container sx={{ flexDirection: 'row' }}>
+        <Box sx={{ display: 'flex', margin: 2, padding: 1, flexDirection: 'row', alignItems: 'flex-start' }}>
+          <Stack sx={{ flexDirection: 'row' }}>
             <TextField
               label="Group Name"
               name="nokGrpName"
@@ -113,13 +118,13 @@ const NokGrpForm = ({ nokGrpData, formType, submitHandler, displayNokGrpForm }: 
               control={<Checkbox checked={formValues.active} onChange={handleChange} name="active" color="primary" />}
               label="Active"
             />
-          </Grid>
+          </Stack>
           <Grid>
             <Button
               type="submit"
               variant="contained"
               color="primary"
-              sx={{ margin: 1, minWidth: '200px', width: 'auto' }}
+              sx={{ marginLeft: 1, minWidth: '200px', width: 'auto' }}
             >
               {submitTitle}
             </Button>

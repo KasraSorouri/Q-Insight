@@ -39,25 +39,44 @@ const SystemSetting = () => {
       >
         <Grid
           container
-          color={'white'}
-          sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+          color="white"
+          sx={{ bgcolor: '#1976D2', display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center', flexDirection: 'row' }}
         >
           <Typography sx={{ margin: 1 }}>SYSTEM SETTINGS</Typography>
-          <Button onClick={() => navigate('/quality-setting')} variant="contained" sx={{ height: '39px' }}>
+          <Button
+            onClick={() => navigate('/quality-setting')}
+            variant="contained"
+            sx={{ height: '35px', marginRight: 1, ml: 'auto', bgcolor:'#398adb'}}
+          >
             close
           </Button>
         </Grid>
       </Box>
-      <Grid container sx={{ ...{ display: 'flex' }, flexDirection: 'row' }}>
-        <Grid
-          color={'white'}
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          flex: 1,
+          minHeight: 0,
+          width: 'full',
+          overflow: 'hidden',
+          height: '100%',
+        }}
+      >
+        <Box
           sx={{
-            ...{ p: 2, width: '180x', bgcolor: '#E5E7E9', flexDirection: 'column', height: '100vh' },
-            borderColor: '#1976d270',
-            borderRadius: ['2px', '2px', '2px', '2px'],
+            ...{
+              width: '200px',
+              flexShrink: 0,
+              bgcolor: '#E5E7E9',
+              height: '100%',
+              overflowY: 'auto',
+              borderRight: '1px solid #1976d270',
+            },
+            p: 2,
           }}
         >
-          <List>
+          <List disablePadding>
             <ListItem onClick={() => setShowListForm('NOK-CODE')}>
               <ListItemText primary="NOK Code" sx={{ color: 'black' }} />
             </ListItem>
@@ -83,22 +102,33 @@ const SystemSetting = () => {
             </ListItem>
             <Divider />
             <ListItem onClick={() => setShowListForm('SHIFT')}>
-              <ListItemText primary="Shifs" sx={{ color: 'black' }} />
+              <ListItemText primary="Shifts" sx={{ color: 'black' }} />
             </ListItem>
           </List>
-        </Grid>
-        <Grid size={{ xs: 10 }}>
-          <Box>
-            {showListForm === 'NOK-CODE' && <NokCodes />}
-            {showListForm === 'NOK-GRP' && <NokGrps />}
-            {showListForm === 'RCA-CODE' && <RcaCodes />}
-            {showListForm === 'CLASS-CODE' && <ClassCodes />}
-            {showListForm === 'STATION' && <Station />}
-            {showListForm === 'DEVICE-TOOLS' && <Machines />}
-            {showListForm === 'SHIFT' && <WorkShifts />}
-          </Box>
-        </Grid>
-      </Grid>
+        </Box>
+        <Box
+          sx={{
+            ...{
+              flex: 1,
+              minWidth: 0,
+              height: '100%',
+              overflowY: 'auto',
+              overflowX: 'hidden',
+              boxSizing: 'border-box',
+              width: '98%',
+            },
+            p: 2,
+          }}
+        >
+          {showListForm === 'NOK-CODE' && <NokCodes />}
+          {showListForm === 'NOK-GRP' && <NokGrps />}
+          {showListForm === 'RCA-CODE' && <RcaCodes />}
+          {showListForm === 'CLASS-CODE' && <ClassCodes />}
+          {showListForm === 'STATION' && <Station />}
+          {showListForm === 'DEVICE-TOOLS' && <Machines />}
+          {showListForm === 'SHIFT' && <WorkShifts />}
+        </Box>
+      </Box>
     </Paper>
   );
 };

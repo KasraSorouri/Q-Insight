@@ -17,6 +17,7 @@ import {
   TextFieldVariants,
   ToggleButton,
   ToggleButtonGroup,
+  Stack,
 } from '@mui/material';
 
 import stationServices from '../../services/stationServices';
@@ -190,18 +191,23 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976D2' }}>
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
-        <Button variant="contained" size="small" onClick={() => displayRecipeForm({ show: false, formType: 'ADD' })}>
+        <Button
+          variant="contained"
+          size="small"
+          onClick={() => displayRecipeForm({ show: false, formType: 'ADD' })}
+          sx={{ marginRight: 1, bgcolor: '#398adb' }}
+        >
           close
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box sx={{ display: 'flex', margin: 0 }}>
-          <Grid container sx={{ flexDirection: 'column' }}>
-            <Grid container sx={{ flexDirection: 'row' }}>
+        <Box sx={{ display: 'flex', margin: 2, padding: 1, flexDirection: 'row', alignItems: 'flex-start' }}>
+          <Grid container sx={{ flexDirection: 'column', gap: 2 }}>
+            <Stack sx={{ flexDirection: 'row' }}>
               <TextField
                 label="recipe Code"
                 name="recipeCode"
@@ -210,7 +216,7 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
                 variant="outlined"
                 size="small"
                 required
-                sx={{ ...{ marginLeft: 2, width: '10%' }, margin: 'dense' }}
+                sx={{ marginLeft: 2, width: '10%' }}
               />
               <TextField
                 label="Description"
@@ -220,13 +226,13 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
                 variant="outlined"
                 size="small"
                 required
-                sx={{ ...{ marginLeft: 1, minWidth: '85%' }, margin: 'dense' }}
+                sx={{ marginLeft: 1, minWidth: '85%' }}
               />
-            </Grid>
-            <Grid container sx={{ flexDirection: 'row' }}>
+            </Stack>
+            <Stack sx={{ flexDirection: 'row' }}>
               <Autocomplete
                 id="station"
-                sx={{ marginLeft: 2, marginTop: 1, width: '22%' }}
+                sx={{ marginLeft: 2, width: '22%' }}
                 size="small"
                 aria-required
                 options={stationList}
@@ -249,7 +255,7 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
                 variant="outlined"
                 size="small"
                 required
-                sx={{ ...{ marginLeft: 1, width: '10%' }, margin: 'dense' }}
+                sx={{ marginLeft: 1, width: '10%' }}
               />
               <TextField
                 label="Duration"
@@ -258,7 +264,7 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
                 variant="outlined"
                 size="small"
-                sx={{ ...{ marginLeft: 1, width: '10%' }, margin: 'dense' }}
+                sx={{ marginLeft: 1, width: '10%' }}
               />
               <TextField
                 label="Manpower"
@@ -267,9 +273,9 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
                 variant="outlined"
                 size="small"
-                sx={{ ...{ marginLeft: 1, width: '10%' }, margin: 'dense' }}
+                sx={{ marginLeft: 1, width: '10%' }}
               />
-              <Typography variant="body2" sx={{ marginTop: 2, marginLeft: 2 }}>
+              <Typography variant="body2" sx={{ marginLeft: 2, marginTop: 1, fontWeight: 'bold' }}>
                 Type:
               </Typography>
               <ToggleButtonGroup
@@ -278,7 +284,7 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
                 onChange={(_event, target) => handleRecipeType(target)}
                 aria-label="Platform"
                 size="small"
-                sx={{ marginLeft: 1, marginTop: 1, height: '40px' }}
+                sx={{ marginLeft: 1, height: '40px' }}
               >
                 <ToggleButton value="PRODUCTION" sx={{ '&.Mui-selected': { backgroundColor: '#96FFD9' } }}>
                   Production
@@ -292,8 +298,8 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
                 control={<Checkbox checked={formValues.active} onChange={handleChange} name="active" color="primary" />}
                 label="Active"
               />
-            </Grid>
-            <Grid sx={{ margin: 2 }}>
+            </Stack>
+            <Stack>
               {showMaterials && (
                 <RecipeBOM
                   bom={formValues.materials ? formValues.materials : []}
@@ -301,7 +307,7 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
                   readonly={false}
                 />
               )}
-            </Grid>
+            </Stack>
           </Grid>
           <Grid size={{ xs: 2 }}>
             <Button type="submit" variant="contained" color="primary" sx={{ minWidth: '200px', width: 'auto' }}>

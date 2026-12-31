@@ -82,9 +82,20 @@ type FormData = {
   reworkStatus?: string;
 };
 
+const fullViewportDialogPaperSx = {
+  boxSizing: 'border-box',
+  width: '75vw',
+  maxWidth: '100vw',
+  height: '90%',
+  maxHeight: '100vh',
+  m: 0,
+  borderRadius: 0,
+  overflowX: 'hidden',
+};
+
 const compactTextFieldSx = {
   '& .MuiInputBase-root': {
-    minHeight: 36,
+    height: 36,
   },
   '& .MuiOutlinedInput-input': {
     padding: '8px 10px',
@@ -108,11 +119,9 @@ const compactAutocompleteSx = {
 
 const compactAutocompleteListboxSx = {
   '& .MuiAutocomplete-option': {
-    minHeight: 34,
-    paddingTop: 4,
-    paddingBottom: 4,
-    paddingLeft: 8,
-    paddingRight: 8,
+    minHeight: 28,
+    padding: '2px 8px',
+    lineHeight: 1.25,
   },
 };
 
@@ -559,15 +568,8 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
       </Grid>
       <Dialog
         open={showReworkForm}
-        fullWidth
-        sx={{
-          ...{
-            '& .MuiDialog-paper': {
-              maxHeight: '80vh',
-            },
-          },
-          maxWidth: 'xl',
-        }}
+        fullScreen
+        slotProps={{ paper: { sx: fullViewportDialogPaperSx } }}
       >
         <DialogTitle>
           Rework Form
@@ -583,21 +585,14 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
             <CloseIcon />
           </IconButton>
         </DialogTitle>
-        <DialogContent>
+        <DialogContent sx={{ p: 1.5, overflowX: 'hidden', minWidth: 0 }}>
           <NokReworkForm nokId={nokId} formType={'ADD'} removeNok={() => removeNok(null)} />
         </DialogContent>
       </Dialog>
       <Dialog
         open={showCostForm}
-        fullWidth
-        sx={{
-          ...{
-            '& .MuiDialog-paper': {
-              maxHeight: '80vh',
-            },
-          },
-          maxWidth: 'xl',
-        }}
+        fullScreen
+        slotProps={{ paper: { sx: fullViewportDialogPaperSx } }}
       >
         <DialogTitle>
           Cost Form
@@ -613,19 +608,19 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
             <CloseIcon />
           </IconButton>
         </DialogTitle>
-        <DialogContent>
+        <DialogContent sx={{ p: 1.5, overflowX: 'hidden', minWidth: 0 }}>
           <NokCostForm nokId={nokId} formType={'ADD'} readonly={false} />
         </DialogContent>
       </Dialog>
       <Dialog
         open={openImagesUpload.show}
         onClose={() => setOpenImagesUpload({ show: false, qualityStatus: openImagesUpload.qualityStatus })}
-        fullWidth
-        sx={{ maxWidth: 'md' }}
+        fullScreen
+        slotProps={{ paper: { sx: fullViewportDialogPaperSx } }}
       >
         <DialogTitle>Upload Images</DialogTitle>
         <Divider />
-        <DialogContent>
+        <DialogContent sx={{ p: 1.5, overflowX: 'hidden', minWidth: 0 }}>
           <ImageFileUploader
             nokId={nokId}
             qualityStatus={openImagesUpload.qualityStatus}
@@ -636,8 +631,15 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
           />
         </DialogContent>
       </Dialog>
-      <Dialog open={openImages} onClose={() => setOpenImages(false)} fullWidth sx={{ maxWidth: 'xl' }}>
-        <ImageAnalyse nokId={nokId} closeWindow={() => setOpenImages(false)} />
+      <Dialog
+        open={openImages}
+        onClose={() => setOpenImages(false)}
+        fullScreen
+        slotProps={{ paper: { sx: fullViewportDialogPaperSx } }}
+      >
+        <DialogContent sx={{ p: 0, overflowX: 'hidden', minWidth: 0 }}>
+          <ImageAnalyse nokId={nokId} closeWindow={() => setOpenImages(false)} />
+        </DialogContent>
       </Dialog>
     </Grid>
   );

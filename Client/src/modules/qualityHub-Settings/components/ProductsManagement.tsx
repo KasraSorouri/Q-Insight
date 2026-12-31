@@ -46,13 +46,20 @@ const ProductsManagement = () => {
         <Grid
           container
           color="white"
-          sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', alignItems: 'center', flexDirection: 'row' }}
+          sx={{
+            bgcolor: '#1976D2',
+            display: 'flex',
+            width: '100%',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexDirection: 'row',
+          }}
         >
           <Typography sx={{ margin: 1 }}>PRODUCT SETTINGS</Typography>
           <Button
             onClick={() => navigate('/quality-setting')}
             variant="contained"
-            sx={{ height: '39px', marginRight: 1 }}
+            sx={{ height: '35px', marginRight: 1, ml: 'auto', bgcolor: '#398adb' }}
           >
             close
           </Button>
@@ -74,7 +81,7 @@ const ProductsManagement = () => {
         <Box
           sx={{
             ...{
-              width: '180px',
+              width: '200px',
               flexShrink: 0,
               bgcolor: '#E5E7E9',
               height: '100%',

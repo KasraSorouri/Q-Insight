@@ -285,7 +285,7 @@ const ReworkForm = ({ reworkData, formType, product, displayReworkForm, updateRe
 
   return (
     <Grid container sx={{ flexDirection: 'column' }}>
-      <Box sx={{ height: '1000px', paddingRight: '25px', paddingLeft: '5px', overflowY: 'auto', overflowX: 'hidden' }}>
+      <Box sx={{ paddingRight: '25px', paddingLeft: '5px', overflowY: 'auto', overflowX: 'hidden' }}>
         <form onSubmit={handleSubmit}>
           <Grid container sx={{ flexDirection: 'row' }}>
             <Grid size={{ xs: 11 }}>

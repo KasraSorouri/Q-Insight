@@ -116,17 +116,22 @@ const MaterialForm = ({ materialData, formType, submitHandler, displayMaterialFo
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976D2' }}>
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
-        <Button variant="contained" size="small" onClick={() => displayMaterialForm({ show: false, formType: 'ADD' })}>
+        <Button
+          variant="contained"
+          size="small"
+          onClick={() => displayMaterialForm({ show: false, formType: 'ADD' })}
+          sx={{ marginRight: 1, bgcolor: '#398adb' }}
+        >
           close
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box sx={{ display: 'flex', margin: 0 }}>
-          <Grid container sx={{ flexDirection: 'column' }}>
+        <Box sx={{ display: 'flex', margin: 2, padding: 1, flexDirection: 'row', alignItems: 'flex-start' }}>
+          <Grid container sx={{ flexDirection: 'column', gap: 2 }}>
             <Grid container sx={{ flexDirection: 'row' }}>
               <TextField
                 label="Short Name"
@@ -171,7 +176,7 @@ const MaterialForm = ({ materialData, formType, submitHandler, displayMaterialFo
               />
               <Autocomplete
                 id="unit"
-                sx={{ marginTop: 1, marginLeft: 2, width: '150px' }}
+                sx={{ marginLeft: 2, width: '150px' }}
                 size="small"
                 aria-required
                 options={units.map((u) => u.unitName)}
@@ -212,13 +217,8 @@ const MaterialForm = ({ materialData, formType, submitHandler, displayMaterialFo
               />
             </Stack>
           </Grid>
-          <Grid>
-            <Button
-              type="submit"
-              variant="contained"
-              color="primary"
-              sx={{ margin: 1, minWidth: '200px', width: 'auto' }}
-            >
+          <Grid container sx={{ marginLeft: 2, flexDirection: 'column', justifyContent: 'flex-end' }}>
+            <Button type="submit" variant="contained" color="primary" sx={{ minWidth: '200px', width: 'auto' }}>
               {submitTitle}
             </Button>
           </Grid>

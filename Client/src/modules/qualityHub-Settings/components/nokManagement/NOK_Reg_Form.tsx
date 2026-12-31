@@ -1,5 +1,4 @@
 import type { JSX } from 'react';
-/* eslint-disable react-hooks/exhaustive-deps */
 import {
   Autocomplete,
   Box,
@@ -58,7 +57,7 @@ type FormData = {
 
 const compactTextFieldSx = {
   '& .MuiInputBase-root': {
-    minHeight: 36,
+    height: 36,
   },
   '& .MuiOutlinedInput-input': {
     padding: '8px 10px',
@@ -82,11 +81,9 @@ const compactAutocompleteSx = {
 
 const compactAutocompleteListboxSx = {
   '& .MuiAutocomplete-option': {
-    minHeight: 34,
-    paddingTop: 4,
-    paddingBottom: 4,
-    paddingLeft: 8,
-    paddingRight: 8,
+    minHeight: 28,
+    padding: '2px 8px',
+    lineHeight: 1.25,
   },
 };
 
@@ -222,14 +219,13 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
   };
 
   return (
-    <Box>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, width: '100%' }}>
       <form onSubmit={handleSubmit}>
-        <Grid container sx={{ ...{ background: '#9FEAF7', px: 1, py: 0.5 }, flexDirection: 'column' }}>
+        <Box sx={{ background: '#9FEAF7', flexDirection: 'column', padding: 2, display: 'flex', gap: 1 }}>
           <Grid container spacing={1} sx={{ alignItems: 'stretch' }}>
-            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 2 }}>
               <Autocomplete
                 id="product"
-                sx={{ ...compactAutocompleteSx, width: '100%' }}
                 size="small"
                 disabled={formType === 'VIEW'}
                 aria-required
@@ -256,7 +252,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 )}
               />
             </Grid>
-            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 2 }}>
               <TextField
                 id="productSN"
                 name="productSN"
@@ -269,7 +265,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 required
               />
             </Grid>
-            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 2 }}>
               <Autocomplete
                 id="detectedShift"
                 sx={{ ...compactAutocompleteSx, width: '100%' }}
@@ -299,30 +295,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 )}
               />
             </Grid>
-            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-              <LocalizationProvider dateAdapter={AdapterDayjs}>
-                <DateTimePicker
-                  name="detectedTime"
-                  label="Detect Time"
-                  disabled={formType === 'VIEW'}
-                  viewRenderers={{
-                    seconds: null,
-                  }}
-                  value={formValues.detectTime}
-                  onChange={(newValue) => timeHandler(newValue)}
-                  sx={{
-                    ...compactTextFieldSx,
-                    width: '100%',
-                  }}
-                  disableFuture
-                  format="YYYY.MM.DD    HH:mm"
-                  maxDate={dayjs(new Date())}
-                />
-              </LocalizationProvider>
-            </Grid>
-          </Grid>
-          <Grid container spacing={1} sx={{ ...{ mt: 0 }, alignItems: 'stretch' }}>
-            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 2 }}>
               <Autocomplete
                 id="detectedStation"
                 sx={{ ...compactAutocompleteSx, width: '100%' }}
@@ -352,7 +325,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 )}
               />
             </Grid>
-            <Grid size={{ xs: 12, sm: 6, lg: 4 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 2 }}>
               <Autocomplete
                 id="initNokCode"
                 sx={{ ...compactAutocompleteSx, width: '100%' }}
@@ -382,7 +355,27 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 )}
               />
             </Grid>
-            <Grid size={{ xs: 12, lg: 5 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 2 }}>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <DateTimePicker
+                  name="detectedTime"
+                  label="Detect Time"
+                  disabled={formType === 'VIEW'}
+                  slotProps={{ textField: { size: 'small', sx: compactTextFieldSx } }}
+                  viewRenderers={{
+                    seconds: null,
+                  }}
+                  value={formValues.detectTime}
+                  onChange={(newValue) => timeHandler(newValue)}
+                  disableFuture
+                  format="YYYY.MM.DD    HH:mm"
+                  maxDate={dayjs(new Date())}
+                />
+              </LocalizationProvider>
+            </Grid>
+          </Grid>
+          <Grid container spacing={1} sx={{ mt: 0, alignItems: 'stretch' }}>
+            <Grid size={{ xs: 12 }}>
               <TextField
                 id="description"
                 name="description"
@@ -438,7 +431,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
               </Grid>
             </Grid>
           )}
-        </Grid>
+        </Box>
       </form>
       <Divider />
       {formType === 'ADD' && <ImageListView imagesData={nokImages} />}

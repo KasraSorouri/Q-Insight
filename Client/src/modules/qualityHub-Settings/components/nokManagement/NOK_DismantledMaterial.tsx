@@ -450,8 +450,17 @@ const NokDismantledMaterialForm = ({
           </Button>
         </Stack>
       </Grid>
-      <TableContainer sx={{ maxHeight: '300px', overflow: 'auto' }}>
-        <Table stickyHeader aria-label="sticky table" size="small" sx={{ tableLayout: 'auto' }}>
+      <TableContainer sx={{ maxHeight: '300px', width: '100%', maxWidth: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
+        <Table
+          stickyHeader
+          aria-label="sticky table"
+          size="small"
+          sx={{
+            width: '100%',
+            tableLayout: 'fixed',
+            '& .MuiTableCell-root': { px: 0.75, py: 0.5, overflowWrap: 'anywhere' },
+          }}
+        >
           <EnhancedTableHead
             order={order}
             orderBy={orderBy}

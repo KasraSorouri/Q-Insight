@@ -15,6 +15,7 @@ import {
   OutlinedTextFieldProps,
   StandardTextFieldProps,
   TextFieldVariants,
+  Stack,
 } from '@mui/material';
 
 import { NokCode, NokCodeData, NokGroup } from '../../../../types/QualityHubTypes';
@@ -107,17 +108,22 @@ const NokCodeForm = ({ nokCodeData, formType, submitHandler, displayNokCodeForm 
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976D2' }}>
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
-        <Button variant="contained" size="small" onClick={() => displayNokCodeForm({ show: false, formType: 'ADD' })}>
+        <Button
+          variant="contained"
+          size="small"
+          onClick={() => displayNokCodeForm({ show: false, formType: 'ADD' })}
+          sx={{ marginRight: 1, bgcolor: '#398adb' }}
+        >
           close
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box sx={{ display: 'flex', margin: 0 }}>
-          <Grid container sx={{ flexDirection: 'row' }}>
+        <Box sx={{ display: 'flex', margin: 2, padding: 1, flexDirection: 'row', alignItems: 'flex-start' }}>
+          <Stack sx={{ flexDirection: 'row' }}>
             <TextField
               label="NOK Code"
               name="nokCode"
@@ -126,20 +132,20 @@ const NokCodeForm = ({ nokCodeData, formType, submitHandler, displayNokCodeForm 
               variant="outlined"
               size="small"
               required
-              sx={{ ...{ marginLeft: 2, width: '20%' }, margin: 'dense' }}
+              sx={{ marginLeft: 2, width: '20%' }}
             />
             <TextField
-              label="Descriptoin"
+              label="Description"
               name="nokDesc"
               value={formValues.nokDesc}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
               variant="outlined"
               size="small"
-              sx={{ ...{ marginLeft: 2, width: '35%' }, margin: 'dense' }}
+              sx={{ marginLeft: 2, width: '35%' }}
             />
             <Autocomplete
               id="nokGrp"
-              sx={{ marginLeft: 2, marginTop: 1, width: '22%' }}
+              sx={{ marginLeft: 2, width: '25%' }}
               size="small"
               aria-required
               options={nokGrpsList}
@@ -159,13 +165,13 @@ const NokCodeForm = ({ nokCodeData, formType, submitHandler, displayNokCodeForm 
               control={<Checkbox checked={formValues.active} onChange={handleChange} name="active" color="primary" />}
               label="Active"
             />
-          </Grid>
+          </Stack>
           <Grid>
             <Button
               type="submit"
               variant="contained"
               color="primary"
-              sx={{ margin: 1, minWidth: '200px', width: 'auto' }}
+              sx={{ marginLeft: 1, minWidth: '200px', width: 'auto' }}
             >
               {submitTitle}
             </Button>

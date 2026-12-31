@@ -66,7 +66,7 @@ const SignIn = () => {
         <CssBaseline />
         <Box
           sx={{
-            marginTop: 8,
+            marginTop: 3,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -78,7 +78,7 @@ const SignIn = () => {
           <Typography component="h1" variant="h5">
             Sign in
           </Typography>
-          <Box component="form" onSubmit={handleSubmit} noValidate sx={{ mt: 1 }}>
+          <Box component="form" onSubmit={handleSubmit} noValidate sx={{ mt: 1, maxWidth: '400px' }}>
             <TextField
               fullWidth
               id="username"
@@ -86,7 +86,7 @@ const SignIn = () => {
               name="username"
               autoComplete="username"
               autoFocus
-              sx={{ margin: 'normal' }}
+              margin="normal"
             />
             <TextField
               fullWidth
@@ -95,7 +95,7 @@ const SignIn = () => {
               type="password"
               id="password"
               autoComplete="current-password"
-              sx={{ margin: 'normal' }}
+              margin="normal"
             />
             <FormControlLabel control={<Checkbox value="remember" color="primary" />} label="Remember me" />
             <Button type="submit" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }}>

@@ -257,105 +257,106 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
   }
 
   return (
-    <Grid container sx={{ flexDirection: 'column' }}>
-      <Grid container sx={{ flexDirection: 'row' }}>
-        <Grid sx={{ background: '#9FEAF7' }} size={{ xs: 8 }}>
+    <Grid container sx={{ flexDirection: 'column', width: '100%' }}>
+      <Grid container spacing={1} sx={{ flexDirection: 'row', width: '100%' }}>
+        <Grid sx={{ background: '#9FEAF7' }} size={{ xs: 12 }}>
           <NOK_Info nokId={nokId} />
         </Grid>
-        <Stack direction={'row'}>
-          <Stack direction={'column'} sx={{ width: '60%' }}>
-            <Stack direction={'row'}>
-              <TextField
-                id="operator"
-                name="operator"
-                label="Operator"
-                disabled={formType === 'VIEW'}
-                sx={{ marginLeft: 1, marginTop: 1, width: '15%', minWidth: '150px' }}
-                value={formValues.operator}
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                size="small"
-                required
-              />
-              <TextField
-                id="duration"
-                name="duration"
-                label="Duration"
-                disabled={formType === 'VIEW'}
-                sx={{ marginLeft: 1, marginTop: 1, width: '10%', minWidth: '100px' }}
-                value={formValues.duration}
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                fullWidth
-                size="small"
-              />
-              <TextField
-                id="manPower"
-                name="manPower"
-                label="Man Power"
-                disabled={formType === 'VIEW'}
-                sx={{ marginLeft: 1, marginTop: 1, width: '10%', minWidth: '120px' }}
-                value={formValues.manPower}
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                fullWidth
-                size="small"
-              />
-              <Autocomplete
-                id="reworkShift"
-                sx={{ marginLeft: 1, marginTop: 1, width: '12%', minWidth: '140px' }}
-                size="small"
-                aria-required
-                disabled={formType === 'VIEW'}
-                clearIcon={false}
-                options={workShiftList}
-                isOptionEqualToValue={(option: WorkShift, value: WorkShift) => option.shiftName === value.shiftName}
-                value={formValues.reworkShift ? formValues.reworkShift : null}
-                onChange={(_event, newValue) => newValue && handleAutoCompeletChange('reworkShift', newValue)}
-                getOptionLabel={(option: { shiftName: string }) => option.shiftName}
-                renderInput={(
-                  params: JSX.IntrinsicAttributes & { variant?: TextFieldVariants | undefined } & Omit<
-                      OutlinedTextFieldProps | FilledTextFieldProps | StandardTextFieldProps,
-                      'variant'
-                    >,
-                ) => <TextField {...params} label="Shift" placeholder="Shift" size="small" required />}
-              />
-              <Autocomplete
-                id="reworkStation"
-                sx={{ marginLeft: 1, marginTop: 1, width: '15%', minWidth: '190px' }}
-                size="small"
-                aria-required
-                disabled={!(formType === 'ADD')}
-                clearIcon={false}
-                options={stationList}
-                isOptionEqualToValue={(option: Station, value: Station) => option.stationName === value.stationName}
-                value={formValues.reworkStation ? formValues.reworkStation : null}
-                onChange={(_event, newValue) => newValue && handleAutoCompeletChange('reworkStation', newValue)}
-                getOptionLabel={(option: { stationName: string }) => option.stationName}
-                renderInput={(
-                  params: JSX.IntrinsicAttributes & { variant?: TextFieldVariants | undefined } & Omit<
-                      OutlinedTextFieldProps | FilledTextFieldProps | StandardTextFieldProps,
-                      'variant'
-                    >,
-                ) => <TextField {...params} label="Station" placeholder="Add Station" size="small" />}
-              />
-            </Stack>
-            <Grid>
+        <Grid size={{ xs: 12 }}>
+          <Stack
+            direction={{ xs: 'column', lg: 'row' }}
+            spacing={1}
+            sx={{ width: '100%', alignItems: { lg: 'center' } }}
+          >
+            <Stack direction="column" spacing={1} sx={{ flex: 1, minWidth: 0 }}>
+              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+                <TextField
+                  id="operator"
+                  name="operator"
+                  label="Operator"
+                  disabled={formType === 'VIEW'}
+                  sx={{ flex: '1 1 140px', minWidth: '120px' }}
+                  value={formValues.operator}
+                  onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+                  size="small"
+                  required
+                />
+                <TextField
+                  id="duration"
+                  name="duration"
+                  label="Duration"
+                  disabled={formType === 'VIEW'}
+                  sx={{ flex: '0 1 100px', minWidth: '90px' }}
+                  value={formValues.duration}
+                  onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+                  size="small"
+                />
+                <TextField
+                  id="manPower"
+                  name="manPower"
+                  label="Man Power"
+                  disabled={formType === 'VIEW'}
+                  sx={{ flex: '0 1 110px', minWidth: '100px' }}
+                  value={formValues.manPower}
+                  onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+                  size="small"
+                />
+                <Autocomplete
+                  id="reworkShift"
+                  sx={{ flex: '1 1 130px', minWidth: '120px' }}
+                  size="small"
+                  aria-required
+                  disabled={formType === 'VIEW'}
+                  clearIcon={false}
+                  options={workShiftList}
+                  isOptionEqualToValue={(option: WorkShift, value: WorkShift) => option.shiftName === value.shiftName}
+                  value={formValues.reworkShift ? formValues.reworkShift : null}
+                  onChange={(_event, newValue) => newValue && handleAutoCompeletChange('reworkShift', newValue)}
+                  getOptionLabel={(option: { shiftName: string }) => option.shiftName}
+                  renderInput={(
+                    params: JSX.IntrinsicAttributes & { variant?: TextFieldVariants | undefined } & Omit<
+                        OutlinedTextFieldProps | FilledTextFieldProps | StandardTextFieldProps,
+                        'variant'
+                      >,
+                  ) => <TextField {...params} label="Shift" placeholder="Shift" size="small" required />}
+                />
+                <Autocomplete
+                  id="reworkStation"
+                  sx={{ flex: '1 1 170px', minWidth: '150px' }}
+                  size="small"
+                  aria-required
+                  disabled={!(formType === 'ADD')}
+                  clearIcon={false}
+                  options={stationList}
+                  isOptionEqualToValue={(option: Station, value: Station) => option.stationName === value.stationName}
+                  value={formValues.reworkStation ? formValues.reworkStation : null}
+                  onChange={(_event, newValue) => newValue && handleAutoCompeletChange('reworkStation', newValue)}
+                  getOptionLabel={(option: { stationName: string }) => option.stationName}
+                  renderInput={(
+                    params: JSX.IntrinsicAttributes & { variant?: TextFieldVariants | undefined } & Omit<
+                        OutlinedTextFieldProps | FilledTextFieldProps | StandardTextFieldProps,
+                        'variant'
+                      >,
+                  ) => <TextField {...params} label="Station" placeholder="Add Station" size="small" />}
+                />
+              </Stack>
               <TextField
                 id="note"
                 name="note"
                 label="Note"
                 disabled={formType === 'VIEW'}
-                sx={{ marginLeft: 1, marginTop: 1, width: '98%' }}
+                fullWidth
                 value={formValues.note}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
                 multiline
                 size="small"
               />
-            </Grid>
-          </Stack>
-          <Grid sx={{ marginLeft: 2 }}>
+            </Stack>
             <RadioGroup
               value={formValues.reworkStatus}
               onChange={(_event, value) => handleStatusChange(value as ReworkStatus)}
               aria-required
+              sx={{ flexShrink: 0, ml: { lg: 1 } }}
             >
               <FormControlLabel
                 value={ReworkStatus.IN_PROGRESS}
@@ -370,13 +371,11 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
                 label="Reworks are completed"
               />
             </RadioGroup>
-          </Grid>
-          <Grid>
-            <Stack spacing={2} sx={{ marginLeft: 0, marginTop: 1 }}>
+            <Stack spacing={1} sx={{ flexShrink: 0 }}>
               <Button
                 variant="contained"
                 color="primary"
-                sx={{ height: '30px', width: '60px' }}
+                sx={{ height: '30px', width: '70px' }}
                 onClick={() => removeNok(null)}
               >
                 {' '}
@@ -386,18 +385,18 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
                 variant="contained"
                 disabled={disableSubmmit}
                 color="primary"
-                sx={{ height: '30px', width: '60px' }}
+                sx={{ height: '30px', width: '70px' }}
                 onClick={handleSaveRework}
               >
                 {' '}
                 Save
               </Button>
             </Stack>
-          </Grid>
-        </Stack>
+          </Stack>
+        </Grid>
       </Grid>
-      <Grid container spacing={1} sx={{ ...{ marginTop: 1 }, flexDirection: 'row' }}>
-        <Grid size={{ xs: 5 }}>
+      <Grid container spacing={1} sx={{ marginTop: 1, flexDirection: 'row', width: '100%' }}>
+        <Grid size={{ xs: 12, xl: 5 }} sx={{ minWidth: 0 }}>
           <ReworkChooseList
             productId={nok.product.id}
             selectedReworks={formValues.reworkActions || []}
@@ -406,7 +405,7 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
             editable={true}
           />
         </Grid>
-        <Grid size={{ xs: 7 }}>
+        <Grid size={{ xs: 12, xl: 7 }} sx={{ minWidth: 0 }}>
           <NokDismantledMaterialForm
             affectedMaterials={affectedMaterials}
             nokDismantledMaterials={formValues.dismantledMaterials}

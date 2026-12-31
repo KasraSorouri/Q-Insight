@@ -64,7 +64,7 @@ const ProductGrpForm = ({ productGrpData, formType, submitHandler, displayProduc
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976D2' }}>
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
@@ -72,12 +72,13 @@ const ProductGrpForm = ({ productGrpData, formType, submitHandler, displayProduc
           variant="contained"
           size="small"
           onClick={() => displayProductGrpForm({ show: false, formType: 'ADD' })}
+          sx={{ marginRight: 1, bgcolor: '#398adb' }}
         >
           close
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box sx={{ display: 'flex', margin: 0 }}>
+        <Box sx={{ display: 'flex', margin: 2, padding: 1, flexDirection: 'row', alignItems: 'flex-start' }}>
           <Grid container sx={{ flexDirection: 'row' }}>
             <TextField
               label="Group Name"
@@ -110,7 +111,7 @@ const ProductGrpForm = ({ productGrpData, formType, submitHandler, displayProduc
               type="submit"
               variant="contained"
               color="primary"
-              sx={{ margin: 1, minWidth: '200px', width: 'auto' }}
+              sx={{ marginLeft: 2, minWidth: '200px', width: 'auto' }}
             >
               {submitTitle}
             </Button>
