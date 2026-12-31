@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 /* eslint-disable react-hooks/exhaustive-deps */
 import {
   Autocomplete,
@@ -223,9 +224,9 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
   return (
     <Box>
       <form onSubmit={handleSubmit}>
-        <Grid container direction={'column'} sx={{ background: '#9FEAF7', px: 1, py: 0.5 }}>
-          <Grid container spacing={1} alignItems="stretch">
-            <Grid item xs={12} sm={6} lg={3}>
+        <Grid container sx={{ ...{ background: '#9FEAF7', px: 1, py: 0.5 }, flexDirection: 'column' }}>
+          <Grid container spacing={1} sx={{ alignItems: 'stretch' }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
               <Autocomplete
                 id="product"
                 sx={{ ...compactAutocompleteSx, width: '100%' }}
@@ -233,7 +234,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 disabled={formType === 'VIEW'}
                 aria-required
                 options={productList}
-                ListboxProps={{ sx: compactAutocompleteListboxSx }}
+                slotProps={{ listbox: { sx: compactAutocompleteListboxSx } }}
                 isOptionEqualToValue={(option: Product, value: Product) => option.id === value.id}
                 value={formValues.product ? formValues.product : null}
                 onChange={(_event, newValue) => newValue && handleAutoCompeletChange('product', newValue)}
@@ -255,7 +256,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 )}
               />
             </Grid>
-            <Grid item xs={12} sm={6} lg={3}>
+            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
               <TextField
                 id="productSN"
                 name="productSN"
@@ -268,7 +269,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={6} lg={3}>
+            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
               <Autocomplete
                 id="detectedShift"
                 sx={{ ...compactAutocompleteSx, width: '100%' }}
@@ -276,7 +277,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 aria-required
                 disabled={formType === 'VIEW'}
                 options={workShiftList}
-                ListboxProps={{ sx: compactAutocompleteListboxSx }}
+                slotProps={{ listbox: { sx: compactAutocompleteListboxSx } }}
                 isOptionEqualToValue={(option: WorkShift, value: WorkShift) => option.shiftName === value.shiftName}
                 value={formValues.detectedShift ? formValues.detectedShift : null}
                 onChange={(_event, newValue) => newValue && handleAutoCompeletChange('detectedShift', newValue)}
@@ -298,7 +299,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 )}
               />
             </Grid>
-            <Grid item xs={12} sm={6} lg={3}>
+            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
               <LocalizationProvider dateAdapter={AdapterDayjs}>
                 <DateTimePicker
                   name="detectedTime"
@@ -320,8 +321,8 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
               </LocalizationProvider>
             </Grid>
           </Grid>
-          <Grid container spacing={1} alignItems="stretch" sx={{ mt: 0 }}>
-            <Grid item xs={12} sm={6} lg={3}>
+          <Grid container spacing={1} sx={{ ...{ mt: 0 }, alignItems: 'stretch' }}>
+            <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
               <Autocomplete
                 id="detectedStation"
                 sx={{ ...compactAutocompleteSx, width: '100%' }}
@@ -329,7 +330,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 aria-required
                 disabled={formType === 'VIEW'}
                 options={stationList}
-                ListboxProps={{ sx: compactAutocompleteListboxSx }}
+                slotProps={{ listbox: { sx: compactAutocompleteListboxSx } }}
                 isOptionEqualToValue={(option: Station, value: Station) => option.stationName === value.stationName}
                 value={formValues.detectedStation ? formValues.detectedStation : null}
                 onChange={(_event, newValue) => newValue && handleAutoCompeletChange('detectedStation', newValue)}
@@ -351,7 +352,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 )}
               />
             </Grid>
-            <Grid item xs={12} sm={6} lg={4}>
+            <Grid size={{ xs: 12, sm: 6, lg: 4 }}>
               <Autocomplete
                 id="initNokCode"
                 sx={{ ...compactAutocompleteSx, width: '100%' }}
@@ -359,7 +360,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 aria-required
                 disabled={formType === 'VIEW'}
                 options={nokCodeList}
-                ListboxProps={{ sx: compactAutocompleteListboxSx }}
+                slotProps={{ listbox: { sx: compactAutocompleteListboxSx } }}
                 isOptionEqualToValue={(option: NokCode, value: NokCode) => option.nokCode === value.nokCode}
                 value={formValues.initNokCode ? formValues.initNokCode : null}
                 onChange={(_event, newValue) => newValue && handleAutoCompeletChange('initNokCode', newValue)}
@@ -381,7 +382,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
                 )}
               />
             </Grid>
-            <Grid item xs={12} lg={5}>
+            <Grid size={{ xs: 12, lg: 5 }}>
               <TextField
                 id="description"
                 name="description"
@@ -396,15 +397,13 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
             </Grid>
           </Grid>
           {formType !== 'VIEW' && (
-            <Grid container spacing={1} alignItems="stretch" sx={{ mt: 0 }} justifyContent="flex-end">
+            <Grid container spacing={1} sx={{ ...{ mt: 0 }, alignItems: 'stretch', justifyContent: 'flex-end' }}>
               <Grid
-                item
-                xs={12}
-                lg={4}
                 sx={{
                   display: 'flex',
                   justifyContent: 'flex-end',
                 }}
+                size={{ xs: 12, lg: 4 }}
               >
                 <Box
                   sx={{
@@ -443,7 +442,7 @@ const NokForm = ({ nokData, formType }: NokFromProps) => {
       </form>
       <Divider />
       {formType === 'ADD' && <ImageListView imagesData={nokImages} />}
-      <Dialog open={openfileUpload} onClose={() => setOpenFileUpload(false)} fullWidth maxWidth="md">
+      <Dialog open={openfileUpload} onClose={() => setOpenFileUpload(false)} fullWidth sx={{ maxWidth: 'md' }}>
         <DialogTitle>Upload Images</DialogTitle>
         <Divider />
         <DialogContent>

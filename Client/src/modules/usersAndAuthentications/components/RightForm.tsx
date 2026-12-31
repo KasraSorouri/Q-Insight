@@ -52,16 +52,22 @@ const RightForm = ({ formType, rightData, submitHandler, displayRightForm }: Rig
   return (
     <Paper elevation={5} sx={{ borderRadius: 3, marginBottom: 1 }}>
       <Box
-        display="flex"
-        justifyContent="space-between"
-        alignItems="center"
-        border={'solid'}
-        borderColor={'#1976d270'}
-        borderRadius={3}
-        margin={0}
-        bgcolor={'#1976d270'}
+        sx={{
+          ...{
+            ...{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              margin: 0,
+              bgcolor: '#1976d270',
+            },
+            borderColor: '#1976d270',
+            borderRadius: 3,
+          },
+          border: 'solid',
+        }}
       >
-        <Typography variant="h6" marginLeft={2}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" onClick={() => displayRightForm({ show: false, formType: 'ADD' })}>
@@ -70,34 +76,34 @@ const RightForm = ({ formType, rightData, submitHandler, displayRightForm }: Rig
       </Box>
       <form onSubmit={handleSubmit}>
         <Box
-          display="flex"
-          flexDirection="row"
-          alignItems="center"
-          border={'solid'}
-          borderColor={'#1976d2'}
-          borderRadius={3}
+          sx={{
+            ...{
+              ...{ display: 'flex', flexDirection: 'row', alignItems: 'center' },
+              borderColor: '#1976d2',
+              borderRadius: 3,
+            },
+            border: 'solid',
+          }}
         >
           <TextField
             label="Right"
             name="right"
             value={formValues.right}
             onChange={handleChange}
-            margin="dense"
             variant="outlined"
             size="small"
             required
-            sx={{ marginLeft: 2 }}
+            sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
           />
           <TextField
             label="Related Module"
             name="relatedModule"
             value={formValues.relatedModule}
             onChange={handleChange}
-            margin="dense"
             variant="outlined"
             size="small"
             required
-            sx={{ marginLeft: 2 }}
+            sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
           />
           <Button type="submit" variant="contained" color="primary" sx={{ marginLeft: 2 }}>
             {submitTitle}

@@ -70,8 +70,8 @@ const NokGrps = () => {
     }
   };
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         {nokGrpResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
         {showNokGrpForm.show && (
           <NokGrpForm
@@ -82,7 +82,7 @@ const NokGrps = () => {
           />
         )}
       </Grid>
-      <Grid item>
+      <Grid>
         {nokGrpResults.data && (
           <NokGrpList nokGrps={nokGrps} selectNokGrp={setSelectedNokGrp} displayNokGrpForm={setShowNokGrpForm} />
         )}

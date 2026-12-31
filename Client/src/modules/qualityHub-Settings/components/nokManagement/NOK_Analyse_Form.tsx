@@ -308,18 +308,21 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
   };
 
   return (
-    <Grid container direction={'column'}>
-      <Grid container direction={'row'}>
-        <Grid item xs={6}>
-          <Grid item marginLeft={1} sx={{ background: '#9FEAF7' }}>
-            <Typography variant="h5" marginLeft={1}>
+    <Grid container sx={{ flexDirection: 'column' }}>
+      <Grid container sx={{ flexDirection: 'row' }}>
+        <Grid size={{ xs: 6 }}>
+          <Grid sx={{ ...{ background: '#9FEAF7' }, marginLeft: 1 }}>
+            <Typography variant="h5" sx={{ marginLeft: 1 }}>
               Detect Information
             </Typography>
             <NOK_Reg_Form formType={'VIEW'} nokData={nok} />
           </Grid>
           <Divider sx={{ margin: 1 }} />
-          <Grid item sx={{ background: '#FEC0D4', marginLeft: 1 }}>
-            <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ px: 1.5, pt: 1.5 }}>
+          <Grid sx={{ background: '#FEC0D4', marginLeft: 1 }}>
+            <Stack
+              direction="row"
+              sx={{ ...{ px: 1.5, pt: 1.5 }, justifyContent: 'space-between', alignItems: 'center' }}
+            >
               <Typography variant="h5">Origin of NOK</Typography>
               <Stack direction="row" spacing={1}>
                 <Button
@@ -354,19 +357,19 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
                 </Button>
               </Stack>
             </Stack>
-            <Box px={1.5} pb={1.5} pt={1}>
+            <Box sx={{ pt: 1, px: 1.5, pb: 1.5 }}>
               <form id="nok-analyse-form" onSubmit={handleSubmit}>
-                <Grid container spacing={0.75} alignItems="center">
-                  <Grid item xs={12}>
+                <Grid container spacing={0.75} sx={{ alignItems: 'center' }}>
+                  <Grid size={{ xs: 12 }}>
                     <Grid container spacing={0.75}>
-                      <Grid item xs={12} sm={3}>
+                      <Grid size={{ xs: 12, sm: 3 }}>
                         <Autocomplete
                           id="causeStation"
                           sx={compactAutocompleteSx}
                           size="small"
                           aria-required
                           options={stationList}
-                          ListboxProps={{ sx: compactAutocompleteListboxSx }}
+                          slotProps={{ listbox: { sx: compactAutocompleteListboxSx } }}
                           isOptionEqualToValue={(option: Station, value: Station) =>
                             option.stationName === value.stationName
                           }
@@ -387,14 +390,14 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
                           )}
                         />
                       </Grid>
-                      <Grid item xs={12} sm={3}>
+                      <Grid size={{ xs: 12, sm: 3 }}>
                         <Autocomplete
                           id="nokCode"
                           sx={compactAutocompleteSx}
                           size="small"
                           aria-required
                           options={nokCodeList}
-                          ListboxProps={{ sx: compactAutocompleteListboxSx }}
+                          slotProps={{ listbox: { sx: compactAutocompleteListboxSx } }}
                           isOptionEqualToValue={(option: NokCodeS, value: NokCodeS) => option.nokCode === value.nokCode}
                           value={formValues.nokCode ? formValues.nokCode : null}
                           onChange={(_event, newValue) => newValue && handleAutoCompeletChange('nokCode', newValue)}
@@ -411,14 +414,14 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
                           )}
                         />
                       </Grid>
-                      <Grid item xs={12} sm={3}>
+                      <Grid size={{ xs: 12, sm: 3 }}>
                         <Autocomplete
                           id="causeShift"
                           sx={compactAutocompleteSx}
                           size="small"
                           aria-required
                           options={workShiftList}
-                          ListboxProps={{ sx: compactAutocompleteListboxSx }}
+                          slotProps={{ listbox: { sx: compactAutocompleteListboxSx } }}
                           isOptionEqualToValue={(option: WorkShift, value: WorkShift) =>
                             option.shiftName === value.shiftName
                           }
@@ -437,14 +440,14 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
                           )}
                         />
                       </Grid>
-                      <Grid item xs={12} sm={3}>
+                      <Grid size={{ xs: 12, sm: 3 }}>
                         <Autocomplete
                           id="classCode"
                           sx={compactAutocompleteSx}
                           size="small"
                           aria-required
                           options={nokClassCodeList}
-                          ListboxProps={{ sx: compactAutocompleteListboxSx }}
+                          slotProps={{ listbox: { sx: compactAutocompleteListboxSx } }}
                           isOptionEqualToValue={(option: ClassCode, value: ClassCode) =>
                             option.classCode === value.classCode
                           }
@@ -463,7 +466,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
                           )}
                         />
                       </Grid>
-                      <Grid item xs={12}>
+                      <Grid size={{ xs: 12 }}>
                         <TextField
                           id="description"
                           name="description"
@@ -482,14 +485,14 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
             </Box>
           </Grid>
         </Grid>
-        <Grid item xs={6}>
-          <Stack direction={'row'} spacing={0} marginTop={1} marginLeft={1}>
+        <Grid size={{ xs: 6 }}>
+          <Stack direction={'row'} spacing={0} sx={{ marginTop: 1, marginLeft: 1 }}>
             <NokAnalyseStatusForm
               status={status}
               closeAnalysePermision={closeAnalysePermision}
               updateStatus={setStatus}
             />
-            <Box marginLeft={2}>
+            <Box sx={{ marginLeft: 2 }}>
               <Typography variant="body1">Dismantled Material Cost</Typography>
               <Table size="small" sx={{ maxWidth: '250px', marginTop: 1 }}>
                 <TableBody>
@@ -515,7 +518,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
             <Box>
               <NokStatusIndicator status={nokStatus} />
             </Box>
-            <Stack direction={'column'} spacing={1} marginLeft={2}>
+            <Stack direction={'column'} spacing={1} sx={{ marginLeft: 2 }}>
               <Button variant="contained" sx={{ marginLeft: 2 }} onClick={() => setShowReworkForm(true)}>
                 Rework
               </Button>
@@ -548,20 +551,22 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
         </Grid>
       </Grid>
       <Divider sx={{ margin: 1 }} />
-      <Typography variant="h5" marginLeft={1}>
+      <Typography variant="h5" sx={{ marginLeft: 1 }}>
         Root Cause Analysis
       </Typography>
-      <Grid marginLeft={1}>
+      <Grid sx={{ marginLeft: 1 }}>
         <RCAs_Form nokId={nokId} formType={'ADD'} rcas={rcaList} updateRCA={handleUpdateRCA} />
       </Grid>
       <Dialog
         open={showReworkForm}
         fullWidth
-        maxWidth="xl"
         sx={{
-          '& .MuiDialog-paper': {
-            maxHeight: '80vh',
+          ...{
+            '& .MuiDialog-paper': {
+              maxHeight: '80vh',
+            },
           },
+          maxWidth: 'xl',
         }}
       >
         <DialogTitle>
@@ -585,11 +590,13 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
       <Dialog
         open={showCostForm}
         fullWidth
-        maxWidth="xl"
         sx={{
-          '& .MuiDialog-paper': {
-            maxHeight: '80vh',
+          ...{
+            '& .MuiDialog-paper': {
+              maxHeight: '80vh',
+            },
           },
+          maxWidth: 'xl',
         }}
       >
         <DialogTitle>
@@ -614,7 +621,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
         open={openImagesUpload.show}
         onClose={() => setOpenImagesUpload({ show: false, qualityStatus: openImagesUpload.qualityStatus })}
         fullWidth
-        maxWidth="md"
+        sx={{ maxWidth: 'md' }}
       >
         <DialogTitle>Upload Images</DialogTitle>
         <Divider />
@@ -629,7 +636,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
           />
         </DialogContent>
       </Dialog>
-      <Dialog open={openImages} onClose={() => setOpenImages(false)} fullWidth maxWidth={'xl'}>
+      <Dialog open={openImages} onClose={() => setOpenImages(false)} fullWidth sx={{ maxWidth: 'xl' }}>
         <ImageAnalyse nokId={nokId} closeWindow={() => setOpenImages(false)} />
       </Dialog>
     </Grid>

@@ -53,11 +53,11 @@ const Reworks = () => {
   };
 
   return (
-    <Grid container direction={'column'} spacing={2} marginLeft={2}>
+    <Grid container spacing={2} sx={{ ...{ marginLeft: 2 }, flexDirection: 'column' }}>
       {product ? (
         <Grid>
           {!showReworkForm.show && <ReworkProductChoice selectProduct={handleSelectedProduct} />}
-          <Grid item>
+          <Grid>
             {reworkResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
             {showReworkForm.show && (
               <ReworkForm
@@ -69,7 +69,7 @@ const Reworks = () => {
               />
             )}
           </Grid>
-          <Grid item>
+          <Grid>
             {reworkResults.data && !showReworkForm.show && (
               <ReworkList reworks={reworks} selectRework={setSelectedRework} displayReworkForm={setShowReworkForm} />
             )}

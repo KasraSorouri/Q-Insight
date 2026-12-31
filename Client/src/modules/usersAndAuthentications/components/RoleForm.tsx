@@ -82,16 +82,22 @@ const RoleForm = ({ formType, roleData, submitHandler, displayRoleForm, rightLis
   return (
     <Paper elevation={5} sx={{ borderRadius: 3, marginBottom: 1 }}>
       <Box
-        display="flex"
-        justifyContent="space-between"
-        alignItems="center"
-        border={'solid'}
-        borderColor={'#1976d270'}
-        borderRadius={3}
-        margin={0}
-        bgcolor={'#1976d270'}
+        sx={{
+          ...{
+            ...{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              margin: 0,
+              bgcolor: '#1976d270',
+            },
+            borderColor: '#1976d270',
+            borderRadius: 3,
+          },
+          border: 'solid',
+        }}
       >
-        <Typography variant="h6" marginLeft={2}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" onClick={() => displayRoleForm({ show: false, formType: 'ADD' })}>
@@ -100,27 +106,27 @@ const RoleForm = ({ formType, roleData, submitHandler, displayRoleForm, rightLis
       </Box>
       <form onSubmit={handleSubmit}>
         <Box
-          display="flex"
-          flexDirection="row"
-          alignItems="center"
-          justifyContent="space-evenly"
-          border={'solid'}
-          borderColor={'#1976d2'}
-          borderRadius={3}
+          sx={{
+            ...{
+              ...{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' },
+              borderColor: '#1976d2',
+              borderRadius: 3,
+            },
+            border: 'solid',
+          }}
         >
-          <Grid container flexDirection={'column'}>
-            <Grid container flexDirection={'row'} justifyContent={'space-between'}>
+          <Grid container sx={{ flexDirection: 'column' }}>
+            <Grid container sx={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Grid>
                 <TextField
                   label="Role"
                   name="roleName"
                   value={formValues.roleName}
                   onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                  margin="dense"
                   variant="outlined"
                   size="small"
                   required
-                  sx={{ marginLeft: 2 }}
+                  sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
                 />
                 <FormControlLabel
                   control={

@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import React, { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -415,10 +416,14 @@ const NokDismantledMaterialForm = ({
 
   return (
     <Paper sx={{ pointerEvents: editable ? 'all' : 'none' }}>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>Material Dismantle</Typography>
-        <Typography margin={1}>{selectedMaterials.length} Items is Selected</Typography>
-        <Stack direction={'row'} spacing={1} margin={0.5}>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>Material Dismantle</Typography>
+        <Typography sx={{ margin: 1 }}>{selectedMaterials.length} Items is Selected</Typography>
+        <Stack direction={'row'} spacing={1} sx={{ margin: 0.5 }}>
           <Button variant="contained" color="primary" sx={{ height: '30px' }} onClick={handleAddExtra}>
             Add Extra Material
           </Button>
@@ -459,7 +464,7 @@ const NokDismantledMaterialForm = ({
               ? extraAffectedMaterials.map((eMaterial) => {
                   return (
                     <TableRow key={eMaterial.index2}>
-                      <TableCell padding="none" sx={{ width: '22px', padding: '7px' }}>
+                      <TableCell sx={{ ...{ width: '22px', padding: '7px' }, padding: 'none' }}>
                         <IconButton
                           title="remove"
                           color="primary"
@@ -594,16 +599,17 @@ const NokDismantledMaterialForm = ({
                   sx={{ cursor: 'pointer' }}
                 >
                   <TableCell
-                    padding="none"
-                    sx={{ width: '22px', padding: '7px' }}
                     onClick={(event) => handleSelect(event, material.index2)}
+                    sx={{ ...{ width: '22px', padding: '7px' }, padding: 'none' }}
                   >
                     <Checkbox
                       color="primary"
                       checked={isItemSelected}
                       sx={{ width: '20px', height: '20px', padding: '0px', margin: '0px' }}
-                      inputProps={{
-                        'aria-labelledby': labelId,
+                      slotProps={{
+                        input: {
+                          'aria-labelledby': labelId,
+                        },
                       }}
                     />
                   </TableCell>
@@ -643,7 +649,7 @@ const NokDismantledMaterialForm = ({
                     {material.rwNote}
                   </TableCell>
                   <TableCell align="center">
-                    <Box justifyContent={'space-between'}>
+                    <Box sx={{ justifyContent: 'space-between' }}>
                       <Checkbox
                         style={{ height: '16px', width: '16px' }}
                         checked={material.mandatoryRemove}

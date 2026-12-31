@@ -105,7 +105,7 @@ const ImageFileUploader = ({ nokId, qualityStatus, nokCode, station, closeForm, 
           </ListItem>
         ))}
       </List>
-      <Stack direction="row" justifyContent={'flex-end'} spacing={2} sx={{ mt: 2 }}>
+      <Stack direction="row" spacing={2} sx={{ ...{ mt: 2 }, justifyContent: 'flex-end' }}>
         <Button
           variant="contained"
           color="primary"

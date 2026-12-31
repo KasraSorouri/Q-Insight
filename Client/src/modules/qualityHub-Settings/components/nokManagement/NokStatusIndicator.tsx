@@ -94,7 +94,7 @@ const NokStatusIndicator = ({ status }: NokStatusProps) => {
   }
 
   return (
-    <Stack direction={'column'} spacing={0} marginTop={1} marginLeft={1}>
+    <Stack direction={'column'} spacing={0} sx={{ marginTop: 1, marginLeft: 1 }}>
       <BuildCircleTwoToneIcon
         titleAccess="Rework Status"
         sx={{ fontSize: '30px', color: reworkStatusColor, marginLeft: 2 }}
@@ -122,9 +122,7 @@ const NokStatusIndicator = ({ status }: NokStatusProps) => {
           borderColor: claimStatusColor,
         }}
       >
-        <Typography fontSize={18} sx={{ color: claimStatusColor }}>
-          CLAIM
-        </Typography>
+        <Typography sx={{ ...{ color: claimStatusColor }, fontSize: 18 }}>CLAIM</Typography>
       </Box>
       {status.removedFromReport ? (
         <Box
@@ -139,9 +137,7 @@ const NokStatusIndicator = ({ status }: NokStatusProps) => {
             borderColor: colors.red[500],
           }}
         >
-          <Typography fontSize={22} sx={{ color: colors.red[500] }}>
-            Removed from Report
-          </Typography>
+          <Typography sx={{ ...{ color: colors.red[500] }, fontSize: 22 }}>Removed from Report</Typography>
         </Box>
       ) : null}
     </Stack>

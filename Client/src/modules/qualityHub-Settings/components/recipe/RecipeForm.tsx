@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { JSX } from 'react/jsx-runtime';
+import type { JSX } from 'react';
 import {
   TextField,
   Box,
@@ -190,8 +190,8 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" bgcolor={'#1976d270'}>
-        <Typography variant="h6" marginLeft={2}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" size="small" onClick={() => displayRecipeForm({ show: false, formType: 'ADD' })}>
@@ -199,33 +199,31 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box display="flex" margin={0}>
-          <Grid container flexDirection={'column'}>
-            <Grid container flexDirection={'row'}>
+        <Box sx={{ display: 'flex', margin: 0 }}>
+          <Grid container sx={{ flexDirection: 'column' }}>
+            <Grid container sx={{ flexDirection: 'row' }}>
               <TextField
                 label="recipe Code"
                 name="recipeCode"
-                sx={{ marginLeft: 2, width: '10%' }}
                 value={formValues.recipeCode}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2, width: '10%' }, margin: 'dense' }}
               />
               <TextField
                 label="Description"
                 name="description"
-                sx={{ marginLeft: 1, minWidth: '85%' }}
                 value={formValues.description}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 1, minWidth: '85%' }, margin: 'dense' }}
               />
             </Grid>
-            <Grid container flexDirection={'row'}>
+            <Grid container sx={{ flexDirection: 'row' }}>
               <Autocomplete
                 id="station"
                 sx={{ marginLeft: 2, marginTop: 1, width: '22%' }}
@@ -246,33 +244,30 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
               <TextField
                 label="order"
                 name="order"
-                sx={{ marginLeft: 1, width: '10%' }}
                 value={formValues.order}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 1, width: '10%' }, margin: 'dense' }}
               />
               <TextField
                 label="Duration"
                 name="timeDuration"
-                sx={{ marginLeft: 1, width: '10%' }}
                 value={formValues.timeDuration}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
+                sx={{ ...{ marginLeft: 1, width: '10%' }, margin: 'dense' }}
               />
               <TextField
                 label="Manpower"
                 name="manpower"
-                sx={{ marginLeft: 1, width: '10%' }}
                 value={formValues.manpower}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
+                sx={{ ...{ marginLeft: 1, width: '10%' }, margin: 'dense' }}
               />
               <Typography variant="body2" sx={{ marginTop: 2, marginLeft: 2 }}>
                 Type:
@@ -298,7 +293,7 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
                 label="Active"
               />
             </Grid>
-            <Grid margin={2}>
+            <Grid sx={{ margin: 2 }}>
               {showMaterials && (
                 <RecipeBOM
                   bom={formValues.materials ? formValues.materials : []}
@@ -308,7 +303,7 @@ const RecipeForm = ({ recipeData, productId, formType, submitHandler, displayRec
               )}
             </Grid>
           </Grid>
-          <Grid item xs={2} margin={1}>
+          <Grid size={{ xs: 2 }}>
             <Button type="submit" variant="contained" color="primary" sx={{ minWidth: '200px', width: 'auto' }}>
               {submitTitle}
             </Button>

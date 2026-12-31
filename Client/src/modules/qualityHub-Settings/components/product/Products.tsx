@@ -70,8 +70,8 @@ const Products = () => {
     }
   };
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         {productResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
         {showProductForm.show && (
           <ProductForm
@@ -82,7 +82,7 @@ const Products = () => {
           />
         )}
       </Grid>
-      <Grid item>
+      <Grid>
         {productResults.data && (
           <ProductList products={products} selectProduct={setSelectedProduct} displayProductForm={setShowProductForm} />
         )}

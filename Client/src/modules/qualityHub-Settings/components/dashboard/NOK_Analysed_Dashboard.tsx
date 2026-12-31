@@ -40,11 +40,11 @@ const NokAnalysedDashboard = () => {
   return (
     <Paper elevation={0} style={{ padding: '2px', textAlign: 'center' }}>
       <TableContainer component={Paper}>
-        <Grid container alignItems="center" spacing={1}>
-          <Grid item xs>
+        <Grid container spacing={1} sx={{ alignItems: 'center' }}>
+          <Grid size="grow">
             <h2>Anaysed NOK</h2>
           </Grid>
-          <Grid item margin={1}>
+          <Grid sx={{ margin: 1 }}>
             <WidgetsIcon fontSize="small" onClick={setfilter} />
             {showFilter && <Filter_Analysed_NOK applyFilter={applyFilter} closeFilter={() => setShowFilter(false)} />}
           </Grid>

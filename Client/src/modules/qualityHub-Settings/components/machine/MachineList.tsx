@@ -122,9 +122,13 @@ const MachineList = ({ machines, displayMachineForm, selectMachine }: MachineLis
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>Device / Machines / Tools</Typography>
-        <Typography margin={1}>{machines.length} items</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>Device / Machines / Tools</Typography>
+        <Typography sx={{ margin: 1 }}>{machines.length} items</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewMachine} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -155,7 +159,7 @@ const MachineList = ({ machines, displayMachineForm, selectMachine }: MachineLis
                     {machine.station?.stationCode}
                   </TableCell>
                   <TableCell align="center">
-                    <Box justifyContent={'space-between'}>
+                    <Box sx={{ justifyContent: 'space-between' }}>
                       <Checkbox checked={machine.active} style={{ height: '16px', width: '16px' }} />
                       <IconButton
                         onClick={() => showEditMachine(machine.id)}

@@ -91,15 +91,16 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
   return (
     <Paper elevation={5} sx={{ borderRadius: 3 }}>
       <Box
-        display="flex"
-        justifyContent="space-between"
-        alignItems="center"
-        border={'solid'}
-        borderColor={'#1976d270'}
-        borderRadius={3}
-        bgcolor={'#1976d270'}
+        sx={{
+          ...{
+            ...{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' },
+            borderColor: '#1976d270',
+            borderRadius: 3,
+          },
+          border: 'solid',
+        }}
       >
-        <Typography variant="h6" marginLeft={2}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" onClick={() => displayUserForm({ show: false, formType: 'ADD' })}>
@@ -107,43 +108,42 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box display="flex" border={'solid'} borderColor={'#1976d2'} borderRadius={3} margin={0}>
-          <Grid container flexDirection={'column'}>
-            <Grid container flexDirection={'row'}>
+        <Box
+          sx={{ ...{ ...{ display: 'flex', margin: 0 }, borderColor: '#1976d2', borderRadius: 3 }, border: 'solid' }}
+        >
+          <Grid container sx={{ flexDirection: 'column' }}>
+            <Grid container sx={{ flexDirection: 'row' }}>
               <TextField
                 label="First Name"
                 name="firstName"
-                sx={{ marginLeft: 2 }}
                 value={formValues.firstName}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
               />
               <TextField
                 label="Last Name"
                 name="lastName"
-                sx={{ marginLeft: 2 }}
                 value={formValues.lastName}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
               />
             </Grid>
-            <Grid container flexDirection={'row'}>
+            <Grid container sx={{ flexDirection: 'row' }}>
               <TextField
                 label="Username"
                 name="username"
-                sx={{ marginLeft: 2 }}
                 value={formValues.username}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
               />
               {showPasswordField ? (
                 <Box>
@@ -151,14 +151,13 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
                     label="Password"
                     name="password"
                     type="password"
-                    sx={{ marginLeft: 2 }}
                     value={formValues.password}
                     onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
                     autoComplete="off"
-                    margin="dense"
                     variant="outlined"
                     size="small"
                     required
+                    sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
                   />
                   {formType === 'EDIT' ? (
                     <Button onClick={() => setShowPasswordFiled(false)} sx={{ margin: 1 }}>
@@ -183,7 +182,7 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
                 label="Active"
               />
             </Grid>
-            <Grid container margin={2}>
+            <Grid container sx={{ margin: 2 }}>
               <Autocomplete
                 multiple
                 id="roles"

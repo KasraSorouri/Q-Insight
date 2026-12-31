@@ -121,9 +121,13 @@ const ProductList = ({ products, displayProductForm, selectProduct }: ProductLis
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>PRODUCT LIST</Typography>
-        <Typography margin={1}>{products.length} Products</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>PRODUCT LIST</Typography>
+        <Typography sx={{ margin: 1 }}>{products.length} Products</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewProduct} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -151,7 +155,7 @@ const ProductList = ({ products, displayProductForm, selectProduct }: ProductLis
                     {product.productGrp.groupName}
                   </TableCell>
                   <TableCell align="center">
-                    <Box justifyContent={'space-between'}>
+                    <Box sx={{ justifyContent: 'space-between' }}>
                       <Checkbox checked={product.active} style={{ height: '16px', width: '16px' }} />
                       <IconButton
                         onClick={() => showEditProduct(product.id)}

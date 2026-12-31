@@ -18,8 +18,8 @@ const ConfigurationPage = ({ signedUser }: { signedUser: Token | null }) => {
   const ShowConfigBom = signedUser && signedUser.roles?.includes('Admin');
 
   return (
-    <Grid container justifyContent="space-between" flexGrow={1}>
-      <Grid item margin={5}>
+    <Grid container sx={{ ...{ justifyContent: 'space-between' }, flexGrow: 1 }}>
+      <Grid sx={{ margin: 5 }}>
         {showConfigUser && (
           <Button
             component={Link}
@@ -30,7 +30,7 @@ const ConfigurationPage = ({ signedUser }: { signedUser: Token | null }) => {
             Product Management
           </Button>
         )}
-        <Stack margin={2}></Stack>
+        <Stack sx={{ margin: 2 }}></Stack>
         {ShowConfigBom && (
           <Button
             component={Link}

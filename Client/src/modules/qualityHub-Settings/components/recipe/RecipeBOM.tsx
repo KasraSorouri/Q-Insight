@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -28,8 +29,8 @@ import { visuallyHidden } from '@mui/utils';
 
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
-import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
+import { CheckCircleOutlined as CheckCircleOutlineIcon } from '@mui/icons-material';
+import { RemoveCircleOutlined as RemoveCircleOutlineIcon } from '@mui/icons-material';
 
 import { useNotificationSet } from '../../../../contexts/NotificationContext';
 import materialServices from '../../services/materialServices';
@@ -323,13 +324,12 @@ const RecipeBOM = ({ bom, updateBOM, readonly }: RecipeBomProps) => {
                     {bom.itemEditable ? (
                       <TextField
                         name="qty"
-                        sx={{ width: '98%' }}
                         value={bom.qty}
                         onChange={(event) => handleChange(parseInt(event.target.value), index)}
-                        margin="dense"
                         variant="outlined"
                         size="small"
                         required
+                        sx={{ ...{ width: '98%' }, margin: 'dense' }}
                       />
                     ) : (
                       bom.qty
@@ -365,7 +365,7 @@ const RecipeBOM = ({ bom, updateBOM, readonly }: RecipeBomProps) => {
                   </TableCell>
                   {!readonly ? (
                     <TableCell align="justify">
-                      <Stack direction={'row'} alignContent={'space-between'}>
+                      <Stack direction={'row'} sx={{ alignContent: 'space-between' }}>
                         <IconButton
                           onClick={() => editBomItem(bom.bomIndex)}
                           title="Edit"

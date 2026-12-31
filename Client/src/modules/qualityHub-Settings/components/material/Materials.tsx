@@ -70,8 +70,8 @@ const Materials = () => {
     }
   };
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         {materialResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
         {showMaterialForm.show && (
           <MaterialForm
@@ -82,7 +82,7 @@ const Materials = () => {
           />
         )}
       </Grid>
-      <Grid item>
+      <Grid>
         {materialResults.data && (
           <MaterialList
             materials={materials}

@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -35,8 +36,8 @@ const ReworkProductChoice = ({ selectProduct }: ProductChoiceProps) => {
   };
 
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         <Autocomplete
           id="product"
           sx={{ margin: 1, width: '150px' }}

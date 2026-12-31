@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -256,13 +257,13 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
   }
 
   return (
-    <Grid container direction={'column'}>
-      <Grid container direction={'row'}>
-        <Grid item xs={8} sx={{ background: '#9FEAF7' }}>
+    <Grid container sx={{ flexDirection: 'column' }}>
+      <Grid container sx={{ flexDirection: 'row' }}>
+        <Grid sx={{ background: '#9FEAF7' }} size={{ xs: 8 }}>
           <NOK_Info nokId={nokId} />
         </Grid>
         <Stack direction={'row'}>
-          <Stack direction={'column'} width={'60%'}>
+          <Stack direction={'column'} sx={{ width: '60%' }}>
             <Stack direction={'row'}>
               <TextField
                 id="operator"
@@ -350,7 +351,7 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
               />
             </Grid>
           </Stack>
-          <Grid item marginLeft={2}>
+          <Grid sx={{ marginLeft: 2 }}>
             <RadioGroup
               value={formValues.reworkStatus}
               onChange={(_event, value) => handleStatusChange(value as ReworkStatus)}
@@ -370,8 +371,8 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
               />
             </RadioGroup>
           </Grid>
-          <Grid item>
-            <Stack marginLeft={0} marginTop={1} spacing={2}>
+          <Grid>
+            <Stack spacing={2} sx={{ marginLeft: 0, marginTop: 1 }}>
               <Button
                 variant="contained"
                 color="primary"
@@ -395,8 +396,8 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
           </Grid>
         </Stack>
       </Grid>
-      <Grid container direction={'row'} spacing={1} marginTop={1}>
-        <Grid item xs={5}>
+      <Grid container spacing={1} sx={{ ...{ marginTop: 1 }, flexDirection: 'row' }}>
+        <Grid size={{ xs: 5 }}>
           <ReworkChooseList
             productId={nok.product.id}
             selectedReworks={formValues.reworkActions || []}
@@ -405,7 +406,7 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
             editable={true}
           />
         </Grid>
-        <Grid item xs={7}>
+        <Grid size={{ xs: 7 }}>
           <NokDismantledMaterialForm
             affectedMaterials={affectedMaterials}
             nokDismantledMaterials={formValues.dismantledMaterials}

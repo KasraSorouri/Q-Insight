@@ -121,9 +121,13 @@ const NokCodeList = ({ nokCodes, displayNokCodeForm, selectNokCode }: NokCodeLis
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}> NOK CODE LIST</Typography>
-        <Typography margin={1}>{nokCodes.length} codes</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}> NOK CODE LIST</Typography>
+        <Typography sx={{ margin: 1 }}>{nokCodes.length} codes</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewNokCode} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -151,7 +155,7 @@ const NokCodeList = ({ nokCodes, displayNokCodeForm, selectNokCode }: NokCodeLis
                     {nokCode.nokGrp.nokGrpCode}, {nokCode.nokGrp.nokGrpName}
                   </TableCell>
                   <TableCell align="center">
-                    <Box justifyContent={'space-between'}>
+                    <Box sx={{ justifyContent: 'space-between' }}>
                       <Checkbox checked={nokCode.active} style={{ height: '16px', width: '16px' }} />
                       <IconButton
                         onClick={() => showEditNokCode(nokCode.id)}

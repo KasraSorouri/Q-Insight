@@ -121,9 +121,13 @@ const NokGrpList = ({ nokGrps, displayNokGrpForm, selectNokGrp }: NokGrpListProp
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}> NOK GROUP LIST</Typography>
-        <Typography margin={1}>{nokGrps.length} groups</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}> NOK GROUP LIST</Typography>
+        <Typography sx={{ margin: 1 }}>{nokGrps.length} groups</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewNokGrp} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -151,7 +155,7 @@ const NokGrpList = ({ nokGrps, displayNokGrpForm, selectNokGrp }: NokGrpListProp
                     {nokGrp.nokGrpDesc}
                   </TableCell>
                   <TableCell align="center">
-                    <Box justifyContent={'space-between'}>
+                    <Box sx={{ justifyContent: 'space-between' }}>
                       <Checkbox checked={nokGrp.active} style={{ height: '16px', width: '16px' }} />
                       <IconButton
                         onClick={() => showEditNokGrp(nokGrp.id)}

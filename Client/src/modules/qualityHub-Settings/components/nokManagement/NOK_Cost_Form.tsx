@@ -198,7 +198,7 @@ const NokCostForm = ({ nokId, readonly }: NokCostProps) => {
           value={materialData
             .reduce((total, material) => total + Number(material.unitPrice) * Number(material.dismantledQty), 0)
             .toFixed(2)}
-          InputProps={{ readOnly: true }}
+          slotProps={{ input: { readOnly: true } }}
         />
       </Box>
       <TableContainer sx={{ maxHeight: '550Px' }}>
@@ -240,8 +240,10 @@ const NokCostForm = ({ nokId, readonly }: NokCostProps) => {
                       <TextField
                         name="price"
                         type="text"
-                        inputProps={{
-                          inputMode: 'decimal',
+                        slotProps={{
+                          htmlInput: {
+                            inputMode: 'decimal',
+                          },
                         }}
                         sx={{ width: '98%' }}
                         value={material.unitPriceInput}

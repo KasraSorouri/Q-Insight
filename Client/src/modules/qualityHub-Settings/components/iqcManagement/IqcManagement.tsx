@@ -136,11 +136,11 @@ const IqcManagement = () => {
 
   return (
     <Paper sx={{ pointerEvents: 'all' }}>
-      <Grid container justifyContent={'space-between'} flexDirection={'row'} marginLeft={1} width={'98%'}>
-        <Typography variant="h3" margin={1}>
+      <Grid container sx={{ justifyContent: 'space-between', flexDirection: 'row', marginLeft: 1, width: '98%' }}>
+        <Typography variant="h3" sx={{ margin: 1 }}>
           IQC Management
         </Typography>
-        <Grid item marginTop={2} marginRight={3}>
+        <Grid sx={{ marginTop: 2, marginRight: 3 }}>
           <Button variant="contained" color="primary" sx={{ marginLeft: 1 }} onClick={() => setListType('all')}>
             All Material
           </Button>
@@ -151,15 +151,17 @@ const IqcManagement = () => {
       </Grid>
       <Grid
         container
-        bgcolor={'#1976d2d9'}
         color={'white'}
-        justifyContent={'space-between'}
-        flexDirection={'row'}
-        marginLeft={1}
-        width={'99%'}
+        sx={{
+          bgcolor: '#1976d2d9',
+          justifyContent: 'space-between',
+          flexDirection: 'row',
+          marginLeft: 1,
+          width: '99%',
+        }}
       >
-        <Typography margin={1}>Iqcs Dismantle</Typography>
-        <Typography margin={1}>{iqcList.length} Iqcs</Typography>
+        <Typography sx={{ margin: 1 }}>Iqcs Dismantle</Typography>
+        <Typography sx={{ margin: 1 }}>{iqcList.length} Iqcs</Typography>
       </Grid>
       <TableContainer sx={{ overflow: 'auto', marginLeft: 1, width: '99%' }}>
         <Table stickyHeader aria-label="sticky table" size="small" sx={{ tableLayout: 'auto' }}>
@@ -255,7 +257,7 @@ const IqcManagement = () => {
                         timeout="auto"
                         unmountOnExit
                       >
-                        <Box margin={1}>
+                        <Box sx={{ margin: 1 }}>
                           <MaterialStatusUpdateForm
                             materialId={material.id}
                             onSubmit={() => setIqcStatusForm({ materialId: undefined, showForm: false })}

@@ -68,8 +68,8 @@ const ClassCodeForm = ({ classCodeData, formType, submitHandler, displayClassCod
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" bgcolor={'#1976d270'}>
-        <Typography variant="h6" marginLeft={2}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" size="small" onClick={() => displayClassCodeForm({ show: false, formType: 'ADD' })}>
@@ -77,41 +77,38 @@ const ClassCodeForm = ({ classCodeData, formType, submitHandler, displayClassCod
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box display="flex" margin={0}>
-          <Grid container flexDirection={'column'}>
-            <Grid container flexDirection={'row'}>
+        <Box sx={{ display: 'flex', margin: 0 }}>
+          <Grid container sx={{ flexDirection: 'column' }}>
+            <Grid container sx={{ flexDirection: 'row' }}>
               <TextField
                 label="Class Name"
                 name="className"
-                sx={{ marginLeft: 2, width: '20%' }}
                 value={formValues.className}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2, width: '20%' }, margin: 'dense' }}
               />
               <TextField
                 label="Code"
                 name="classCode"
-                sx={{ marginLeft: 2, width: '10%' }}
                 value={formValues.classCode}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2, width: '10%' }, margin: 'dense' }}
               />
               <TextField
                 label="Description"
                 name="classDesc"
-                sx={{ marginLeft: 2, width: '55%' }}
                 value={formValues.classDesc}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2, width: '55%' }, margin: 'dense' }}
               />
               <FormControlLabel
                 sx={{ marginLeft: 2 }}

@@ -62,7 +62,7 @@ const SignIn = () => {
 
   return (
     <ThemeProvider theme={defaultTheme}>
-      <Container component="main" maxWidth="xs">
+      <Container component="main" sx={{ maxWidth: 'xs' }}>
         <CssBaseline />
         <Box
           sx={{
@@ -80,29 +80,29 @@ const SignIn = () => {
           </Typography>
           <Box component="form" onSubmit={handleSubmit} noValidate sx={{ mt: 1 }}>
             <TextField
-              margin="normal"
               fullWidth
               id="username"
               label="username"
               name="username"
               autoComplete="username"
               autoFocus
+              sx={{ margin: 'normal' }}
             />
             <TextField
-              margin="normal"
               fullWidth
               name="password"
               label="Password"
               type="password"
               id="password"
               autoComplete="current-password"
+              sx={{ margin: 'normal' }}
             />
             <FormControlLabel control={<Checkbox value="remember" color="primary" />} label="Remember me" />
             <Button type="submit" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }}>
               Sign In
             </Button>
             <Grid container>
-              <Grid item xs>
+              <Grid size="grow">
                 <Link href="#" variant="body2">
                   Forgot password?
                 </Link>

@@ -20,7 +20,7 @@ import { NewProduct, ProductGroup, UpdateProductData } from '../../../../types/Q
 import { Product } from '../../../../types/QualityHubTypes';
 import productGrpServices from '../../services/productGrpServices';
 import { useQuery } from '@tanstack/react-query';
-import { JSX } from 'react/jsx-runtime';
+import type { JSX } from 'react';
 
 interface FormData {
   id: number | string;
@@ -108,8 +108,8 @@ const ProductForm = ({ productData, formType, submitHandler, displayProductForm 
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" bgcolor={'#1976d270'}>
-        <Typography variant="h6" marginLeft={2}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" size="small" onClick={() => displayProductForm({ show: false, formType: 'ADD' })}>
@@ -117,29 +117,27 @@ const ProductForm = ({ productData, formType, submitHandler, displayProductForm 
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box display="flex" margin={0}>
-          <Grid container flexDirection={'row'}>
+        <Box sx={{ display: 'flex', margin: 0 }}>
+          <Grid container sx={{ flexDirection: 'row' }}>
             <TextField
               label="Product Name"
               name="productName"
-              sx={{ marginLeft: 2 }}
               value={formValues.productName}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
               required
+              sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
             />
             <TextField
               label="product Code"
               name="productCode"
-              sx={{ marginLeft: 2 }}
               value={formValues.productCode}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
               required
+              sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
             />
             <Autocomplete
               id="productGrp"

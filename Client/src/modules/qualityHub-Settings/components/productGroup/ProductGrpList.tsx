@@ -120,9 +120,13 @@ const ProductGrpList = ({ productGrps, displayProductGrpForm, selectProductGrp }
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>GROUP LIST</Typography>
-        <Typography margin={1}>{productGrps.length} groups</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>GROUP LIST</Typography>
+        <Typography sx={{ margin: 1 }}>{productGrps.length} groups</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewProductGrp} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -147,7 +151,7 @@ const ProductGrpList = ({ productGrps, displayProductGrpForm, selectProductGrp }
                     {productGrp.groupCode}
                   </TableCell>
                   <TableCell align="center">
-                    <Box justifyContent={'space-between'}>
+                    <Box sx={{ justifyContent: 'space-between' }}>
                       <Checkbox checked={productGrp.active} style={{ height: '16px', width: '16px' }} />
                       <IconButton
                         onClick={() => showEditProductGrp(productGrp.id)}

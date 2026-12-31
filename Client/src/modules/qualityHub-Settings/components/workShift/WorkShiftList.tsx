@@ -120,9 +120,13 @@ const ShiftList = ({ shifts, displayShiftForm, selectShift }: ShiftListProps) =>
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>Work Shifts</Typography>
-        <Typography margin={1}>{shifts.length} Shifts</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>Work Shifts</Typography>
+        <Typography sx={{ margin: 1 }}>{shifts.length} Shifts</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewShift} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -147,7 +151,7 @@ const ShiftList = ({ shifts, displayShiftForm, selectShift }: ShiftListProps) =>
                     {shift.shiftCode}
                   </TableCell>
                   <TableCell align="center">
-                    <Box justifyContent={'space-between'}>
+                    <Box sx={{ justifyContent: 'space-between' }}>
                       <Checkbox checked={shift.active} style={{ height: '16px', width: '16px' }} />
                       <IconButton
                         onClick={() => showEditShift(shift.id)}

@@ -1,6 +1,6 @@
 import js from '@eslint/js';
 import globals from 'globals';
-import eslintReact from "@eslint-react/eslint-plugin";
+import eslintReact from '@eslint-react/eslint-plugin';
 
 import reactHooks from 'eslint-plugin-react-hooks';
 import typescriptEslint from '@typescript-eslint/eslint-plugin';

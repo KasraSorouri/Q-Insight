@@ -70,8 +70,8 @@ const Shifts = () => {
     }
   };
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         {shiftResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
         {showShiftForm.show && (
           <ShiftForm
@@ -82,7 +82,7 @@ const Shifts = () => {
           />
         )}
       </Grid>
-      <Grid item>
+      <Grid>
         {shiftResults.data && (
           <ShiftList shifts={shifts} selectShift={setSelectedShift} displayShiftForm={setShowShiftForm} />
         )}

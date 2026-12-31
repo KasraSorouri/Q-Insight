@@ -140,11 +140,11 @@ const ClaimManagement = () => {
 
   return (
     <Paper sx={{ pointerEvents: 'all' }}>
-      <Grid container justifyContent={'space-between'} flexDirection={'row'} marginLeft={1} width={'98%'}>
-        <Typography variant="h3" margin={1}>
+      <Grid container sx={{ justifyContent: 'space-between', flexDirection: 'row', marginLeft: 1, width: '98%' }}>
+        <Typography variant="h3" sx={{ margin: 1 }}>
           Claim Management
         </Typography>
-        <Grid item marginTop={2} marginRight={3}>
+        <Grid sx={{ marginTop: 2, marginRight: 3 }}>
           <Button variant="contained" color="primary" sx={{ marginLeft: 1 }} onClick={() => setListType('all')}>
             All Claims
           </Button>
@@ -155,15 +155,17 @@ const ClaimManagement = () => {
       </Grid>
       <Grid
         container
-        bgcolor={'#1976d2d9'}
         color={'white'}
-        justifyContent={'space-between'}
-        flexDirection={'row'}
-        marginLeft={1}
-        width={'99%'}
+        sx={{
+          bgcolor: '#1976d2d9',
+          justifyContent: 'space-between',
+          flexDirection: 'row',
+          marginLeft: 1,
+          width: '99%',
+        }}
       >
-        <Typography margin={1}>Claims Dismantle</Typography>
-        <Typography margin={1}>{claimList.length} Claims</Typography>
+        <Typography sx={{ margin: 1 }}>Claims Dismantle</Typography>
+        <Typography sx={{ margin: 1 }}>{claimList.length} Claims</Typography>
       </Grid>
       <TableContainer sx={{ maxHeight: '300px', overflow: 'auto', marginLeft: 1, width: '99%' }}>
         <Table stickyHeader aria-label="sticky table" size="small" sx={{ tableLayout: 'auto' }}>
@@ -268,7 +270,7 @@ const ClaimManagement = () => {
                         timeout="auto"
                         unmountOnExit
                       >
-                        <Box margin={1}>
+                        <Box sx={{ margin: 1 }}>
                           <ClaimStatusUpdateForm
                             materialId={material.id}
                             onSubmit={() => setClaimStatusForm({ materialId: undefined, showForm: false })}

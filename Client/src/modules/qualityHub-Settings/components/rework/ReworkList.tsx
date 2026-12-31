@@ -125,9 +125,13 @@ const ReworkList = ({ reworks, displayReworkForm, selectRework }: ReworkListProp
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>REWORK LIST</Typography>
-        <Typography margin={1}>{reworks.length} Reworks</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>REWORK LIST</Typography>
+        <Typography sx={{ margin: 1 }}>{reworks.length} Reworks</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewRework} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -173,7 +177,7 @@ const ReworkList = ({ reworks, displayReworkForm, selectRework }: ReworkListProp
                         : ''}
                     </TableCell>
                     <TableCell align="center">
-                      <Box justifyContent={'space-between'}>
+                      <Box sx={{ justifyContent: 'space-between' }}>
                         <Checkbox checked={rework.active} style={{ height: '16px', width: '16px' }} />
                         <IconButton
                           onClick={() => showEditRework(rework.id)}

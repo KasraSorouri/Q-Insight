@@ -87,16 +87,16 @@ const Filter_NOK_Detect = ({ closeFilter, applyFilter }: FilterProps) => {
 
   return (
     <Dialog open={true}>
-      <DialogTitle variant="h5" fontWeight={'bold'} align="center">
+      <DialogTitle variant="h5" align="center" sx={{ fontWeight: 'bold' }}>
         Set Filters
       </DialogTitle>
-      <Grid container spacing={1} alignContent={'start'} direction={'row'}>
-        <Grid item xs={2} marginTop={1}>
-          <Typography variant="h6" fontWeight={'bold'} align="right">
+      <Grid container spacing={1} sx={{ ...{ alignContent: 'start' }, flexDirection: 'row' }}>
+        <Grid size={{ xs: 2 }}>
+          <Typography variant="h6" align="right" sx={{ fontWeight: 'bold' }}>
             Top:
           </Typography>
         </Grid>
-        <Grid item xs={5}>
+        <Grid size={{ xs: 5 }}>
           <TextField
             name="topN"
             label="Top N"
@@ -107,13 +107,13 @@ const Filter_NOK_Detect = ({ closeFilter, applyFilter }: FilterProps) => {
           />
         </Grid>
       </Grid>
-      <Grid container spacing={1} alignContent={'start'} direction={'row'}>
-        <Grid item xs={2} marginTop={1}>
-          <Typography variant="h6" fontWeight={'bold'} align="right">
+      <Grid container spacing={1} sx={{ ...{ alignContent: 'start' }, flexDirection: 'row' }}>
+        <Grid size={{ xs: 2 }}>
+          <Typography variant="h6" align="right" sx={{ fontWeight: 'bold' }}>
             Time:
           </Typography>
         </Grid>
-        <Grid item xs={5}>
+        <Grid size={{ xs: 5 }}>
           <LocalizationProvider dateAdapter={AdapterDayjs}>
             <DateTimePicker
               name="time_from"
@@ -130,7 +130,7 @@ const Filter_NOK_Detect = ({ closeFilter, applyFilter }: FilterProps) => {
             />
           </LocalizationProvider>
         </Grid>
-        <Grid item xs={5}>
+        <Grid size={{ xs: 5 }}>
           <LocalizationProvider dateAdapter={AdapterDayjs}>
             <DateTimePicker
               name="time_until"
@@ -148,13 +148,13 @@ const Filter_NOK_Detect = ({ closeFilter, applyFilter }: FilterProps) => {
           </LocalizationProvider>
         </Grid>
       </Grid>
-      <Grid container spacing={1} alignContent={'start'} direction={'row'}>
-        <Grid item xs={2} marginTop={1}>
-          <Typography variant="h6" fontWeight={'bold'} align="right">
+      <Grid container spacing={1} sx={{ ...{ alignContent: 'start' }, flexDirection: 'row' }}>
+        <Grid size={{ xs: 2 }}>
+          <Typography variant="h6" align="right" sx={{ fontWeight: 'bold' }}>
             Shift:
           </Typography>
         </Grid>
-        <Grid item xs={10} mt={1}>
+        <Grid size={{ xs: 10 }} sx={{ mt: 1 }}>
           <Autocomplete
             multiple
             id="shifts"
@@ -185,13 +185,13 @@ const Filter_NOK_Detect = ({ closeFilter, applyFilter }: FilterProps) => {
           />
         </Grid>
       </Grid>
-      <Grid container spacing={1} alignContent={'start'} direction={'row'}>
-        <Grid item xs={2} marginTop={1}>
-          <Typography variant="h6" fontWeight={'bold'} align="right">
+      <Grid container spacing={1} sx={{ ...{ alignContent: 'start' }, flexDirection: 'row' }}>
+        <Grid size={{ xs: 2 }}>
+          <Typography variant="h6" align="right" sx={{ fontWeight: 'bold' }}>
             product:
           </Typography>
         </Grid>
-        <Grid item xs={10} mt={1}>
+        <Grid size={{ xs: 10 }} sx={{ mt: 1 }}>
           <Autocomplete
             multiple
             id="products"
@@ -223,7 +223,7 @@ const Filter_NOK_Detect = ({ closeFilter, applyFilter }: FilterProps) => {
         </Grid>
       </Grid>
       <DialogActions>
-        <Stack direction={'row'} spacing={2} justifyContent={'flex-end'}>
+        <Stack direction={'row'} spacing={2} sx={{ justifyContent: 'flex-end' }}>
           <Button variant="outlined" size="small" onClick={() => closeFilter()}>
             Cancel
           </Button>

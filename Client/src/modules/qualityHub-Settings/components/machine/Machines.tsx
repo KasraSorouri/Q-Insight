@@ -70,8 +70,8 @@ const Machines = () => {
     }
   };
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         {machineResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
         {showMachineForm.show && (
           <MachineForm
@@ -82,7 +82,7 @@ const Machines = () => {
           />
         )}
       </Grid>
-      <Grid item>
+      <Grid>
         {machineResults.data && (
           <MachineList machines={machines} selectMachine={setSelectedMachine} displayMachineForm={setShowMachineForm} />
         )}

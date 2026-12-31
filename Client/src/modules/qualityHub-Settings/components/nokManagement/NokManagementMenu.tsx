@@ -33,8 +33,11 @@ const HomePageSubMenu = () => {
         flexGrow: 1,
       }}
     >
-      <Stack direction={'row'} width={'100%'} flexDirection={'row'} flexGrow={1}>
-        <Grid minWidth={'180px'} bgcolor={'#E5E7E9'} color={'white'} flexDirection={'column'} borderColor={'#1976d270'}>
+      <Stack direction={'row'} sx={{ ...{ width: '100%', flexDirection: 'row' }, flexGrow: 1 }}>
+        <Grid
+          color={'white'}
+          sx={{ ...{ minWidth: '180px', bgcolor: '#E5E7E9', flexDirection: 'column' }, borderColor: '#1976d270' }}
+        >
           <List>
             <ListItem onClick={() => setShowListForm('NEW-NOK')}>
               <ListItemText primary="Register New NOK" sx={{ color: 'black' }} />
@@ -65,7 +68,7 @@ const HomePageSubMenu = () => {
             </ListItem>
           </List>
         </Grid>
-        <Grid width={'90%'}>
+        <Grid sx={{ width: '90%' }}>
           <Box>
             {showListForm === 'NEW-NOK' && <NokForm formType={'ADD'} />}
             {showListForm === 'NOK-LIST' && <NokList listType="" selectNok={() => null} />}

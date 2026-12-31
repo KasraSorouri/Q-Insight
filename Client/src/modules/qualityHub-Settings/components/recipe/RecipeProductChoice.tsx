@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -32,8 +33,8 @@ const RecipeProductChoice = () => {
   };
 
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         <Autocomplete
           id="product"
           sx={{ margin: 1, width: '150px' }}
@@ -61,12 +62,12 @@ const RecipeProductChoice = () => {
           )}
         />
       </Grid>
-      <Grid item>
+      <Grid>
         {selectedProduct ? (
           <Recipes product={selectedProduct} />
         ) : (
           <Grid>
-            <Typography variant="h6" marginLeft={2}>
+            <Typography variant="h6" sx={{ marginLeft: 2 }}>
               Please select a product to view recipes.
               <br />
               If you do not see any products, please add a new product.

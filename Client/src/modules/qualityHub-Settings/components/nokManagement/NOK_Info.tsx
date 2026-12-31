@@ -34,11 +34,11 @@ const NokInfo = ({ nokId }: NokFromProps) => {
 
   return (
     <Box>
-      <Grid container direction={'column'} marginBottom={1}>
-        <Typography variant="h6" marginLeft={2}>
+      <Grid container sx={{ ...{ marginBottom: 1 }, flexDirection: 'column' }}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           NOK information
         </Typography>
-        <Grid container width={'100%'} flexDirection={'row'} marginTop={1}>
+        <Grid container sx={{ width: '100%', flexDirection: 'row', marginTop: 1 }}>
           <TextField
             id="product"
             label="product"
@@ -78,7 +78,7 @@ const NokInfo = ({ nokId }: NokFromProps) => {
         </Grid>
         {showDetial && (
           <Grid>
-            <Grid container width={'100%'} flexDirection={'row'} marginTop={1}>
+            <Grid container sx={{ width: '100%', flexDirection: 'row', marginTop: 1 }}>
               <TextField
                 name="detectedStation"
                 label="Station"
@@ -104,7 +104,7 @@ const NokInfo = ({ nokId }: NokFromProps) => {
                 sx={{ marginLeft: 2, width: '180px', '& .MuiInputBase-root': { height: '40px' } }}
               />
             </Grid>
-            <Grid display={'flex'} marginTop={1}>
+            <Grid sx={{ display: 'flex', marginTop: 1 }}>
               <TextField
                 id="description"
                 name="description"

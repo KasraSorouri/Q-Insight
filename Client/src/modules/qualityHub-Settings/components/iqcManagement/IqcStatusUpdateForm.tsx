@@ -80,7 +80,7 @@ const MaterialStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
   };
 
   return (
-    <Grid container direction={'row'} spacing={1} margin={1}>
+    <Grid container spacing={1} sx={{ ...{ margin: 1 }, flexDirection: 'row' }}>
       <TextField
         required
         name="user"

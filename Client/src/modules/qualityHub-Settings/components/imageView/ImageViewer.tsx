@@ -25,9 +25,18 @@ const ImageViewer = ({ images, closeWindow }: IImageViewerProps) => {
     <Paper
       sx={{ marginTop: 1, border: 'solid', borderRadius: 2, borderColor: '#1976d270', width: '99.7%', height: '88vh' }}
     >
-      <Box display="flex" justifyContent="space-between" alignItems="center" borderRadius={2} bgcolor={'#1976d270'}>
-        <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-          <Typography margin={1}>Image Comparisson</Typography>
+      <Box
+        sx={{
+          ...{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' },
+          borderRadius: 2,
+        }}
+      >
+        <Grid
+          container
+          color={'white'}
+          sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+        >
+          <Typography sx={{ margin: 1 }}>Image Comparisson</Typography>
           <Button onClick={closeWindow} variant="contained" sx={{ height: '39px' }}>
             close
           </Button>

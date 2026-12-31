@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 
 import {
@@ -106,8 +107,8 @@ const NokCodeForm = ({ nokCodeData, formType, submitHandler, displayNokCodeForm 
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" bgcolor={'#1976d270'}>
-        <Typography variant="h6" marginLeft={2}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" size="small" onClick={() => displayNokCodeForm({ show: false, formType: 'ADD' })}>
@@ -115,28 +116,26 @@ const NokCodeForm = ({ nokCodeData, formType, submitHandler, displayNokCodeForm 
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box display="flex" margin={0}>
-          <Grid container flexDirection={'row'}>
+        <Box sx={{ display: 'flex', margin: 0 }}>
+          <Grid container sx={{ flexDirection: 'row' }}>
             <TextField
               label="NOK Code"
               name="nokCode"
-              sx={{ marginLeft: 2, width: '20%' }}
               value={formValues.nokCode}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
               required
+              sx={{ ...{ marginLeft: 2, width: '20%' }, margin: 'dense' }}
             />
             <TextField
               label="Descriptoin"
               name="nokDesc"
-              sx={{ marginLeft: 2, width: '35%' }}
               value={formValues.nokDesc}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
+              sx={{ ...{ marginLeft: 2, width: '35%' }, margin: 'dense' }}
             />
             <Autocomplete
               id="nokGrp"

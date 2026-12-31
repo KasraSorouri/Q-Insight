@@ -120,9 +120,13 @@ const RcaCodeList = ({ rcaCodes, displayRcaCodeForm, selectRcaCode }: RcaCodeLis
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>RCA CODES</Typography>
-        <Typography margin={1}>{rcaCodes.length} Codes</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>RCA CODES</Typography>
+        <Typography sx={{ margin: 1 }}>{rcaCodes.length} Codes</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewRcaCode} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -147,7 +151,7 @@ const RcaCodeList = ({ rcaCodes, displayRcaCodeForm, selectRcaCode }: RcaCodeLis
                     {rcaCode.rcaDesc}
                   </TableCell>
                   <TableCell align="center">
-                    <Box justifyContent={'space-between'}>
+                    <Box sx={{ justifyContent: 'space-between' }}>
                       <Checkbox checked={rcaCode.active} style={{ height: '16px', width: '16px' }} />
                       <IconButton
                         onClick={() => showEditRcaCode(rcaCode.id)}

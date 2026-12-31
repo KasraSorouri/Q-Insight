@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -25,8 +26,8 @@ import { visuallyHidden } from '@mui/utils';
 
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
-import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
+import { CheckCircleOutlined as CheckCircleOutlineIcon } from '@mui/icons-material';
+import { RemoveCircleOutlined as RemoveCircleOutlineIcon } from '@mui/icons-material';
 
 import { useNotificationSet } from '../../../../contexts/NotificationContext';
 
@@ -372,7 +373,7 @@ const RCAsForm = ({ nokId, rcas, updateRCA, formType }: RCAsProps) => {
                   </TableCell>
                   {formType !== 'VIEW' ? (
                     <TableCell align="justify">
-                      <Stack direction={'row'} alignContent={'space-between'}>
+                      <Stack direction={'row'} sx={{ alignContent: 'space-between' }}>
                         <IconButton
                           onClick={() => editRcaItem(rca.rcaIndex)}
                           title="Edit"

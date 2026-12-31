@@ -114,9 +114,13 @@ const RightList = ({ rights, allRights, displayRightForm, selectRight }: rightLi
   return (
     <div>
       <Paper>
-        <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-          <Typography margin={1}>RIGHT LIST</Typography>
-          <Typography margin={1}>
+        <Grid
+          container
+          color={'white'}
+          sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+        >
+          <Typography sx={{ margin: 1 }}>RIGHT LIST</Typography>
+          <Typography sx={{ margin: 1 }}>
             {rights.length} of {allRights} rights
           </Typography>
           <div style={{ margin: '10px' }}>

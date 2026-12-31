@@ -35,9 +35,9 @@ const Navigation = ({ signedUser }: { signedUser: Token | null }) => {
   return (
     <AppBar position="sticky">
       <Toolbar disableGutters>
-        <Grid container justifyContent="space-between">
-          <Grid item>
-            <Stack direction={'row'} spacing={5} margin={2}>
+        <Grid container sx={{ justifyContent: 'space-between' }}>
+          <Grid>
+            <Stack direction={'row'} spacing={5} sx={{ margin: 2 }}>
               <Typography
                 variant="h6"
                 noWrap
@@ -91,7 +91,7 @@ const Navigation = ({ signedUser }: { signedUser: Token | null }) => {
               </Typography>
             </Stack>
           </Grid>
-          <Grid item marginLeft={25}>
+          <Grid sx={{ marginLeft: 25 }}>
             <Box sx={{ flexGrow: 0 }}>
               {signedUser ? (
                 <Fragment>

@@ -124,9 +124,13 @@ const NokList = ({ listType, selectNok }: NokListProps) => {
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>NOK LIST</Typography>
-        <Typography margin={1}>{noks.length} NOKs</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>NOK LIST</Typography>
+        <Typography sx={{ margin: 1 }}>{noks.length} NOKs</Typography>
       </Grid>
       <TableContainer sx={{ maxHeight: '550Px' }}>
         <Table stickyHeader aria-label="sticky table" size="small">

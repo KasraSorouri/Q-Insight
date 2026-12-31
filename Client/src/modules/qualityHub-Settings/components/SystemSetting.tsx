@@ -31,25 +31,31 @@ const SystemSetting = () => {
         overflow: 'hidden',
       }}
     >
-      <Box display="flex" justifyContent="space-between" alignItems="center" borderRadius={2} bgcolor={'#1976d270'}>
-        <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-          <Typography margin={1}>SYSTEM SETTINGS</Typography>
+      <Box
+        sx={{
+          ...{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' },
+          borderRadius: 2,
+        }}
+      >
+        <Grid
+          container
+          color={'white'}
+          sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+        >
+          <Typography sx={{ margin: 1 }}>SYSTEM SETTINGS</Typography>
           <Button onClick={() => navigate('/quality-setting')} variant="contained" sx={{ height: '39px' }}>
             close
           </Button>
         </Grid>
       </Box>
-      <Grid container display={'flex'} direction={'row'}>
+      <Grid container sx={{ ...{ display: 'flex' }, flexDirection: 'row' }}>
         <Grid
-          item
-          p={2}
-          width={'180x'}
-          bgcolor={'#E5E7E9'}
           color={'white'}
-          flexDirection={'column'}
-          borderColor={'#1976d270'}
-          height={'100vh'}
-          borderRadius={['2px', '2px', '2px', '2px']}
+          sx={{
+            ...{ p: 2, width: '180x', bgcolor: '#E5E7E9', flexDirection: 'column', height: '100vh' },
+            borderColor: '#1976d270',
+            borderRadius: ['2px', '2px', '2px', '2px'],
+          }}
         >
           <List>
             <ListItem onClick={() => setShowListForm('NOK-CODE')}>
@@ -81,7 +87,7 @@ const SystemSetting = () => {
             </ListItem>
           </List>
         </Grid>
-        <Grid item xs={10} p={2}>
+        <Grid size={{ xs: 10 }}>
           <Box>
             {showListForm === 'NOK-CODE' && <NokCodes />}
             {showListForm === 'NOK-GRP' && <NokGrps />}

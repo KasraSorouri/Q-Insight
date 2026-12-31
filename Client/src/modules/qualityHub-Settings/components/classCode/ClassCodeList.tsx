@@ -121,9 +121,13 @@ const ClassCodeList = ({ classCodes, displayClassCodeForm, selectClassCode }: Cl
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>DEFECT CLASSIFICATION CODES</Typography>
-        <Typography margin={1}>{classCodes.length} Codes</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>DEFECT CLASSIFICATION CODES</Typography>
+        <Typography sx={{ margin: 1 }}>{classCodes.length} Codes</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewClassCode} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -151,7 +155,7 @@ const ClassCodeList = ({ classCodes, displayClassCodeForm, selectClassCode }: Cl
                     {classCode.classDesc}
                   </TableCell>
                   <TableCell align="center">
-                    <Box justifyContent={'space-between'}>
+                    <Box sx={{ justifyContent: 'space-between' }}>
                       <Checkbox checked={classCode.active} style={{ height: '16px', width: '16px' }} />
                       <IconButton
                         onClick={() => showEditClassCode(classCode.id)}

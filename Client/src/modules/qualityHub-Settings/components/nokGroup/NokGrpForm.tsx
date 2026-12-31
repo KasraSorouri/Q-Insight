@@ -68,8 +68,8 @@ const NokGrpForm = ({ nokGrpData, formType, submitHandler, displayNokGrpForm }: 
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" bgcolor={'#1976d270'}>
-        <Typography variant="h6" marginLeft={2}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" size="small" onClick={() => displayNokGrpForm({ show: false, formType: 'ADD' })}>
@@ -77,39 +77,36 @@ const NokGrpForm = ({ nokGrpData, formType, submitHandler, displayNokGrpForm }: 
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box display="flex" margin={0}>
-          <Grid container flexDirection={'row'}>
+        <Box sx={{ display: 'flex', margin: 0 }}>
+          <Grid container sx={{ flexDirection: 'row' }}>
             <TextField
               label="Group Name"
               name="nokGrpName"
-              sx={{ marginLeft: 2, width: '20%' }}
               value={formValues.nokGrpName}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
               required
+              sx={{ ...{ marginLeft: 2, width: '20%' }, margin: 'dense' }}
             />
             <TextField
               label="Code"
               name="nokGrpCode"
-              sx={{ marginLeft: 2, width: '10%' }}
               value={formValues.nokGrpCode}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
               required
+              sx={{ ...{ marginLeft: 2, width: '10%' }, margin: 'dense' }}
             />
             <TextField
               label="Description"
               name="nokGrpDesc"
-              sx={{ marginLeft: 2, width: '45%' }}
               value={formValues.nokGrpDesc}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
+              sx={{ ...{ marginLeft: 2, width: '45%' }, margin: 'dense' }}
             />
             <FormControlLabel
               sx={{ marginLeft: 1, width: '10%' }}

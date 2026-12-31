@@ -70,8 +70,8 @@ const RcaCodes = () => {
     }
   };
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         {rcaCodeResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
         {showRcaCodeForm.show && (
           <RcaCodeForm
@@ -82,7 +82,7 @@ const RcaCodes = () => {
           />
         )}
       </Grid>
-      <Grid item>
+      <Grid>
         {rcaCodeResults.data && (
           <RcaCodeList rcaCodes={rcaCodes} selectRcaCode={setSelectedRcaCode} displayRcaCodeForm={setShowRcaCodeForm} />
         )}

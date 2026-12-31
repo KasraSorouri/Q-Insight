@@ -70,8 +70,8 @@ const ClassCodes = () => {
     }
   };
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         {classCodeResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
         {showClassCodeForm.show && (
           <ClassCodeForm
@@ -82,7 +82,7 @@ const ClassCodes = () => {
           />
         )}
       </Grid>
-      <Grid item>
+      <Grid>
         {classCodeResults.data && (
           <ClassCodeList
             classCodes={classCodes}

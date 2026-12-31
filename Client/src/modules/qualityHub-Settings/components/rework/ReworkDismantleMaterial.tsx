@@ -248,10 +248,14 @@ const ReworkDismantledMaterial = ({
 
   return (
     <Paper sx={{ pointerEvents: editable ? 'all' : 'none' }}>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>Material Dismantle (Material will be removed)</Typography>
-        <Typography margin={1}>{selectedMaterials.length} Items is Selected</Typography>
-        <Stack direction={'row'} spacing={1} margin={0.5}>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>Material Dismantle (Material will be removed)</Typography>
+        <Typography sx={{ margin: 1 }}>{selectedMaterials.length} Items is Selected</Typography>
+        <Stack direction={'row'} spacing={1} sx={{ margin: 0.5 }}>
           <Button variant="contained" color="primary" sx={{ height: '30px' }} onClick={handleResetSelection}>
             Clear Selection
           </Button>
@@ -288,12 +292,14 @@ const ReworkDismantledMaterial = ({
                     selected={isItemSelected}
                     sx={{ cursor: 'pointer' }}
                   >
-                    <TableCell padding="checkbox" onClick={(event) => handleSelect(event, material.id)}>
+                    <TableCell onClick={(event) => handleSelect(event, material.id)} sx={{ padding: 'checkbox' }}>
                       <Checkbox
                         color="primary"
                         checked={isItemSelected}
-                        inputProps={{
-                          'aria-labelledby': labelId,
+                        slotProps={{
+                          input: {
+                            'aria-labelledby': labelId,
+                          },
                         }}
                       />
                     </TableCell>
@@ -345,7 +351,7 @@ const ReworkDismantledMaterial = ({
                           variant="filled"
                           value={material.dismantledQty || ''}
                           onChange={(event) => handleDismantleQty(parseInt(event.target.value), material.id)}
-                          InputProps={{ inputProps: { min: 1, max: material.recipeBom.qty, step: 1 } }}
+                          slotProps={{ htmlInput: { min: 1, max: material.recipeBom.qty, step: 1 } }}
                           required
                         />
                       ) : (
@@ -369,7 +375,7 @@ const ReworkDismantledMaterial = ({
                       )}
                     </TableCell>
                     <TableCell align="center">
-                      <Box justifyContent={'space-between'}>
+                      <Box sx={{ justifyContent: 'space-between' }}>
                         <Checkbox
                           style={{ height: '16px', width: '16px' }}
                           checked={material.isSelected ? material.mandatoryRemove : false}

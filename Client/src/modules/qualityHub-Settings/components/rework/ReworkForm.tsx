@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -283,12 +284,12 @@ const ReworkForm = ({ reworkData, formType, product, displayReworkForm, updateRe
   };
 
   return (
-    <Grid container direction={'column'}>
+    <Grid container sx={{ flexDirection: 'column' }}>
       <Box sx={{ height: '1000px', paddingRight: '25px', paddingLeft: '5px', overflowY: 'auto', overflowX: 'hidden' }}>
         <form onSubmit={handleSubmit}>
-          <Grid container direction={'row'}>
-            <Grid item xs={11}>
-              <Grid container width={'100%'} flexDirection={'row'}>
+          <Grid container sx={{ flexDirection: 'row' }}>
+            <Grid size={{ xs: 11 }}>
+              <Grid container sx={{ width: '100%', flexDirection: 'row' }}>
                 <TextField
                   id="reworkShortDesc"
                   name="reworkShortDesc"
@@ -357,7 +358,7 @@ const ReworkForm = ({ reworkData, formType, product, displayReworkForm, updateRe
                   size="small"
                 />
               </Grid>
-              <Grid container width={'100%'} flexDirection={'row'}>
+              <Grid container sx={{ width: '100%', flexDirection: 'row' }}>
                 <TextField
                   id="description"
                   name="description"
@@ -396,7 +397,7 @@ const ReworkForm = ({ reworkData, formType, product, displayReworkForm, updateRe
                 />
               </Grid>
             </Grid>
-            <Grid item xs={1}>
+            <Grid size={{ xs: 1 }}>
               <Stack direction={'column'}>
                 <Button
                   type="submit"

@@ -88,8 +88,8 @@ const Recipes = ({ product }: RecipeProps) => {
   };
 
   return (
-    <Grid container direction={'column'} spacing={2} marginLeft={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ ...{ marginLeft: 2 }, flexDirection: 'column' }}>
+      <Grid>
         {recipeResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
         {showRecipeForm.show && (
           <RecipeForm
@@ -101,7 +101,7 @@ const Recipes = ({ product }: RecipeProps) => {
           />
         )}
       </Grid>
-      <Grid item>
+      <Grid>
         {recipeResults.data && (
           <RecipeList recipes={recipes} selectRecipe={setSelectedRecipe} displayRecipeForm={setShowRecipeForm} />
         )}

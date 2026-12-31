@@ -64,8 +64,8 @@ const ProductGrpForm = ({ productGrpData, formType, submitHandler, displayProduc
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" bgcolor={'#1976d270'}>
-        <Typography variant="h6" marginLeft={2}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button
@@ -77,29 +77,27 @@ const ProductGrpForm = ({ productGrpData, formType, submitHandler, displayProduc
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box display="flex" margin={0}>
-          <Grid container flexDirection={'row'}>
+        <Box sx={{ display: 'flex', margin: 0 }}>
+          <Grid container sx={{ flexDirection: 'row' }}>
             <TextField
               label="Group Name"
               name="groupName"
-              sx={{ marginLeft: 2 }}
               value={formValues.groupName}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
               required
+              sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
             />
             <TextField
               label="Group Code"
               name="groupCode"
-              sx={{ marginLeft: 2 }}
               value={formValues.groupCode}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
               required
+              sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
             />
             <FormControlLabel
               sx={{ marginLeft: 5 }}

@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 
 import {
@@ -115,8 +116,8 @@ const MaterialForm = ({ materialData, formType, submitHandler, displayMaterialFo
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" bgcolor={'#1976d270'}>
-        <Typography variant="h6" marginLeft={2}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" size="small" onClick={() => displayMaterialForm({ show: false, formType: 'ADD' })}>
@@ -124,53 +125,49 @@ const MaterialForm = ({ materialData, formType, submitHandler, displayMaterialFo
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box display="flex" margin={0}>
-          <Grid container flexDirection={'column'}>
-            <Grid container flexDirection={'row'}>
+        <Box sx={{ display: 'flex', margin: 0 }}>
+          <Grid container sx={{ flexDirection: 'column' }}>
+            <Grid container sx={{ flexDirection: 'row' }}>
               <TextField
                 label="Short Name"
                 name="itemShortName"
-                sx={{ marginLeft: 2 }}
                 value={formValues.itemShortName}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
               />
               <TextField
                 label="Long Name"
                 name="itemLongName"
-                sx={{ marginLeft: 2 }}
                 value={formValues.itemLongName}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
               />
               <TextField
                 label="Item Code"
                 name="itemCode"
-                sx={{ marginLeft: 2 }}
                 value={formValues.itemCode}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
               />
             </Grid>
             <Stack direction={'row'}>
               <TextField
                 label="Price"
                 name="price"
-                sx={{ marginLeft: 2 }}
                 value={formValues.price}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
+                sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
               />
               <Autocomplete
                 id="unit"

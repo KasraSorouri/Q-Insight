@@ -70,8 +70,8 @@ const Stations = () => {
     }
   };
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         {stationResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
         {showStationForm.show && (
           <StationForm
@@ -82,7 +82,7 @@ const Stations = () => {
           />
         )}
       </Grid>
-      <Grid item>
+      <Grid>
         {stationResults.data && (
           <StationList stations={stations} selectStation={setSelectedStation} displayStationForm={setShowStationForm} />
         )}

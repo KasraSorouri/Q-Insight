@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { useNavigate } from 'react-router-dom';
-import { Grid, Paper, Box, Typography, Button, List, ListItem, ListItemText, Divider } from '@mui/material';
+import { Grid, Paper, Box, Typography, Button, List, ListItemButton, ListItemText, Divider } from '@mui/material';
 
 import Product from './product/Products';
 import ProductGrp from './productGroup/ProductGrps';
@@ -32,22 +32,23 @@ const ProductsManagement = () => {
     >
       {/* Header */}
       <Box
-        display="flex"
-        justifyContent="space-between"
-        alignItems="center"
-        borderRadius={2}
-        bgcolor="#1976d270"
-        sx={{ flexShrink: 0 }}
+        sx={{
+          ...{
+            ...{ flexShrink: 0 },
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            bgcolor: '#1976d270',
+          },
+          borderRadius: 2,
+        }}
       >
         <Grid
           container
-          bgcolor="#1976d2d9"
           color="white"
-          justifyContent="space-between"
-          alignItems="center"
-          flexDirection="row"
+          sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', alignItems: 'center', flexDirection: 'row' }}
         >
-          <Typography margin={1}>PRODUCT SETTINGS</Typography>
+          <Typography sx={{ margin: 1 }}>PRODUCT SETTINGS</Typography>
           <Button
             onClick={() => navigate('/quality-setting')}
             variant="contained"
@@ -71,50 +72,54 @@ const ProductsManagement = () => {
       >
         {/* Fixed Left Sidebar */}
         <Box
-          p={2}
           sx={{
-            width: '180px',
-            flexShrink: 0,
-            bgcolor: '#E5E7E9',
-            height: '100%',
-            overflowY: 'auto',
-            borderRight: '1px solid #1976d270',
+            ...{
+              width: '180px',
+              flexShrink: 0,
+              bgcolor: '#E5E7E9',
+              height: '100%',
+              overflowY: 'auto',
+              borderRight: '1px solid #1976d270',
+            },
+            p: 2,
           }}
         >
           <List disablePadding>
-            <ListItem button onClick={() => setShowListForm('PRODUCT_GRP')}>
+            <ListItemButton onClick={() => setShowListForm('PRODUCT_GRP')}>
               <ListItemText primary="Product Groups" sx={{ color: 'black' }} />
-            </ListItem>
+            </ListItemButton>
             <Divider />
-            <ListItem button onClick={() => setShowListForm('PRODUCT')}>
+            <ListItemButton onClick={() => setShowListForm('PRODUCT')}>
               <ListItemText primary="Products" sx={{ color: 'black' }} />
-            </ListItem>
+            </ListItemButton>
             <Divider />
-            <ListItem button onClick={() => setShowListForm('MATERIAL')}>
+            <ListItemButton onClick={() => setShowListForm('MATERIAL')}>
               <ListItemText primary="Materials" sx={{ color: 'black' }} />
-            </ListItem>
+            </ListItemButton>
             <Divider />
-            <ListItem button onClick={() => setShowListForm('RECIPE')}>
+            <ListItemButton onClick={() => setShowListForm('RECIPE')}>
               <ListItemText primary="Recipes" sx={{ color: 'black' }} />
-            </ListItem>
+            </ListItemButton>
             <Divider />
-            <ListItem button onClick={() => setShowListForm('REWORK')}>
+            <ListItemButton onClick={() => setShowListForm('REWORK')}>
               <ListItemText primary="Rework" sx={{ color: 'black' }} />
-            </ListItem>
+            </ListItemButton>
           </List>
         </Box>
 
         {/* Full-Width Scrollable Right Pane */}
         <Box
-          p={2}
           sx={{
-            flex: 1,
-            minWidth: 0,
-            height: '100%',
-            overflowY: 'auto',
-            overflowX: 'hidden',
-            boxSizing: 'border-box',
-            width: '98%',
+            ...{
+              flex: 1,
+              minWidth: 0,
+              height: '100%',
+              overflowY: 'auto',
+              overflowX: 'hidden',
+              boxSizing: 'border-box',
+              width: '98%',
+            },
+            p: 2,
           }}
         >
           {showListForm === 'PRODUCT' && <Product />}

@@ -166,10 +166,14 @@ const ReworkRecipeList = ({
 
   return (
     <Paper sx={{ pointerEvents: editable ? 'all' : 'none' }}>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>{title}</Typography>
-        <Typography margin={1}>{selectedRwRecipes.length} Recipes is Selected</Typography>
-        <Stack direction={'row'} spacing={1} margin={0.5}>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>{title}</Typography>
+        <Typography sx={{ margin: 1 }}>{selectedRwRecipes.length} Recipes is Selected</Typography>
+        <Stack direction={'row'} spacing={1} sx={{ margin: 0.5 }}>
           <Button variant="contained" color="primary" sx={{ height: '30px' }} onClick={handleResetSelection}>
             Clear Selection
           </Button>
@@ -208,12 +212,14 @@ const ReworkRecipeList = ({
                     selected={isItemSelected}
                     sx={{ cursor: 'pointer' }}
                   >
-                    <TableCell padding="checkbox">
+                    <TableCell sx={{ padding: 'checkbox' }}>
                       <Checkbox
                         color="primary"
                         checked={isItemSelected}
-                        inputProps={{
-                          'aria-labelledby': labelId,
+                        slotProps={{
+                          input: {
+                            'aria-labelledby': labelId,
+                          },
                         }}
                       />
                     </TableCell>
@@ -245,7 +251,7 @@ const ReworkRecipeList = ({
                       </Button>
                     </TableCell>
                     <TableCell align="center">
-                      <Box justifyContent={'space-between'}>
+                      <Box sx={{ justifyContent: 'space-between' }}>
                         <Checkbox checked={recipe.active} style={{ height: '16px', width: '16px' }} />
                       </Box>
                     </TableCell>
@@ -253,7 +259,7 @@ const ReworkRecipeList = ({
                   <TableRow key={index}>
                     <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={6}>
                       <Collapse in={showMatrials.show && showMatrials.index === index} timeout="auto" unmountOnExit>
-                        <Box margin={1}>
+                        <Box sx={{ margin: 1 }}>
                           <RecipeBOM
                             bom={recipe.recipeMaterials ? recipe.recipeMaterials : []}
                             updateBOM={() => null}

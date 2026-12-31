@@ -136,9 +136,13 @@ const RecipeList = ({ recipes, displayRecipeForm, selectRecipe }: RecipeListProp
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>RECIPE LIST</Typography>
-        <Typography margin={1}>{recipes.length} Recipes</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>RECIPE LIST</Typography>
+        <Typography sx={{ margin: 1 }}>{recipes.length} Recipes</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewRecipe} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -197,7 +201,7 @@ const RecipeList = ({ recipes, displayRecipeForm, selectRecipe }: RecipeListProp
                       </Button>
                     </TableCell>
                     <TableCell align="center">
-                      <Box justifyContent={'space-between'}>
+                      <Box sx={{ justifyContent: 'space-between' }}>
                         <Checkbox checked={recipe.active} style={{ height: '16px', width: '16px' }} />
                         <IconButton
                           onClick={() => showEditRecipe(recipe.id)}
@@ -212,7 +216,7 @@ const RecipeList = ({ recipes, displayRecipeForm, selectRecipe }: RecipeListProp
                   <TableRow key={index}>
                     <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={6}>
                       <Collapse in={showMatrials.show && showMatrials.index === index} timeout="auto" unmountOnExit>
-                        <Box margin={1}>
+                        <Box sx={{ margin: 1 }}>
                           <RecipeBOM
                             bom={recipe.recipeMaterials ? recipe.recipeMaterials : []}
                             updateBOM={() => null}

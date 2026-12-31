@@ -32,10 +32,10 @@ const Filter = ({ HandleFilter }: FilterFormParams) => {
   }, [HandleFilter, formValues]);
 
   return (
-    <Grid container bgcolor={'#1976d270'} sx={{ borderTopLeftRadius: 3, borderTopRightRadius: 3 }}>
-      <Grid item xs={10}>
+    <Grid container sx={{ ...{ borderTopLeftRadius: 3, borderTopRightRadius: 3 }, bgcolor: '#1976d270' }}>
+      <Grid size={{ xs: 10 }}>
         <Stack direction={'row'}>
-          <Typography variant="body1" marginLeft={1} marginTop={2}>
+          <Typography variant="body1" sx={{ marginLeft: 1, marginTop: 2 }}>
             filter{' '}
           </Typography>
           <TextField
@@ -43,24 +43,22 @@ const Filter = ({ HandleFilter }: FilterFormParams) => {
             name="name"
             value={formValues.name}
             onChange={handleChange}
-            margin="dense"
             variant="outlined"
             size="small"
-            sx={{ marginLeft: 1 }}
+            sx={{ ...{ marginLeft: 1 }, margin: 'dense' }}
           />
           <TextField
             label="Username"
             name="username"
             value={formValues.username}
             onChange={handleChange}
-            margin="dense"
             variant="outlined"
             size="small"
-            sx={{ marginLeft: 1 }}
+            sx={{ ...{ marginLeft: 1 }, margin: 'dense' }}
           />
-          <Box alignContent={'center'} marginLeft={1}>
+          <Box sx={{ alignContent: 'center', marginLeft: 1 }}>
             <Stack direction={'column'}>
-              <Typography marginLeft={1} marginTop={1} variant="caption">
+              <Typography variant="caption" sx={{ marginLeft: 1, marginTop: 1 }}>
                 Active Users
               </Typography>
               <ToggleButtonGroup
@@ -105,24 +103,22 @@ const Filter = ({ HandleFilter }: FilterFormParams) => {
             name="role"
             value={formValues.role}
             onChange={handleChange}
-            margin="dense"
             variant="outlined"
             size="small"
-            sx={{ marginLeft: 6 }}
+            sx={{ ...{ marginLeft: 6 }, margin: 'dense' }}
           />
           <TextField
             label="Right"
             name="right"
             value={formValues.right}
             onChange={handleChange}
-            margin="dense"
             variant="outlined"
             size="small"
-            sx={{ marginLeft: 1 }}
+            sx={{ ...{ marginLeft: 1 }, margin: 'dense' }}
           />
-          <Box alignContent={'center'} marginLeft={1}>
+          <Box sx={{ alignContent: 'center', marginLeft: 1 }}>
             <Stack direction={'column'}>
-              <Typography marginLeft={1} marginTop={1} variant="caption">
+              <Typography variant="caption" sx={{ marginLeft: 1, marginTop: 1 }}>
                 Active Roles
               </Typography>
               <ToggleButtonGroup
@@ -162,7 +158,7 @@ const Filter = ({ HandleFilter }: FilterFormParams) => {
           </Box>
         </Stack>
       </Grid>
-      <Grid item xs={2}>
+      <Grid size={{ xs: 2 }}>
         <Button
           variant="contained"
           size="small"

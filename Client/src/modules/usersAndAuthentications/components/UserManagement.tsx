@@ -269,20 +269,29 @@ const UserManagement = () => {
         height: '98%',
       }}
     >
-      <Box display="flex" justifyContent="space-between" alignItems="center" borderRadius={2} bgcolor={'#1976d270'}>
-        <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-          <Typography margin={1}>USER CONFIGURATION</Typography>
+      <Box
+        sx={{
+          ...{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' },
+          borderRadius: 2,
+        }}
+      >
+        <Grid
+          container
+          color={'white'}
+          sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+        >
+          <Typography sx={{ margin: 1 }}>USER CONFIGURATION</Typography>
           <Button onClick={() => navigate('/config')} size="small">
             close
           </Button>
         </Grid>
       </Box>
       <Grid container spacing={1}>
-        <Grid item xs={7}>
+        <Grid size={{ xs: 7 }}>
           <Paper>
             <Filter HandleFilter={handleFilter} />
             <Grid container spacing={1}>
-              <Grid item xs={7}>
+              <Grid size={{ xs: 7 }}>
                 {userResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
                 {filteredUsers && (
                   <UsersList
@@ -293,9 +302,9 @@ const UserManagement = () => {
                   />
                 )}
               </Grid>
-              <Grid item xs={5}>
+              <Grid size={{ xs: 5 }}>
                 <Stack direction={'column'}>
-                  <Box height={'50%'} maxHeight={'300px'}>
+                  <Box sx={{ height: '50%', maxHeight: '300px' }}>
                     {roleResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
                     {filteredRoles && (
                       <RoleList
@@ -306,7 +315,7 @@ const UserManagement = () => {
                       />
                     )}
                   </Box>
-                  <Box height={'50%'} maxHeight={'300px'} marginTop={1}>
+                  <Box sx={{ height: '50%', maxHeight: '300px', marginTop: 1 }}>
                     {rightResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
                     {filteredRights && (
                       <RightList
@@ -322,7 +331,7 @@ const UserManagement = () => {
             </Grid>
           </Paper>
         </Grid>
-        <Grid item xs={5}>
+        <Grid size={{ xs: 5 }}>
           {showRoleForm.show && (
             <RoleForm
               roleData={selectedRole}

@@ -117,9 +117,13 @@ const RoleList = ({ roles, allRoles, displayRoleForm, selectRole }: RoleListProp
   return (
     <div>
       <Paper>
-        <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-          <Typography margin={1}>ROLE LIST</Typography>
-          <Typography margin={1}>
+        <Grid
+          container
+          color={'white'}
+          sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+        >
+          <Typography sx={{ margin: 1 }}>ROLE LIST</Typography>
+          <Typography sx={{ margin: 1 }}>
             {roles.length} of {allRoles} roles
           </Typography>
           <div style={{ margin: '10px' }}>
@@ -137,7 +141,7 @@ const RoleList = ({ roles, allRoles, displayRoleForm, selectRole }: RoleListProp
                   <TableRow hover role="checkbox" tabIndex={-1} key={role.id}>
                     <TableCell align="left">{role.roleName}</TableCell>
                     <TableCell align="center">
-                      <Box justifyContent={'space-between'}>
+                      <Box sx={{ justifyContent: 'space-between' }}>
                         <Checkbox checked={role.active} style={{ height: '16px', width: '16px' }} />
                         <IconButton
                           onClick={() => showEditRole(role.id)}

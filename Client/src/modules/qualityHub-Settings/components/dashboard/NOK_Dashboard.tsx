@@ -5,14 +5,14 @@ import Top_N_NOK_Dashbord from './Top_N_NOK_Dashbord';
 
 const NokDashboard = () => {
   return (
-    <Grid container spacing={2} justifyContent="center" alignItems="flex-start" padding={2}>
-      <Grid item xs={12} sm={8} md={6} marginTop={0}>
+    <Grid container spacing={2} sx={{ ...{ justifyContent: 'center', alignItems: 'flex-start' }, padding: 2 }}>
+      <Grid size={{ xs: 12, sm: 8, md: 6 }}>
         <NokDetectDashboard />
       </Grid>
-      <Grid item xs={12} sm={8} md={6} marginTop={0}>
+      <Grid size={{ xs: 12, sm: 8, md: 6 }}>
         <NokAnalysedDashboard />
       </Grid>
-      <Grid item xs={12} sm={12} md={12}>
+      <Grid size={{ xs: 12, sm: 12, md: 12 }}>
         <Top_N_NOK_Dashbord />
       </Grid>
     </Grid>

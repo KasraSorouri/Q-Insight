@@ -124,9 +124,13 @@ const MaterialList = ({ materials, displayMaterialForm, selectMaterial }: Materi
 
   return (
     <Paper>
-      <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-        <Typography margin={1}>MATERIAL LIST</Typography>
-        <Typography margin={1}>{materials.length} Materials</Typography>
+      <Grid
+        container
+        color={'white'}
+        sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+      >
+        <Typography sx={{ margin: 1 }}>MATERIAL LIST</Typography>
+        <Typography sx={{ margin: 1 }}>{materials.length} Materials</Typography>
         <div style={{ margin: '10px' }}>
           <IconButton onClick={addNewMaterial} style={{ height: '16px', width: '16px', color: 'white' }}>
             <AddIcon />
@@ -163,7 +167,7 @@ const MaterialList = ({ materials, displayMaterialForm, selectMaterial }: Materi
                     {material.unit}
                   </TableCell>
                   <TableCell align="center">
-                    <Box justifyContent={'space-between'}>
+                    <Box sx={{ justifyContent: 'space-between' }}>
                       <Checkbox checked={material.active} style={{ height: '16px', width: '16px' }} />
                       <IconButton
                         onClick={() => showEditMaterial(material.id)}

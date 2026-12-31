@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useState } from 'react';
 
 import {
@@ -120,9 +121,13 @@ const UsersList = ({ users, allUsers, displayUserForm, selectUser }: UserListPro
   return (
     <div>
       <Paper>
-        <Grid container bgcolor={'#1976d2d9'} color={'white'} justifyContent={'space-between'} flexDirection={'row'}>
-          <Typography margin={1}>USER LIST</Typography>
-          <Typography margin={1}>
+        <Grid
+          container
+          color={'white'}
+          sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+        >
+          <Typography sx={{ margin: 1 }}>USER LIST</Typography>
+          <Typography sx={{ margin: 1 }}>
             {users.length} of {allUsers} users
           </Typography>
           <div style={{ margin: '10px' }}>
@@ -142,7 +147,7 @@ const UsersList = ({ users, allUsers, displayUserForm, selectUser }: UserListPro
                     <TableCell align="left">{user.firstName}</TableCell>
                     <TableCell align="left">{user.username}</TableCell>
                     <TableCell align="center">
-                      <Box justifyContent={'space-between'}>
+                      <Box sx={{ justifyContent: 'space-between' }}>
                         <Checkbox checked={user.active} style={{ height: '16px', width: '16px' }} />
                         <IconButton
                           onClick={() => showEditUser(user.id)}

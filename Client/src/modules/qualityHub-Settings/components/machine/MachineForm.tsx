@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -106,8 +107,8 @@ const MachineForm = ({ machineData, formType, submitHandler, displayMachineForm 
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" bgcolor={'#1976d270'}>
-        <Typography variant="h6" marginLeft={2}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" size="small" onClick={() => displayMachineForm({ show: false, formType: 'ADD' })}>
@@ -115,40 +116,37 @@ const MachineForm = ({ machineData, formType, submitHandler, displayMachineForm 
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box display="flex" margin={0}>
-          <Grid container flexDirection={'row'}>
+        <Box sx={{ display: 'flex', margin: 0 }}>
+          <Grid container sx={{ flexDirection: 'row' }}>
             <TextField
               label="Name"
               name="machineName"
-              sx={{ marginLeft: 2, width: '15%' }}
               value={formValues.machineName}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
               required
+              sx={{ ...{ marginLeft: 2, width: '15%' }, margin: 'dense' }}
             />
             <TextField
               label="Code"
               name="machineCode"
-              sx={{ marginLeft: 2, width: '10%' }}
               value={formValues.machineCode}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
               required
+              sx={{ ...{ marginLeft: 2, width: '10%' }, margin: 'dense' }}
             />
             <TextField
               label="Description"
               name="description"
-              sx={{ marginLeft: 2, width: '35%' }}
               value={formValues.description}
               onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-              margin="dense"
               variant="outlined"
               size="small"
               required
+              sx={{ ...{ marginLeft: 2, width: '35%' }, margin: 'dense' }}
             />
             <Autocomplete
               id="station"

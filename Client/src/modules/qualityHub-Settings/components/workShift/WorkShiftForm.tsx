@@ -64,8 +64,8 @@ const ShiftForm = ({ shiftData, formType, submitHandler, displayShiftForm }: Shi
 
   return (
     <Paper elevation={5} sx={{ borderRadius: 1 }}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" bgcolor={'#1976d270'}>
-        <Typography variant="h6" marginLeft={2}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' }}>
+        <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
         <Button variant="contained" size="small" onClick={() => displayShiftForm({ show: false, formType: 'ADD' })}>
@@ -73,30 +73,28 @@ const ShiftForm = ({ shiftData, formType, submitHandler, displayShiftForm }: Shi
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
-        <Box display="flex" margin={0}>
-          <Grid container flexDirection={'column'}>
-            <Grid container flexDirection={'row'}>
+        <Box sx={{ display: 'flex', margin: 0 }}>
+          <Grid container sx={{ flexDirection: 'column' }}>
+            <Grid container sx={{ flexDirection: 'row' }}>
               <TextField
                 label="Shift Name"
                 name="shiftName"
-                sx={{ marginLeft: 2, width: '15%' }}
                 value={formValues.shiftName}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2, width: '15%' }, margin: 'dense' }}
               />
               <TextField
                 label="Shift Code"
                 name="shiftCode"
-                sx={{ marginLeft: 2, width: '65%' }}
                 value={formValues.shiftCode}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                margin="dense"
                 variant="outlined"
                 size="small"
                 required
+                sx={{ ...{ marginLeft: 2, width: '65%' }, margin: 'dense' }}
               />
               <FormControlLabel
                 sx={{ marginLeft: 2 }}

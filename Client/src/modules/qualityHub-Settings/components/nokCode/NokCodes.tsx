@@ -70,8 +70,8 @@ const NokCodes = () => {
     }
   };
   return (
-    <Grid container direction={'column'} spacing={2}>
-      <Grid item>
+    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
+      <Grid>
         {nokCodeResults.isLoading && <LinearProgress sx={{ margin: 1 }} />}
         {showNokCodeForm.show && (
           <NokCodeForm
@@ -82,7 +82,7 @@ const NokCodes = () => {
           />
         )}
       </Grid>
-      <Grid item>
+      <Grid>
         {nokCodeResults.data && (
           <NokCodeList nokCodes={nokCodes} selectNokCode={setSelectedNokCode} displayNokCodeForm={setShowNokCodeForm} />
         )}
