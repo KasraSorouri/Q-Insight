@@ -7,7 +7,7 @@ const getAllReworks = async (_req: Request, res: Response): Promise<void> => {
   try {
     const reworks = await reworkServices.getAllReworks();
     res.json(reworks);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No rework found' });
   }
 };
@@ -18,7 +18,7 @@ const getRework = async (req: ExtendedRequest, res: Response): Promise<void> => 
   try {
     const rework = await reworkServices.getRework(Number(id));
     res.json(rework);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Rework not found' });
   }
 };
@@ -32,7 +32,7 @@ const getReworksByProduct = async (req: ExtendedRequest, res: Response): Promise
   try {
     const reworks = await reworkServices.getReworksByProduct(productId);
     res.json(reworks);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'No rework found' });
   }
 };

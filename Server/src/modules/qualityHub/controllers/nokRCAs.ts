@@ -7,7 +7,7 @@ const getAllRcas = async (_req: ExtendedRequest, res: Response): Promise<void> =
   try {
     const rcas = await nokRcaServices.getAllRcas();
     res.json(rcas);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No rca found' });
   }
 };
@@ -18,7 +18,7 @@ const getRca = async (req: ExtendedRequest, res: Response): Promise<void> => {
   try {
     const rca = await nokRcaServices.getRca(Number(id));
     res.json(rca);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Rca not found' });
   }
 };
@@ -32,7 +32,7 @@ const getNokRcaByNok = async (req: ExtendedRequest, res: Response): Promise<void
   try {
     const rcas = await nokRcaServices.getNokRcaByNok(nokId);
     res.json(rcas);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'No NOK found' });
   }
 };
@@ -58,7 +58,7 @@ const deleteRca = async (req: ExtendedRequest, res: Response): Promise<void> => 
   try {
     const result = await nokRcaServices.deleteRca(Number(id));
     res.status(200).json(result);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Rca not found' });
   }
 };

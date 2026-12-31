@@ -1,3 +1,4 @@
+import logger from '../../../utils/logger';
 import nokDetectServices from '../services/nokDetects';
 import { Request, Response } from 'express';
 import { ExtendedRequest } from '../../usersAndAuthentication/types';
@@ -8,7 +9,7 @@ const getAllNokDetects = async (_req: Request, res: Response): Promise<void> => 
   try {
     const nokDetects = await nokDetectServices.getAllNokDetects();
     res.json(nokDetects);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No NOK found' });
   }
 };
@@ -19,7 +20,7 @@ const getNokDetect = async (req: ExtendedRequest, res: Response): Promise<void> 
   try {
     const nokDetect = await nokDetectServices.getNokDetect(Number(id));
     res.json(nokDetect);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'No NOK found' });
   }
 };
@@ -33,7 +34,7 @@ const getNokDetectsByProduct = async (req: ExtendedRequest, res: Response): Prom
   try {
     const nokDetects = await nokDetectServices.getNokDetectsByProduct(productId);
     res.json(nokDetects);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'No NOK found' });
   }
 };
@@ -43,7 +44,7 @@ const addNokDetect = async (req: ExtendedRequest, res: Response): Promise<void> 
   const nokDetectData: unknown = req.body;
   try {
     const result = await nokDetectServices.createNokDetect(nokDetectData);
-    console.log('Emitting nokDashboardUpdate event');
+    logger.info('Emitting nokDashboardUpdate event');
     getIO().emit('nokDashboardUpdate');
     res.status(201).json(result);
   } catch (err: unknown) {

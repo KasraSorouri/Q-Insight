@@ -21,7 +21,7 @@ interface NokDetectAttributes {
   removeReport: boolean;
 }
 
-interface NokDetectCreationAttributes extends Omit<NokDetectAttributes, 'id'> {}
+type NokDetectCreationAttributes = Omit<NokDetectAttributes, 'id'>;
 
 class NokDetect extends Model<NokDetectAttributes, NokDetectCreationAttributes> implements NokDetectAttributes {
   declare id: number;

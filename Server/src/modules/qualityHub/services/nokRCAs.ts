@@ -31,7 +31,7 @@ const getNokRcaByNok = async (nokId: number): Promise<Rca[]> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -48,7 +48,7 @@ const createNokRca = async (nokRcaData: unknown): Promise<Rca> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -65,7 +65,7 @@ const deleteRca = async (id: number): Promise<boolean> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

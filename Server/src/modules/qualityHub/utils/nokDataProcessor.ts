@@ -1,3 +1,4 @@
+import logger from '../../../utils/logger';
 import { isString, parseId, parseDate, parseBoolean } from '../../../utils/dataValidator';
 import {
   DismantledMaterialData,
@@ -172,7 +173,7 @@ const nokDataProcessor = (nokData: unknown): NewNokData => {
   if (!nokData || typeof nokData !== 'object') {
     throw new Error('Incorrect or missing Data **!');
   }
-  console.log('NOK register -> ', nokData);
+  logger.info('NOK register -> ', nokData);
   if (
     'productId' in nokData &&
     'productSN' in nokData &&

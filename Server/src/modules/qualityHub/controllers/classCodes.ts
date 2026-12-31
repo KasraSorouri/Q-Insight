@@ -8,7 +8,7 @@ const getAllClassCodes = async (_req: Request, res: Response): Promise<void> => 
   try {
     const classCode = await classCodeServices.getAllClassCodes();
     res.json(classCode);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No classCode found' });
   }
 };
@@ -19,7 +19,7 @@ const getClassCode = async (req: ExtendedRequest, res: Response): Promise<void> 
   try {
     const classCode = await classCodeServices.getClassCode(Number(id));
     res.json(classCode);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'ClassCode not found' });
   }
 };

@@ -1,3 +1,4 @@
+import logger from './utils/logger';
 import { Server as httpServer } from 'http';
 import { Server } from 'socket.io';
 
@@ -12,10 +13,10 @@ export const initSocketIO = (server: httpServer): Server => {
   });
 
   io.on('connection', (socket) => {
-    console.log('🔌 A user connected', { socketId: socket.id });
+    logger.info('🔌 A user connected', { socketId: socket.id });
 
     socket.on('disconnect', () => {
-      console.log('⛓️‍💥 A user disconnected', { socketId: socket.id });
+      logger.info('⛓️‍💥 A user disconnected', { socketId: socket.id });
     });
   });
 

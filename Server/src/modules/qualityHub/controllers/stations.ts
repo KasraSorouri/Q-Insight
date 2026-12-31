@@ -7,7 +7,7 @@ const getAllStations = async (_req: Request, res: Response): Promise<void> => {
   try {
     const stations = await stationServices.getAllStations();
     res.json(stations);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No station found' });
   }
 };
@@ -18,7 +18,7 @@ const getStation = async (req: ExtendedRequest, res: Response): Promise<void> =>
   try {
     const station = await stationServices.getStation(Number(id));
     res.json(station);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Station not found' });
   }
 };

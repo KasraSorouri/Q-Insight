@@ -18,7 +18,7 @@ const getAllMaterials = async (): Promise<Material[]> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -44,7 +44,7 @@ const createMaterial = async (materialData: unknown): Promise<Material> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -64,7 +64,7 @@ const updateMaterial = async (id: number, materialData: unknown): Promise<Materi
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

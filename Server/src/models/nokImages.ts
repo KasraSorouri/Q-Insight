@@ -16,7 +16,7 @@ interface NokImageAttributes {
   updatedAt: Date;
 }
 
-interface NokImageCreationAttributes extends Omit<NokImageAttributes, 'id'> {}
+type NokImageCreationAttributes = Omit<NokImageAttributes, 'id'>;
 
 class NokImage extends Model<NokImageAttributes, NokImageCreationAttributes> implements NokImageAttributes {
   declare id: number;

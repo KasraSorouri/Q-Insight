@@ -7,7 +7,7 @@ const getAllRights = async (_req: Request, res: Response): Promise<void> => {
   try {
     const rights = await rightServices.getAllRights();
     res.json(rights);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No right found' });
   }
 };
@@ -18,7 +18,7 @@ const getRight = async (req: ExtendedRequest, res: Response): Promise<void> => {
   try {
     const right = await rightServices.getRight(Number(id));
     res.json(right);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Right not found' });
   }
 };
@@ -41,7 +41,7 @@ const editRight = async (req: ExtendedRequest, res: Response): Promise<void> => 
   try {
     const updatedRight = await rightServices.updateRight(Number(id), rightData);
     res.json(updatedRight);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Right not found' });
   }
 };

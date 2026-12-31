@@ -18,7 +18,7 @@ const start = async (): Promise<void> => {
       logger.info(`🚀 Server running on port ${PORT}`);
       logger.info('📡 WebSocket active and listening for connections on the same port');
     });
-  } catch (_error) {
+  } catch {
     logger.info('Failed to start server');
     process.exit(1);
   }

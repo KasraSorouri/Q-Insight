@@ -7,7 +7,7 @@ const getAllMachines = async (_req: Request, res: Response): Promise<void> => {
   try {
     const machines = await machineServices.getAllMachines();
     res.json(machines);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No machine found' });
   }
 };
@@ -18,7 +18,7 @@ const getMachine = async (req: ExtendedRequest, res: Response): Promise<void> =>
   try {
     const machine = await machineServices.getMachine(Number(id));
     res.json(machine);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Machine not found' });
   }
 };

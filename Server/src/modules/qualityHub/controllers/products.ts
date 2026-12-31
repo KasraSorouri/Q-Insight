@@ -7,7 +7,7 @@ const getAllProducts = async (_req: Request, res: Response): Promise<void> => {
   try {
     const products = await productServices.getAllProducts();
     res.json(products);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No product found' });
   }
 };
@@ -18,7 +18,7 @@ const getProduct = async (req: ExtendedRequest, res: Response): Promise<void> =>
   try {
     const product = await productServices.getProduct(Number(id));
     res.json(product);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Product not found' });
   }
 };

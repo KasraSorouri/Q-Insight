@@ -165,7 +165,7 @@ const nokAnalysedDashboard = async (params: QueryParams): Promise<DashboardNokAn
     const analysedNokDataFormatted = dashboardDataProcessor.analysedDataFormatter(rawAnalysedNokData);
 
     return analysedNokDataFormatted;
-  } catch (error) {
+  } catch (error: unknown) {
     throw new Error('Failed to fetch NOK analysed dashboard data');
   }
 };
@@ -248,7 +248,7 @@ const topNokCodes = async (params: QueryParams): Promise<DashboardTopNokData> =>
     const topNokCodesFormatted = dashboardDataProcessor.topNDataFormatter(topNokCodesMapped);
 
     return topNokCodesFormatted;
-  } catch (error) {
+  } catch (error: unknown) {
     throw new Error('Failed to fetch top NOK codes');
   }
 };

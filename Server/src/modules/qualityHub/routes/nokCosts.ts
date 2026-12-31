@@ -24,7 +24,7 @@ router.get('/nok_material/nok/:id', nokCost.getDismantledMaterialByNok);
 router.post('/', tokenExtractor, rightAuthority(['PRODUCT-ADD']), nokCost.addCost);
 
 // Edit Rework
-// eslint-disable-next-line @typescript-eslint/no-misused-promises
+
 //router.put('/:id', tokenExtractor, rightAuthority(['PRODUCT-ADD']), nokCost.editCost);
 
 export default router;

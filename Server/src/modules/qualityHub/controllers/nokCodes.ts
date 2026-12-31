@@ -7,7 +7,7 @@ const getAllNokCodes = async (_req: Request, res: Response): Promise<void> => {
   try {
     const nokCodes = await nokCodeServices.getAllNokCodes();
     res.json(nokCodes);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No nok group found' });
   }
 };
@@ -18,7 +18,7 @@ const getNokCode = async (req: ExtendedRequest, res: Response): Promise<void> =>
   try {
     const nokCode = await nokCodeServices.getNokCode(Number(id));
     res.json(nokCode);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Nok Group not found' });
   }
 };

@@ -42,7 +42,10 @@ const getAllClaims = async (): Promise<NokDismantleMaterials[]> => {
       include: query.include,
     });
     return claims;
-  } catch (err) {
+  } catch (err: unknown) {
+    if (err instanceof Error) {
+      throw new Error(`No Claims found: ${err.message}`);
+    }
     throw new Error('No Claims found');
   }
 };
@@ -59,7 +62,10 @@ const getPendingClaims = async (): Promise<NokDismantleMaterials[]> => {
       include: query.include,
     });
     return claims;
-  } catch (err) {
+  } catch (err: unknown) {
+    if (err instanceof Error) {
+      throw new Error(`No Claims found: ${err.message}`);
+    }
     throw new Error('No Claims found');
   }
 };
@@ -79,7 +85,10 @@ const updateClaimStatus = async (claimId: number, claimData: Claim): Promise<boo
     await Claim.upsert(claimData);
 
     return true;
-  } catch (err) {
+  } catch (err: unknown) {
+    if (err instanceof Error) {
+      throw new Error(`Claim not found: ${err.message}`);
+    }
     throw new Error('Claim not found');
   }
 };

@@ -18,7 +18,7 @@ interface NokAnalyseAttributes {
   updatedAt: Date;
 }
 
-interface NokAnalyseCreationAttributes extends Omit<NokAnalyseAttributes, 'id'> {}
+type NokAnalyseCreationAttributes = Omit<NokAnalyseAttributes, 'id'>;
 
 class NokAnalyse extends Model<NokAnalyseAttributes, NokAnalyseCreationAttributes> implements NokAnalyseAttributes {
   declare id: number;

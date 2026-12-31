@@ -66,8 +66,9 @@ const getNokAnalyseByNok = async (nokId: number): Promise<Analyse> => {
     let errorMessage = '';
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
+      throw new Error(errorMessage);
     }
-    throw new Error(errorMessage);
+    throw new Error('No analyses found for the given nokId');
   }
 };
 

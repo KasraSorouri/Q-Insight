@@ -38,8 +38,8 @@ const getAllIQCs = async (): Promise<NokDismantleMaterials[]> => {
       include: query.include,
     });
     return iqcs;
-  } catch (err) {
-    throw new Error('No IQC found');
+  } catch (err: unknown) {
+    throw new Error('No IQC found', { cause: err });
   }
 };
 
@@ -54,8 +54,8 @@ const getPendingIQCs = async (): Promise<NokDismantleMaterials[]> => {
       include: query.include,
     });
     return iqcs;
-  } catch (err) {
-    throw new Error('No IQC found');
+  } catch (err: unknown) {
+    throw new Error('No IQC found', { cause: err });
   }
 };
 
@@ -71,8 +71,8 @@ const updateMaterialStatus = async (id: number, materialStatusData: string): Pro
     material.materialStatus = newMaterialStatus;
     await material.save();
     return material;
-  } catch (err) {
-    throw new Error('IQC not found');
+  } catch (err: unknown) {
+    throw new Error('IQC not found', { cause: err });
   }
 };
 

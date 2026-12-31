@@ -19,7 +19,7 @@ export interface ProductData extends Omit<Product, 'id' | 'group'> {
   productGrpId: number;
 }
 
-export interface ProductGrpData extends Omit<ProductGroup, 'id'> {}
+export type ProductGrpData = Omit<ProductGroup, 'id'>;
 
 export interface WorkShift {
   id: number;
@@ -28,7 +28,7 @@ export interface WorkShift {
   active: boolean;
 }
 
-export interface WorkShiftData extends Omit<WorkShift, 'id'> {}
+export type WorkShiftData = Omit<WorkShift, 'id'>;
 
 export interface Station {
   id: number;
@@ -37,7 +37,7 @@ export interface Station {
   active: boolean;
 }
 
-export interface StationData extends Omit<Station, 'id'> {}
+export type StationData = Omit<Station, 'id'>;
 
 export interface Material {
   id: number;
@@ -49,7 +49,7 @@ export interface Material {
   active: boolean;
   traceable: boolean;
 }
-export interface MaterialData extends Omit<Material, 'id'> {}
+export type MaterialData = Omit<Material, 'id'>;
 
 export interface Recipe {
   id: number;
@@ -85,7 +85,7 @@ export interface RecipeBom {
   reusable: Reusable;
 }
 
-export interface RecipeBomData extends Omit<RecipeBom, 'id'> {}
+export type RecipeBomData = Omit<RecipeBom, 'id'>;
 
 export enum Reusable {
   YES = 'YES',
@@ -224,7 +224,7 @@ export interface RwDismantledMaterialData extends Omit<RwDismantledMaterial, 'id
   //materialId: number;
 }
 
-export interface NewRwDismantledMaterialData extends Omit<RwDismantledMaterialData, 'reworkId'> {}
+export type NewRwDismantledMaterialData = Omit<RwDismantledMaterialData, 'reworkId'>;
 
 export interface Rework {
   id: number;
@@ -329,7 +329,7 @@ export interface NokCostData extends Omit<NokCost, 'nok' | 'rework'> {
   reworkId: number;
 }
 
-export interface NewNokCostsData extends NokCostData {}
+export type NewNokCostsData = NokCostData;
 
 export interface AnalyseCost {
   [key: string]: number;

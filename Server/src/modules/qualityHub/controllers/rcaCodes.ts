@@ -7,7 +7,7 @@ const getAllRcaCodes = async (_req: Request, res: Response): Promise<void> => {
   try {
     const rcaCode = await rcaCodeServices.getAllRcaCodes();
     res.json(rcaCode);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No rcaCode found' });
   }
 };
@@ -18,7 +18,7 @@ const getRcaCode = async (req: ExtendedRequest, res: Response): Promise<void> =>
   try {
     const rcaCode = await rcaCodeServices.getRcaCode(Number(id));
     res.json(rcaCode);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'RcaCode not found' });
   }
 };

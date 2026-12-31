@@ -75,6 +75,6 @@ export interface NewRole extends Omit<Role, 'id' | 'rights'> {
   rights: number[];
 }
 
-export interface updateRole extends Omit<Role, 'id'> {}
+export type updateRole = Omit<Role, 'id'>;
 
 export type NewRight = Omit<Right, 'id'>;

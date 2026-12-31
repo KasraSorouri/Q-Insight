@@ -21,7 +21,7 @@ router.get('/nok/:id', reworkControllers.getReworksByNok);
 router.post('/', tokenExtractor, rightAuthority(['PRODUCT-ADD']), reworkControllers.addRework);
 
 // Edit Rework
-// eslint-disable-next-line @typescript-eslint/no-misused-promises
+
 //router.put('/:id', tokenExtractor, rightAuthority(['PRODUCT-ADD']), reworkControllers.editRework);
 
 export default router;

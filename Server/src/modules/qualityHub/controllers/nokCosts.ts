@@ -11,7 +11,7 @@ const getDismantledMaterialByNok = async (req: ExtendedRequest, res: Response): 
   try {
     const costs = await nokCostServices.getDismantledMaterialByNok(nokId);
     res.json(costs);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'No cost found' });
   }
 };

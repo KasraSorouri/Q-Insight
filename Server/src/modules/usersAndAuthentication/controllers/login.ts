@@ -10,7 +10,7 @@ const login = async (req: Request, res: Response): Promise<void> => {
   try {
     const { token, user, firstName, lastName, roles }: UserCredentials = await authService.login(credential);
     res.status(200).send({ token, user, firstName, lastName, roles });
-  } catch (err) {
+  } catch {
     res.status(401).json({ error: 'Invalid username or password' });
   }
 };

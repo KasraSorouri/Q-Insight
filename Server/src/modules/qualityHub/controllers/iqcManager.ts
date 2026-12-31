@@ -6,7 +6,7 @@ const getAllIQCs = async (_req: Request, res: Response): Promise<void> => {
   try {
     const iqcs = await iqcManagerServices.getAllIQCs();
     res.json(iqcs);
-  } catch (err) {
+  } catch {
     res.status(400).json({ error: 'No IQC found' });
   }
 };
@@ -16,7 +16,7 @@ const getPendingIQCs = async (_req: Request, res: Response): Promise<void> => {
   try {
     const iqcs = await iqcManagerServices.getPendingIQCs();
     res.json(iqcs);
-  } catch (err) {
+  } catch {
     res.status(400).json({ error: 'No IQC found' });
   }
 };
@@ -28,7 +28,7 @@ const updateMaterialStatus = async (req: Request, res: Response): Promise<void> 
   try {
     const material = await iqcManagerServices.updateMaterialStatus(Number(id), materialStatus);
     res.json(material);
-  } catch (err) {
+  } catch {
     res.status(400).json({ error: 'IQC not found' });
   }
 };

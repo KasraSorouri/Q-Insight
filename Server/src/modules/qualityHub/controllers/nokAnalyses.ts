@@ -7,7 +7,7 @@ const getAllAnalyses = async (res: Response): Promise<void> => {
   try {
     const rcas = await nokAnalyseServices.getAllAnalyses();
     res.json(rcas);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No rca found' });
   }
 };
@@ -18,7 +18,7 @@ const getAnalyse = async (req: ExtendedRequest, res: Response): Promise<void> =>
   try {
     const rca = await nokAnalyseServices.getAnalyse(Number(id));
     res.json(rca);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Analyse not found' });
   }
 };
@@ -32,7 +32,7 @@ const getNokAnalyseByNok = async (req: ExtendedRequest, res: Response): Promise<
   try {
     const rcas = await nokAnalyseServices.getNokAnalyseByNok(nokId);
     res.json(rcas);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'No NOK found' });
   }
 };
@@ -58,7 +58,7 @@ const deleteAnalyse = async (req: ExtendedRequest, res: Response): Promise<void>
   try {
     const result = await nokAnalyseServices.deleteAnalyse(Number(id));
     res.status(200).json(result);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Analyse not found' });
   }
 };
@@ -71,7 +71,7 @@ const updateAnalyseStatue = async (req: ExtendedRequest, res: Response): Promise
   try {
     const result = await nokAnalyseServices.updateAnalyseStatue(Number(id), analyseStatus);
     res.status(200).json(result);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Analyse not found' });
   }
 };

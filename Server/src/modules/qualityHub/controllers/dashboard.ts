@@ -9,7 +9,7 @@ const NokDashboardController = async (req: ExtendedRequest, res: Response): Prom
   try {
     const data = await dashboardServices.nokDashboard(params);
     res.status(200).json(data);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'An error occurred while fetching dashboard data.' });
   }
 };
@@ -19,7 +19,7 @@ const nokAnalysedDashboardController = async (req: ExtendedRequest, res: Respons
   try {
     const data = await dashboardServices.nokAnalysedDashboard(params);
     res.status(200).json(data);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'An error occurred while fetching analysed NOK data.' });
   }
 };
@@ -29,7 +29,7 @@ const NokDashboardControllerTopNok = async (req: ExtendedRequest, res: Response)
   try {
     const data = await dashboardServices.topNokCodes(params);
     res.status(200).json(data);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'An error occurred while fetching top NOK data.' });
   }
 };

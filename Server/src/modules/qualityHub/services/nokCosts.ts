@@ -1,3 +1,4 @@
+import logger from '../../../utils/logger';
 import { Material, NokCost, NokDismantleMaterials, NokRework, Recipe } from '../../../models';
 import { AnalyseCost, ClaimStatus, MaterialStatus } from '../types';
 import { nokCostDataProcessor } from '../utils/nokCostProcessor';
@@ -20,7 +21,7 @@ const getDismantledMaterialByNok = async (nokId: number): Promise<NokDismantleMa
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -75,7 +76,7 @@ const calculateNokCost = async (nokId: number): Promise<AnalyseCost> => {
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -104,7 +105,7 @@ const createNokCost = async (costData: unknown): Promise<NokCost> => {
       const { materialStatus, materialId, actualDismantledQty } = dismantledMaterial;
       const materialCost = newCostData.dismantledMaterial.find((item) => item.materialId === materialId);
 
-      console.log('material cost', materialCost);
+      logger.info('material cost', materialCost ?? 'not found');
       if (materialCost) {
         dismantledMaterial.unitPrice = materialCost.unitPrice;
         await dismantledMaterial.save();
@@ -159,7 +160,7 @@ const createNokCost = async (costData: unknown): Promise<NokCost> => {
       errorMessage += ' Error: ' + err.message;
     }
 
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

@@ -7,7 +7,7 @@ const getAllProductGrps = async (_req: Request, res: Response): Promise<void> =>
   try {
     const productGrps = await productGrpServices.getAllProductGrps();
     res.json(productGrps);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No product group found' });
   }
 };
@@ -18,7 +18,7 @@ const getProductGrp = async (req: ExtendedRequest, res: Response): Promise<void>
   try {
     const productGrp = await productGrpServices.getProductGrp(Number(id));
     res.json(productGrp);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Product Group not found' });
   }
 };

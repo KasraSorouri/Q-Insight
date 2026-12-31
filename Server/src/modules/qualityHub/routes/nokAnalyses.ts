@@ -27,7 +27,7 @@ router.post('/', tokenExtractor, rightAuthority(['PRODUCT-ADD']), nokAnalyseCont
 router.put('/status/:id', tokenExtractor, rightAuthority(['PRODUCT-ADD']), nokAnalyseController.updateAnalyseStatue);
 
 // Edit Rework
-// eslint-disable-next-line @typescript-eslint/no-misused-promises
+
 //router.put('/:id', tokenExtractor, rightAuthority(['PRODUCT-ADD']), nokAnalyse.editAnalyse);
 
 export default router;

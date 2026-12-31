@@ -7,7 +7,7 @@ const getAllMaterials = async (_req: Request, res: Response): Promise<void> => {
   try {
     const materials = await materialServices.getAllMaterials();
     res.json(materials);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No material found' });
   }
 };
@@ -18,7 +18,7 @@ const getMaterial = async (req: ExtendedRequest, res: Response): Promise<void> =
   try {
     const material = await materialServices.getMaterial(Number(id));
     res.json(material);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Material not found' });
   }
 };

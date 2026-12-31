@@ -52,16 +52,13 @@ const createUser = async (userData: unknown): Promise<User> => {
     try {
       const newUser: User = await User.create(newUserData);
       if ('roles' in newUserData && Array.isArray(newUserData.roles)) {
-        const roles = newUserData.roles.filter(
-          (role): role is number => typeof role === 'number',
-        );
+        const roles = newUserData.roles.filter((role): role is number => typeof role === 'number');
         const updatedUser = await updateUserRoles(newUser.id, roles);
         return updatedUser;
       } else {
         return newUser;
       }
     } catch (err: unknown) {
-      console.error('Error creating user:', err);
       let errorMessage = '';
       if (err instanceof Error) {
         errorMessage += ' Error: ' + err.message;
@@ -134,5 +131,5 @@ export default {
   getUser,
   createUser,
   updateUser,
-  updateUserRoles
+  updateUserRoles,
 };

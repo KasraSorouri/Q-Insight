@@ -11,7 +11,7 @@ interface NokCostAttributes {
   updatedAt: Date;
 }
 
-interface NokCostCreationAttributes extends Omit<NokCostAttributes, 'id'> {}
+type NokCostCreationAttributes = Omit<NokCostAttributes, 'id'>;
 
 class NokCost extends Model<NokCostAttributes, NokCostCreationAttributes> implements NokCostAttributes {
   declare id: number;

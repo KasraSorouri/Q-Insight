@@ -21,7 +21,7 @@ interface NokReworkAttributes {
   recipesWastedTime?: number;
 }
 
-interface NokReworkCreationAttributes extends Omit<NokReworkAttributes, 'id'> {}
+type NokReworkCreationAttributes = Omit<NokReworkAttributes, 'id'>;
 
 class NokRework extends Model<NokReworkAttributes, NokReworkCreationAttributes> implements NokReworkAttributes {
   declare id: number;

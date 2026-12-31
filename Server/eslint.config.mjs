@@ -17,7 +17,7 @@ const compat = new FlatCompat({
 });
 
 export default defineConfig([
-  globalIgnores(['**/build', '**/migrations']),
+  globalIgnores(['eslint.config.mjs', '**/build', '**/migrations']),
   {
     extends: compat.extends(
       'eslint:recommended',

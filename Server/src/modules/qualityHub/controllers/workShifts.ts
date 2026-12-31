@@ -12,7 +12,7 @@ const getAllWorkShifts = async (_req: Request, res: Response): Promise<void> => 
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 
@@ -27,7 +27,7 @@ const getWorkShift = async (req: ExtendedRequest, res: Response): Promise<void> 
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
     }
-    throw new Error(errorMessage);
+    throw new Error(errorMessage, { cause: err });
   }
 };
 

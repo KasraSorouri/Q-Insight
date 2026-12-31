@@ -88,7 +88,7 @@ const parseRoles = (array: unknown): number[] => {
   }
   const roles: number[] = [];
   array.forEach((element) => {
-    isNumber(element) ? roles.push(element) : null;
+    if (isNumber(element)) roles.push(element);
   });
   return roles;
 };

@@ -7,7 +7,7 @@ const getAllRecipes = async (_req: Request, res: Response): Promise<void> => {
   try {
     const recipes = await recipeServices.getAllRecipes();
     res.json(recipes);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No recipe found' });
   }
 };
@@ -18,7 +18,7 @@ const getRecipe = async (req: ExtendedRequest, res: Response): Promise<void> => 
   try {
     const recipe = await recipeServices.getRecipe(Number(id));
     res.json(recipe);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'Recipe not found' });
   }
 };
@@ -32,7 +32,7 @@ const getRecipesByProduct = async (req: ExtendedRequest, res: Response): Promise
   try {
     const recipes = await recipeServices.getRecipesByProduct(productId);
     res.json(recipes);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'No recipe found' });
   }
 };

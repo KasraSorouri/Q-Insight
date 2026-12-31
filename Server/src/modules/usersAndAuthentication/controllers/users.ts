@@ -7,7 +7,7 @@ const getAllUsers = async (_req: Request, res: Response): Promise<void> => {
   try {
     const users = await userServices.getAllUsers();
     res.json(users);
-  } catch (err) {
+  } catch {
     res.status(500).json({ error: 'No user found' });
   }
 };
@@ -17,7 +17,7 @@ const getUser = async (req: ExtendedRequest, res: Response): Promise<void> => {
   try {
     const user = await userServices.getUser(Number(id));
     res.json(user);
-  } catch (err) {
+  } catch {
     res.status(404).json({ error: 'User not found' });
   }
 };

@@ -1,3 +1,4 @@
+import logger from '../../../utils/logger';
 import { Recipe, Product, RecipeQuery, Station, RecipeBoms, Material } from '../../../models';
 import { ConsumingMaterial, RecipeBomData, RecipeData, Reusable } from '../types';
 import { recipeProcessor } from '../utils/dataProcessor';
@@ -114,7 +115,7 @@ const updateRecipe = async (id: number, recipeData: unknown): Promise<Recipe> =>
 };
 
 const updateBoms = async (id: number, bomData: ConsumingMaterial[]): Promise<Recipe> => {
-  console.log('bomData', bomData);
+  logger.info('bomData', bomData);
   const recipe = await Recipe.findByPk(id);
 
   if (recipe) {

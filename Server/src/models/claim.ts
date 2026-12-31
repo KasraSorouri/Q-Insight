@@ -10,7 +10,7 @@ interface ClaimAttributes {
   description?: string;
 }
 
-interface ClaimCreationAttributes extends Omit<ClaimAttributes, 'id'> {}
+type ClaimCreationAttributes = Omit<ClaimAttributes, 'id'>;
 
 class Claim extends Model<ClaimAttributes, ClaimCreationAttributes> implements ClaimAttributes {
   declare id: number;

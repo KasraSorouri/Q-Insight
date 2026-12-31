@@ -20,7 +20,7 @@ interface RecipeAttributes {
   recipeType: RecipeType;
 }
 
-interface RecipeCreationAttributes extends Omit<RecipeAttributes, 'id'> {}
+type RecipeCreationAttributes = Omit<RecipeAttributes, 'id'>;
 
 class Recipe extends Model<RecipeAttributes, RecipeCreationAttributes> implements RecipeAttributes {
   declare id: number;

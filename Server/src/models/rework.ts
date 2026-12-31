@@ -20,7 +20,7 @@ interface ReworkAttributes {
   deprecatedDate?: Date;
 }
 
-interface ReworkCreationAttributes extends Omit<ReworkAttributes, 'id'> {}
+type ReworkCreationAttributes = Omit<ReworkAttributes, 'id'>;
 
 class Rework extends Model<ReworkAttributes, ReworkCreationAttributes> implements ReworkAttributes {
   declare id: number;

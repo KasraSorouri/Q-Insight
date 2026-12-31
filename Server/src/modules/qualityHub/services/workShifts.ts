@@ -16,8 +16,10 @@ const getAllWorkShifts = async (): Promise<WorkShift[]> => {
     let errorMessage = '';
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
+      throw new Error(errorMessage);
+
     }
-    throw new Error(errorMessage);
+    throw new Error('An unknown error occurred while fetching work shifts.');
   }
 };
 
@@ -42,8 +44,9 @@ const createWorkShift = async (workShiftData: unknown): Promise<WorkShift> => {
     let errorMessage = '';
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
+      throw new Error(errorMessage);
     }
-    throw new Error(errorMessage);
+    throw new Error('An unknown error occurred while creating the work shift.');
   }
 };
 
@@ -62,8 +65,9 @@ const updateWorkShift = async (id: number, workShiftData: unknown): Promise<Work
     let errorMessage = '';
     if (err instanceof Error) {
       errorMessage += ' Error: ' + err.message;
+      throw new Error(errorMessage);
     }
-    throw new Error(errorMessage);
+    throw new Error('Unknown Error!');
   }
 };
 

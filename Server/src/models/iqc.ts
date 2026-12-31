@@ -9,7 +9,7 @@ interface IqcAttributes {
   description?: string;
 }
 
-interface IqcCreationAttributes extends Omit<IqcAttributes, 'id'> {}
+type IqcCreationAttributes = Omit<IqcAttributes, 'id'>;
 
 class Iqc extends Model<IqcAttributes, IqcCreationAttributes> implements IqcAttributes {
   declare id: number;

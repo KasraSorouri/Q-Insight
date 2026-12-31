@@ -31,7 +31,7 @@ export const up = async ({ context: queryInterface }: MigrationContext): Promise
     },
     edit_locked: {
       type: DataTypes.BOOLEAN,
-      default: false,
+        defaultValue: false,
       allowNull: false,
     },
     updated_at: {
