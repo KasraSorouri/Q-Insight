@@ -1,0 +1,16 @@
+{
+  "name": "Q-Insight",
+  "version": "0.1.0",
+  "description": "",
+  "license": "",
+  "author": "Kasra Sorouri",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev:client": "cd Client && npm run dev",
+    "dev:server": "cd Server && npm run dev",
+    "dev:all": "npm run dev:client & npm run dev:server",
+    "build": "cd Client && npm run build && cd Server && npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
