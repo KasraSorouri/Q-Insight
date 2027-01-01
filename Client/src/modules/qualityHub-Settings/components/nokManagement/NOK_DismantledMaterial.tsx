@@ -170,13 +170,13 @@ const NokDismantledMaterialForm = ({
 
   // Table Header
   const columnHeader = [
-    { id: 'recipeCode', lable: 'Recipe', width: '7%', minWidth: 10, borderRight: true },
+    { id: 'recipeCode', lable: 'Recipe', width: '10%', minWidth: 10, borderRight: true },
     { id: 'material', lable: 'Material', width: '25%', minWidth: 10, borderRight: true },
     { id: 'recipeQty', lable: 'Recipe Qty', width: '5%', minWidth: '7%', borderRight: true },
-    { id: 'traceable', lable: 'Traceable', width: '3%', minWidth: 7, borderRight: true },
-    { id: 'reusable', lable: 'Reusable', width: '5%', minWidth: 10, borderRight: true },
+    { id: 'traceable', lable: 'Traceable', width: '5%', minWidth: 7, borderRight: true, vertical: true },
+    { id: 'reusable', lable: 'Reusable', width: '5%', minWidth: 10, borderRight: true, vertical: true },
     { id: 'note', lable: 'Note', width: '20%', minWidth: 12, borderRight: true },
-    { id: 'mandatoryRemove', lable: 'Mandatory Remove', width: '3%', minWidth: 5, borderRight: true },
+    { id: 'mandatoryRemove', lable: 'Mandatory Remove', width: '3%', minWidth: 5, borderRight: true, vertical: true },
     { id: 'dismantleQty', lable: 'Dismantle Qty', width: '10%', minWidth: 10, borderRight: true },
     { id: 'materialStatus', lable: 'Status', width: '12%', minWidth: 10, borderRight: false },
   ];
@@ -198,15 +198,14 @@ const NokDismantledMaterialForm = ({
             <TableCell
               key={column.id}
               align="center"
-              style={{ width: column.width ? column.width : undefined, minWidth: column.minWidth }}
               sx={{
-                width: column.width ? column.width : undefined,
+                width: column.width ?? undefined,
                 minWidth: column.minWidth,
-                padding: '1px',
+                padding: '5px',
                 backgroundColor: '#1976d2',
                 color: 'white',
                 borderRight: column.borderRight ? '1px solid white' : undefined,
-                whiteSpace: 'none',
+                verticalAlign: 'middle',
               }}
               sortDirection={orderBy === column.id ? order : false}
             >
@@ -214,12 +213,51 @@ const NokDismantledMaterialForm = ({
                 active={orderBy === column.id}
                 direction={orderBy === column.id ? order : 'asc'}
                 onClick={createSortHandler(column.id)}
-                sx={{ padding: 0, margin: 0, display: 'contents', alignItems: 'center' }}
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  width: '100%',
+                  height: '100%',
+                  color: 'white',
+                  '&.Mui-active': { color: 'white' },
+                  '& .MuiTableSortLabel-icon': {
+                    color: 'rgba(255, 255, 255, 0.7) !important',
+                    flexShrink: 0,
+                    margin: column.vertical ? '0 0 0 0' : '0 0 0 0',
+                  },
+                  marginLeft: 1,
+                }}
               >
-                {column.lable}
                 {orderBy === column.id ? (
                   <Box sx={visuallyHidden}>{order === 'desc' ? 'sorted descending' : 'sorted ascending'}</Box>
                 ) : null}
+
+                <Box
+                  component="span"
+                  sx={{
+                    display: 'inline-flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    textAlign: 'center',
+                    ...(column.vertical
+                      ? {
+                          writingMode: 'vertical-rl',
+                          textOrientation: 'mixed',
+                          whiteSpace: 'normal',
+                          overflowWrap: 'anywhere',
+                          wordBreak: 'break-word',
+                          maxHeight: '70px',
+                          lineHeight: 1.15,
+                        }
+                      : {
+                          whiteSpace: 'normal',
+                          overflowWrap: 'break-word',
+                        }),
+                  }}
+                >
+                  {column.lable}
+                </Box>
               </TableSortLabel>
             </TableCell>
           ))}
@@ -450,7 +488,7 @@ const NokDismantledMaterialForm = ({
           </Button>
         </Stack>
       </Grid>
-      <TableContainer sx={{ maxHeight: '300px', width: '100%', maxWidth: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
+      <TableContainer sx={{ width: '100%', maxWidth: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
         <Table
           stickyHeader
           aria-label="sticky table"
@@ -473,7 +511,7 @@ const NokDismantledMaterialForm = ({
               ? extraAffectedMaterials.map((eMaterial) => {
                   return (
                     <TableRow key={eMaterial.index2}>
-                      <TableCell sx={{ ...{ width: '22px', padding: '7px' }, padding: 'none' }}>
+                      <TableCell sx={{ padding: 'none' }}>
                         <IconButton
                           title="remove"
                           color="primary"
@@ -483,7 +521,7 @@ const NokDismantledMaterialForm = ({
                           <DeleteIcon />
                         </IconButton>
                       </TableCell>
-                      <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                      <TableCell align="right" sx={{ borderRight: '1px solid gray' }}>
                         Extra
                       </TableCell>
                       <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
@@ -576,7 +614,6 @@ const NokDismantledMaterialForm = ({
                                     ? '#44bafc'
                                     : '#f93a00',
                             overflow: 'hidden',
-                            marginLeft: '-10px',
                           }}
                           select
                           value={eMaterial.materialStatus}
@@ -607,14 +644,11 @@ const NokDismantledMaterialForm = ({
                   selected={isItemSelected}
                   sx={{ cursor: 'pointer' }}
                 >
-                  <TableCell
-                    onClick={(event) => handleSelect(event, material.index2)}
-                    sx={{ ...{ width: '22px', padding: '7px' }, padding: 'none' }}
-                  >
+                  <TableCell onClick={(event) => handleSelect(event, material.index2)}>
                     <Checkbox
                       color="primary"
                       checked={isItemSelected}
-                      sx={{ width: '20px', height: '20px', padding: '0px', margin: '0px' }}
+                      sx={{ width: '20px', height: '20px' }}
                       slotProps={{
                         input: {
                           'aria-labelledby': labelId,
@@ -622,7 +656,7 @@ const NokDismantledMaterialForm = ({
                       }}
                     />
                   </TableCell>
-                  <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                  <TableCell align="right" sx={{ borderRight: '1px solid gray' }}>
                     {material.recipeCode}
                   </TableCell>
                   <TableCell align="left" sx={{ borderRight: '1px solid gray' }}>
@@ -683,7 +717,7 @@ const NokDismantledMaterialForm = ({
                       ''
                     )}
                   </TableCell>
-                  <TableCell align="center" sx={{ borderRight: '1px solid gray' }}>
+                  <TableCell align="center" sx={{ borderRight: '1px solid gray', padding: 1 }}>
                     {material.isSelected ? (
                       <TextField
                         name="status"
@@ -692,7 +726,7 @@ const NokDismantledMaterialForm = ({
                             maxHeight: '15px',
                             padding: '5px',
                             textAlign: 'center',
-                            width: '100px',
+                            width: '100%',
                           },
                           backgroundColor:
                             material.materialStatus === MaterialStatus.OK
@@ -703,7 +737,6 @@ const NokDismantledMaterialForm = ({
                                   ? '#44bafc'
                                   : '#f93a00',
                           overflow: 'hidden',
-                          marginLeft: '-10px',
                         }}
                         select
                         value={material.materialStatus}

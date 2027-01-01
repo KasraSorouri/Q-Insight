@@ -89,15 +89,18 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
   };
 
   return (
-    <Paper elevation={5} sx={{ borderRadius: 3 }}>
+    <Paper elevation={5} sx={{ borderRadius: '10px 10px 10px 10px' }}>
       <Box
         sx={{
-          ...{
-            ...{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' },
-            borderColor: '#1976d270',
-            borderRadius: 3,
-          },
-          border: 'solid',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          bgcolor: '#1976d270',
+          borderColor: '#1976d270',
+          borderRadius: '10px 10px 0px 0px',
+          borderTop: 'solid',
+          borderRight: 'solid',
+          borderLeft: 'Solid',
         }}
       >
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
@@ -109,10 +112,17 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
       </Box>
       <form onSubmit={handleSubmit}>
         <Box
-          sx={{ ...{ ...{ display: 'flex', margin: 0 }, borderColor: '#1976d2', borderRadius: 3 }, border: 'solid' }}
+          sx={{
+            borderColor: '#1976d2',
+            borderRadius: '0px 0px 10px 10px',
+            borderRight: 'solid',
+            borderLeft: 'solid',
+            borderBottom: 'solid',
+            padding: 1,
+          }}
         >
-          <Grid container sx={{ flexDirection: 'column' }}>
-            <Grid container sx={{ flexDirection: 'row' }}>
+          <Grid container sx={{ flexDirection: 'column', padding: 1, gap: 1 }}>
+            <Grid container sx={{ flexDirection: 'row', gap: 1 }}>
               <TextField
                 label="First Name"
                 name="firstName"
@@ -121,7 +131,6 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
                 variant="outlined"
                 size="small"
                 required
-                sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
               />
               <TextField
                 label="Last Name"
@@ -131,10 +140,9 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
                 variant="outlined"
                 size="small"
                 required
-                sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
               />
             </Grid>
-            <Grid container sx={{ flexDirection: 'row' }}>
+            <Grid container sx={{ flexDirection: 'row', gap: 1 }}>
               <TextField
                 label="Username"
                 name="username"
@@ -143,7 +151,6 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
                 variant="outlined"
                 size="small"
                 required
-                sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
               />
               {showPasswordField ? (
                 <Box>
@@ -157,7 +164,6 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
                     variant="outlined"
                     size="small"
                     required
-                    sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
                   />
                   {formType === 'EDIT' ? (
                     <Button onClick={() => setShowPasswordFiled(false)} sx={{ margin: 1 }}>
@@ -182,7 +188,7 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
                 label="Active"
               />
             </Grid>
-            <Grid container sx={{ margin: 2 }}>
+            <Grid container>
               <Autocomplete
                 multiple
                 id="roles"
@@ -211,9 +217,7 @@ const UserForm = ({ userData, formType, submitHandler, displayUserForm, roleList
                   />
                 )}
               />
-            </Grid>
-            <Grid>
-              <Button type="submit" variant="contained" color="primary" sx={{ marginLeft: 2, marginBottom: 2 }}>
+              <Button type="submit" variant="contained" color="primary">
                 {submitTitle}
               </Button>
             </Grid>

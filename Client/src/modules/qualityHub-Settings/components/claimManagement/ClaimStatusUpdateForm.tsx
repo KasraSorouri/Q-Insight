@@ -1,15 +1,5 @@
 import React, { useState } from 'react';
-import {
-  TextField,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  SelectChangeEvent,
-  Button,
-  Grid,
-  Stack,
-} from '@mui/material';
+import { TextField, Select, MenuItem, FormControl, InputLabel, SelectChangeEvent, Button, Stack } from '@mui/material';
 import { Claim, ClaimStatus } from '../../../../types/QualityHubTypes';
 import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import dayjs, { Dayjs } from 'dayjs';
@@ -83,23 +73,15 @@ const ClaimStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
   };
 
   return (
-    <Grid container spacing={1} sx={{ ...{ margin: 1 }, flexDirection: 'row' }}>
-      <TextField
-        required
-        name="user"
-        label="User"
-        size="small"
-        sx={{ margin: 1 }}
-        value={formData.user}
-        onChange={handleInputChange}
-      />
+    <Stack direction={'row'} spacing={1} sx={{ marginTop: 2, gap: 1 }}>
+      <TextField required name="user" label="User" size="small" value={formData.user} onChange={handleInputChange} />
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DateTimePicker
           name="date"
           label="Date"
           value={formData.date}
           onChange={(newValue: Dayjs | null) => timeHandler(newValue)}
-          sx={{ marginLeft: 1, marginTop: 1, maxWidth: '150px', '& .MuiInputBase-root': { height: '40px' } }}
+          slotProps={{ textField: { size: 'small', sx: { width: '150px', minWidth: '150px' } } }}
           disableFuture
           format="YYYY.MM.DD"
           maxDate={dayjs(new Date())}
@@ -110,7 +92,6 @@ const ClaimStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
         name="referenceType"
         label="Reference Type"
         size="small"
-        sx={{ margin: 1 }}
         value={formData.referenceType}
         onChange={handleInputChange}
       />
@@ -118,7 +99,6 @@ const ClaimStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
         name="reference"
         label="Reference"
         size="small"
-        sx={{ margin: 1 }}
         value={formData.reference}
         onChange={handleInputChange}
       />
@@ -126,7 +106,7 @@ const ClaimStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
         name="description"
         label="Description"
         size="small"
-        sx={{ margin: 1, minWidth: '200px' }}
+        sx={{ width: '40%', minWidth: '200px' }}
         value={formData.description}
         onChange={handleInputChange}
       />
@@ -138,7 +118,7 @@ const ClaimStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
             value={formData.status}
             label="Status"
             size="small"
-            sx={{ margin: 1 }}
+            sx={{ height: '40px' }}
             onChange={handleSelectChange}
           >
             {statusOptions.map((option) => (
@@ -151,14 +131,14 @@ const ClaimStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
             variant="contained"
             color="primary"
             size="small"
-            sx={{ margin: 1, height: '40px' }}
+            sx={{ marginLeft: 2, height: '40px' }}
             onClick={updateStatus}
           >
             Update
           </Button>
         </Stack>
       </FormControl>
-    </Grid>
+    </Stack>
   );
 };
 

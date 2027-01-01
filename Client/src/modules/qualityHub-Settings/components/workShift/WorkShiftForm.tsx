@@ -68,43 +68,43 @@ const ShiftForm = ({ shiftData, formType, submitHandler, displayShiftForm }: Shi
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
-        <Button 
-        variant="contained" 
-         size="small"
-         onClick={() => displayShiftForm({ show: false, formType: 'ADD' })}
+        <Button
+          variant="contained"
+          size="small"
+          onClick={() => displayShiftForm({ show: false, formType: 'ADD' })}
           sx={{ marginRight: 1, bgcolor: '#398adb' }}
-         >
+        >
           close
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
         <Box sx={{ display: 'flex', margin: 2, padding: 1, flexDirection: 'row', alignItems: 'flex-start' }}>
-          <Stack  sx={{ flexDirection: 'row' }}>
-              <TextField
-                label="Shift Name"
-                name="shiftName"
-                value={formValues.shiftName}
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                variant="outlined"
-                size="small"
-                required
-                sx={{ ...{ marginLeft: 2, width: '50%' }, margin: 'dense' }}
-              />
-              <TextField
-                label="Shift Code"
-                name="shiftCode"
-                value={formValues.shiftCode}
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                variant="outlined"
-                size="small"
-                required
-                sx={{ ...{ marginLeft: 2, width: '30%' }, margin: 'dense' }}
-              />
-              <FormControlLabel
-                sx={{ marginLeft: 2 }}
-                control={<Checkbox checked={formValues.active} onChange={handleChange} name="active" color="primary" />}
-                label="Active"
-              />
+          <Stack sx={{ flexDirection: 'row' }}>
+            <TextField
+              label="Shift Name"
+              name="shiftName"
+              value={formValues.shiftName}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+              variant="outlined"
+              size="small"
+              required
+              sx={{ ...{ marginLeft: 2, width: '50%' }, margin: 'dense' }}
+            />
+            <TextField
+              label="Shift Code"
+              name="shiftCode"
+              value={formValues.shiftCode}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+              variant="outlined"
+              size="small"
+              required
+              sx={{ ...{ marginLeft: 2, width: '30%' }, margin: 'dense' }}
+            />
+            <FormControlLabel
+              sx={{ marginLeft: 2 }}
+              control={<Checkbox checked={formValues.active} onChange={handleChange} name="active" color="primary" />}
+              label="Active"
+            />
           </Stack>
           <Grid>
             <Button

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { TextField, Box, Typography, Button, Paper } from '@mui/material';
+import { TextField, Box, Typography, Button, Paper, Stack } from '@mui/material';
 import { NewRight, Right } from '../../../types/UserAuthTypes';
 
 interface FormData extends Right {}
@@ -50,21 +50,18 @@ const RightForm = ({ formType, rightData, submitHandler, displayRightForm }: Rig
   };
 
   return (
-    <Paper elevation={5} sx={{ borderRadius: 3, marginBottom: 1 }}>
+    <Paper elevation={5} sx={{ borderRadius: '10px 10px 10px 10px' }}>
       <Box
         sx={{
-          ...{
-            ...{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              margin: 0,
-              bgcolor: '#1976d270',
-            },
-            borderColor: '#1976d270',
-            borderRadius: 3,
-          },
-          border: 'solid',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          bgcolor: '#1976d270',
+          borderColor: '#1976d270',
+          borderRadius: '10px 10px 0px 0px',
+          borderTop: 'solid',
+          borderRight: 'solid',
+          borderLeft: 'Solid',
         }}
       >
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
@@ -77,37 +74,37 @@ const RightForm = ({ formType, rightData, submitHandler, displayRightForm }: Rig
       <form onSubmit={handleSubmit}>
         <Box
           sx={{
-            ...{
-              ...{ display: 'flex', flexDirection: 'row', alignItems: 'center' },
-              borderColor: '#1976d2',
-              borderRadius: 3,
-            },
-            border: 'solid',
+            borderColor: '#1976d2',
+            borderRadius: '0px 0px 10px 10px',
+            borderRight: 'solid',
+            borderLeft: 'solid',
+            borderBottom: 'solid',
+            padding: 1,
           }}
         >
-          <TextField
-            label="Right"
-            name="right"
-            value={formValues.right}
-            onChange={handleChange}
-            variant="outlined"
-            size="small"
-            required
-            sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
-          />
-          <TextField
-            label="Related Module"
-            name="relatedModule"
-            value={formValues.relatedModule}
-            onChange={handleChange}
-            variant="outlined"
-            size="small"
-            required
-            sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
-          />
-          <Button type="submit" variant="contained" color="primary" sx={{ marginLeft: 2 }}>
-            {submitTitle}
-          </Button>
+          <Stack direction={'row'} spacing={1}>
+            <TextField
+              label="Right"
+              name="right"
+              value={formValues.right}
+              onChange={handleChange}
+              variant="outlined"
+              size="small"
+              required
+            />
+            <TextField
+              label="Related Module"
+              name="relatedModule"
+              value={formValues.relatedModule}
+              onChange={handleChange}
+              variant="outlined"
+              size="small"
+              required
+            />
+            <Button type="submit" variant="contained" color="primary" sx={{ marginLeft: 2 }}>
+              {submitTitle}
+            </Button>
+          </Stack>
         </Box>
       </form>
     </Paper>

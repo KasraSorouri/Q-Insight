@@ -8,6 +8,7 @@ import {
   FormControlLabel,
   Grid,
   OutlinedTextFieldProps,
+  Paper,
   Radio,
   RadioGroup,
   Stack,
@@ -257,8 +258,8 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
   }
 
   return (
-    <Grid container sx={{ flexDirection: 'column', width: '100%' }}>
-      <Grid container spacing={1} sx={{ flexDirection: 'row', width: '100%' }}>
+    <Paper sx={{ flexDirection: 'column', width: '100%' }}>
+      <Grid container spacing={1} sx={{ flexDirection: 'row', width: '100%', gap: 2 }}>
         <Grid sx={{ background: '#9FEAF7' }} size={{ xs: 12 }}>
           <NOK_Info nokId={nokId} />
         </Grid>
@@ -395,8 +396,12 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
           </Stack>
         </Grid>
       </Grid>
-      <Grid container spacing={1} sx={{ marginTop: 1, flexDirection: 'row', width: '100%' }}>
-        <Grid size={{ xs: 12, xl: 5 }} sx={{ minWidth: 0 }}>
+      <Grid
+        container
+        spacing={1}
+        sx={{ alignItems: 'stretch', marginTop: '5px', maxHeight: '55vh', overflowX: 'hidden' }}
+      >
+        <Grid size={{ xs: 12, sm: 12, lg: 6 }}>
           <ReworkChooseList
             productId={nok.product.id}
             selectedReworks={formValues.reworkActions || []}
@@ -405,7 +410,7 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
             editable={true}
           />
         </Grid>
-        <Grid size={{ xs: 12, xl: 7 }} sx={{ minWidth: 0 }}>
+        <Grid size={{ xs: 12, sm: 12, lg: 6 }}>
           <NokDismantledMaterialForm
             affectedMaterials={affectedMaterials}
             nokDismantledMaterials={formValues.dismantledMaterials}
@@ -415,7 +420,7 @@ const NokReworkForm = ({ nokId, formType, removeNok }: NokFromProps) => {
           />
         </Grid>
       </Grid>
-    </Grid>
+    </Paper>
   );
 };
 

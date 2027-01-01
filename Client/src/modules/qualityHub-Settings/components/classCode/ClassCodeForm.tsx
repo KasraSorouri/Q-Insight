@@ -72,54 +72,54 @@ const ClassCodeForm = ({ classCodeData, formType, submitHandler, displayClassCod
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
-        <Button 
-        variant="contained" 
-        size="small" 
-        onClick={() => displayClassCodeForm({ show: false, formType: 'ADD' })}
-        sx={{ marginRight: 1, bgcolor: '#398adb' }}
+        <Button
+          variant="contained"
+          size="small"
+          onClick={() => displayClassCodeForm({ show: false, formType: 'ADD' })}
+          sx={{ marginRight: 1, bgcolor: '#398adb' }}
         >
           close
         </Button>
       </Box>
       <form onSubmit={handleSubmit}>
         <Box sx={{ display: 'flex', margin: 2, padding: 1, flexDirection: 'row', alignItems: 'flex-start' }}>
-            <Stack sx={{ flexDirection: 'row' }}>
-              <TextField
-                label="Class Name"
-                name="className"
-                value={formValues.className}
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                variant="outlined"
-                size="small"
-                required
-                sx={{ ...{ marginLeft: 2, width: '20%' }, margin: 'dense' }}
-              />
-              <TextField
-                label="Code"
-                name="classCode"
-                value={formValues.classCode}
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                variant="outlined"
-                size="small"
-                required
-                sx={{ ...{ marginLeft: 2, width: '10%' }, margin: 'dense' }}
-              />
-              <TextField
-                label="Description"
-                name="classDesc"
-                value={formValues.classDesc}
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                variant="outlined"
-                size="small"
-                required
-                sx={{ ...{ marginLeft: 2, width: '55%' }, margin: 'dense' }}
-              />
-              <FormControlLabel
-                sx={{ marginLeft: 2 }}
-                control={<Checkbox checked={formValues.active} onChange={handleChange} name="active" color="primary" />}
-                label="Active"
-              />
-            </Stack>
+          <Stack sx={{ flexDirection: 'row' }}>
+            <TextField
+              label="Class Name"
+              name="className"
+              value={formValues.className}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+              variant="outlined"
+              size="small"
+              required
+              sx={{ ...{ marginLeft: 2, width: '20%' }, margin: 'dense' }}
+            />
+            <TextField
+              label="Code"
+              name="classCode"
+              value={formValues.classCode}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+              variant="outlined"
+              size="small"
+              required
+              sx={{ ...{ marginLeft: 2, width: '10%' }, margin: 'dense' }}
+            />
+            <TextField
+              label="Description"
+              name="classDesc"
+              value={formValues.classDesc}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+              variant="outlined"
+              size="small"
+              required
+              sx={{ ...{ marginLeft: 2, width: '55%' }, margin: 'dense' }}
+            />
+            <FormControlLabel
+              sx={{ marginLeft: 2 }}
+              control={<Checkbox checked={formValues.active} onChange={handleChange} name="active" color="primary" />}
+              label="Active"
+            />
+          </Stack>
           <Grid>
             <Button
               type="submit"

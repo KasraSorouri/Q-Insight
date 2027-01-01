@@ -566,11 +566,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
       <Grid sx={{ marginLeft: 1 }}>
         <RCAs_Form nokId={nokId} formType={'ADD'} rcas={rcaList} updateRCA={handleUpdateRCA} />
       </Grid>
-      <Dialog
-        open={showReworkForm}
-        fullScreen
-        slotProps={{ paper: { sx: fullViewportDialogPaperSx } }}
-      >
+      <Dialog open={showReworkForm} fullScreen slotProps={{ paper: { sx: fullViewportDialogPaperSx } }}>
         <DialogTitle>
           Rework Form
           <IconButton
@@ -589,11 +585,7 @@ const NokAnalyseForm = ({ nokId, nokAnalyseData, formType, removeNok }: NokFromP
           <NokReworkForm nokId={nokId} formType={'ADD'} removeNok={() => removeNok(null)} />
         </DialogContent>
       </Dialog>
-      <Dialog
-        open={showCostForm}
-        fullScreen
-        slotProps={{ paper: { sx: fullViewportDialogPaperSx } }}
-      >
+      <Dialog open={showCostForm} fullScreen slotProps={{ paper: { sx: fullViewportDialogPaperSx } }}>
         <DialogTitle>
           Cost Form
           <IconButton

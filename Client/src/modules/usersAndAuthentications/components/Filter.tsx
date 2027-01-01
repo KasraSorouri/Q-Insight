@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { Box, Button, Grid, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Box, Button, Grid, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { FilterParamData } from '../../../types/UserAuthTypes';
 
 type FilterFormParams = {
@@ -21,8 +21,8 @@ const Filter = ({ HandleFilter }: FilterFormParams) => {
 
   const handleChange = (event: { target: { name: string; value: string }; preventDefault: () => void }) => {
     const { name, value } = event.target;
-    setFormValues(() => ({
-      ...formValues,
+    setFormValues((previousValues) => ({
+      ...previousValues,
       [name]: value,
     }));
   };
@@ -31,13 +31,45 @@ const Filter = ({ HandleFilter }: FilterFormParams) => {
     HandleFilter(formValues);
   }, [HandleFilter, formValues]);
 
+  const renderActiveFilter = (label: string, name: 'userActive' | 'roleActive', value: string) => (
+    <Box sx={{ flex: 1, minWidth: 0 }}>
+      <Typography variant="caption" sx={{ display: 'block', lineHeight: 1.2, mb: 0.5 }}>
+        {label}
+      </Typography>
+      <ToggleButtonGroup
+        value={value}
+        exclusive
+        onChange={(_event, newValue: string | null) => {
+          if (newValue !== null) {
+            setFormValues((previousValues) => ({ ...previousValues, [name]: newValue }));
+          }
+        }}
+        aria-label={label}
+        size="small"
+        sx={{ width: '100%', '& .MuiToggleButton-root': { flex: 1, minWidth: 0, px: 0.5, py: 0.25, fontSize: 11 } }}
+      >
+        <ToggleButton name={name} value="all">
+          All
+        </ToggleButton>
+        <ToggleButton name={name} value="yes">
+          Yes
+        </ToggleButton>
+        <ToggleButton name={name} value="no">
+          No
+        </ToggleButton>
+      </ToggleButtonGroup>
+    </Box>
+  );
+
+  const itemSize = { xs: 6, md: 4, lg: 2 } as const;
+
   return (
-    <Grid container sx={{ ...{ borderTopLeftRadius: 3, borderTopRightRadius: 3 }, bgcolor: '#1976d270' }}>
-      <Grid size={{ xs: 10 }}>
-        <Stack direction={'row'}>
-          <Typography variant="body1" sx={{ marginLeft: 1, marginTop: 2 }}>
-            filter{' '}
-          </Typography>
+    <Box sx={{ borderTopLeftRadius: 3, borderTopRightRadius: 3, p: 2, bgcolor: '#1976d270' }}>
+      <Grid container spacing={1}>
+        <Typography variant="body1" sx={{ mb: 1, marginTop: 1 }}>
+          Filter
+        </Typography>
+        <Grid size={itemSize}>
           <TextField
             label="Name"
             name="name"
@@ -45,8 +77,10 @@ const Filter = ({ HandleFilter }: FilterFormParams) => {
             onChange={handleChange}
             variant="outlined"
             size="small"
-            sx={{ ...{ marginLeft: 1 }, margin: 'dense' }}
+            fullWidth
           />
+        </Grid>
+        <Grid size={itemSize}>
           <TextField
             label="Username"
             name="username"
@@ -54,50 +88,10 @@ const Filter = ({ HandleFilter }: FilterFormParams) => {
             onChange={handleChange}
             variant="outlined"
             size="small"
-            sx={{ ...{ marginLeft: 1 }, margin: 'dense' }}
+            fullWidth
           />
-          <Box sx={{ alignContent: 'center', marginLeft: 1 }}>
-            <Stack direction={'column'}>
-              <Typography variant="caption" sx={{ marginLeft: 1, marginTop: 1 }}>
-                Active Users
-              </Typography>
-              <ToggleButtonGroup
-                value={formValues.userActive}
-                exclusive
-                //onChange={handleChange}
-                aria-label="Platform"
-                size="small"
-                sx={{ color: 'white' }}
-              >
-                <ToggleButton
-                  name="userActive"
-                  value="all"
-                  sx={{ maxHeight: 5, fontSize: 8 }}
-                  style={formValues.userActive === 'all' ? { color: 'white' } : { color: 'black' }}
-                >
-                  all
-                </ToggleButton>
-                <ToggleButton
-                  name="userActive"
-                  value="yes"
-                  sx={{ maxHeight: 5, fontSize: 8 }}
-                  style={formValues.userActive === 'yes' ? { color: 'white' } : { color: 'black' }}
-                >
-                  yes
-                </ToggleButton>
-                <ToggleButton
-                  name="userActive"
-                  value="no"
-                  sx={{ maxHeight: 5, fontSize: 8 }}
-                  style={formValues.userActive === 'no' ? { color: 'white' } : { color: 'black' }}
-                >
-                  no
-                </ToggleButton>
-              </ToggleButtonGroup>
-            </Stack>
-          </Box>
-        </Stack>
-        <Stack direction={'row'}>
+        </Grid>
+        <Grid size={itemSize}>
           <TextField
             label="Role"
             name="role"
@@ -105,8 +99,10 @@ const Filter = ({ HandleFilter }: FilterFormParams) => {
             onChange={handleChange}
             variant="outlined"
             size="small"
-            sx={{ ...{ marginLeft: 6 }, margin: 'dense' }}
+            fullWidth
           />
+        </Grid>
+        <Grid size={itemSize}>
           <TextField
             label="Right"
             name="right"
@@ -114,61 +110,22 @@ const Filter = ({ HandleFilter }: FilterFormParams) => {
             onChange={handleChange}
             variant="outlined"
             size="small"
-            sx={{ ...{ marginLeft: 1 }, margin: 'dense' }}
+            fullWidth
           />
-          <Box sx={{ alignContent: 'center', marginLeft: 1 }}>
-            <Stack direction={'column'}>
-              <Typography variant="caption" sx={{ marginLeft: 1, marginTop: 1 }}>
-                Active Roles
-              </Typography>
-              <ToggleButtonGroup
-                value={formValues.roleActive}
-                exclusive
-                //onChange={handleChange}
-                aria-label="Platform"
-                size="small"
-                sx={{ color: 'white' }}
-              >
-                <ToggleButton
-                  name="roleActive"
-                  value="all"
-                  sx={{ maxHeight: 5, fontSize: 8 }}
-                  style={formValues.roleActive === 'all' ? { color: 'white' } : { color: 'black' }}
-                >
-                  all
-                </ToggleButton>
-                <ToggleButton
-                  name="roleActive"
-                  value="yes"
-                  sx={{ maxHeight: 5, fontSize: 8 }}
-                  style={formValues.roleActive === 'yes' ? { color: 'white' } : { color: 'black' }}
-                >
-                  yes
-                </ToggleButton>
-                <ToggleButton
-                  name="roleActive"
-                  value="no"
-                  sx={{ maxHeight: 5, fontSize: 8 }}
-                  style={formValues.roleActive === 'no' ? { color: 'white' } : { color: 'black' }}
-                >
-                  no
-                </ToggleButton>
-              </ToggleButtonGroup>
-            </Stack>
+        </Grid>
+        <Grid size={itemSize}>
+          <Box sx={{ display: 'flex', gap: 1, width: '100%' }}>
+            {renderActiveFilter('Active Users', 'userActive', formValues.userActive)}
+            {renderActiveFilter('Active Roles', 'roleActive', formValues.roleActive)}
           </Box>
-        </Stack>
+        </Grid>
+        <Grid size={1}>
+          <Button variant="contained" size="small" onClick={() => setFormValues(initialValue)} sx={{ margin: 1 }}>
+            Reset
+          </Button>
+        </Grid>
       </Grid>
-      <Grid size={{ xs: 2 }}>
-        <Button
-          variant="contained"
-          size="small"
-          onClick={() => setFormValues(initialValue)}
-          sx={{ marginTop: 1.5, marginLeft: 5 }}
-        >
-          reset
-        </Button>
-      </Grid>
-    </Grid>
+    </Box>
   );
 };
 

@@ -10,6 +10,7 @@ import {
   Paper,
   Autocomplete,
   Grid,
+  Stack,
 } from '@mui/material';
 
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
@@ -80,21 +81,18 @@ const RoleForm = ({ formType, roleData, submitHandler, displayRoleForm, rightLis
   };
 
   return (
-    <Paper elevation={5} sx={{ borderRadius: 3, marginBottom: 1 }}>
+    <Paper elevation={5} sx={{ borderRadius: '10px 10px 10px 10px' }}>
       <Box
         sx={{
-          ...{
-            ...{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              margin: 0,
-              bgcolor: '#1976d270',
-            },
-            borderColor: '#1976d270',
-            borderRadius: 3,
-          },
-          border: 'solid',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          bgcolor: '#1976d270',
+          borderColor: '#1976d270',
+          borderRadius: '10px 10px 0px 0px',
+          borderTop: 'solid',
+          borderRight: 'solid',
+          borderLeft: 'Solid',
         }}
       >
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
@@ -107,77 +105,66 @@ const RoleForm = ({ formType, roleData, submitHandler, displayRoleForm, rightLis
       <form onSubmit={handleSubmit}>
         <Box
           sx={{
-            ...{
-              ...{ display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly' },
-              borderColor: '#1976d2',
-              borderRadius: 3,
-            },
-            border: 'solid',
+            borderColor: '#1976d2',
+            borderRadius: '0px 0px 10px 10px',
+            borderRight: 'solid',
+            borderLeft: 'solid',
+            borderBottom: 'solid',
+            padding: 1,
           }}
         >
-          <Grid container sx={{ flexDirection: 'column' }}>
-            <Grid container sx={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Grid>
-                <TextField
-                  label="Role"
-                  name="roleName"
-                  value={formValues.roleName}
-                  onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
-                  variant="outlined"
-                  size="small"
-                  required
-                  sx={{ ...{ marginLeft: 2 }, margin: 'dense' }}
-                />
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      sx={{ marginLeft: 2 }}
-                      checked={formValues.active}
-                      onChange={handleChange}
-                      name="active"
-                      color="primary"
-                    />
-                  }
-                  label="Active"
-                />
-              </Grid>
-              <Grid>
-                <Autocomplete
-                  sx={{ marginLeft: 2, marginTop: 1 }}
-                  multiple
-                  id="rights"
-                  options={rightList}
-                  disableCloseOnSelect
-                  value={formValues.rights}
-                  onChange={handleRightChange}
-                  getOptionLabel={(option) => option.right}
-                  isOptionEqualToValue={(option, value) => option.id === value.id}
-                  renderOption={(props, option, { selected }) => {
-                    return (
-                      <li {...props}>
-                        <Checkbox icon={icon} checkedIcon={checkedIcon} style={{ marginRight: 8 }} checked={selected} />
-                        {option.right}
-                      </li>
-                    );
-                  }}
-                  style={{ width: 500 }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      label="Rights"
-                      placeholder="Add right"
-                      size="small"
-                      sx={{ maxWidth: '250px', marginBottom: 1 }}
-                    />
-                  )}
-                />
-              </Grid>
-            </Grid>
-            <Grid container>
-              <Button type="submit" variant="contained" color="primary" sx={{ marginLeft: 2, marginBottom: 2 }}>
+          <Grid container sx={{ padding: 1, gap: 1 }}>
+            <Stack direction={'row'} sx={{ gap: 1 }}>
+              <TextField
+                label="Role"
+                name="roleName"
+                value={formValues.roleName}
+                onChange={(event: React.ChangeEvent<HTMLInputElement>) => handleChange(event)}
+                variant="outlined"
+                size="small"
+                required
+              />
+              <FormControlLabel
+                sx={{ alignSelf: 'flex-start' }}
+                control={
+                  <Checkbox
+                    sx={{ marginLeft: 2 }}
+                    checked={formValues.active}
+                    onChange={handleChange}
+                    name="active"
+                    color="primary"
+                  />
+                }
+                label="Active"
+              />
+            </Stack>
+            <Stack direction={'row'} sx={{ width: '100%', gap: 1 }}>
+              <Autocomplete
+                multiple
+                id="rights"
+                sx={{ width: '80%' }}
+                options={rightList}
+                disableCloseOnSelect
+                value={formValues.rights}
+                onChange={handleRightChange}
+                getOptionLabel={(option) => option.right}
+                isOptionEqualToValue={(option, value) => option.id === value.id}
+                renderOption={(props, option, { selected }) => {
+                  return (
+                    <li {...props}>
+                      <Checkbox icon={icon} checkedIcon={checkedIcon} style={{ marginRight: 8 }} checked={selected} />
+                      {option.right}
+                    </li>
+                  );
+                }}
+                renderInput={(params) => (
+                  <TextField {...params} label="Rights" placeholder="Add right" size="small" sx={{ marginBottom: 1 }} />
+                )}
+              />
+              <Button type="submit" variant="contained" color="primary" size="small" sx={{ height: '50px' }}>
                 {submitTitle}
               </Button>
-            </Grid>
+            </Stack>
           </Grid>
         </Box>
       </form>

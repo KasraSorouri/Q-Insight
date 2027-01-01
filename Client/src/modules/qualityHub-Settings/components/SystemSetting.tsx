@@ -40,13 +40,20 @@ const SystemSetting = () => {
         <Grid
           container
           color="white"
-          sx={{ bgcolor: '#1976D2', display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center', flexDirection: 'row' }}
+          sx={{
+            bgcolor: '#1976D2',
+            display: 'flex',
+            width: '100%',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexDirection: 'row',
+          }}
         >
           <Typography sx={{ margin: 1 }}>SYSTEM SETTINGS</Typography>
           <Button
             onClick={() => navigate('/quality-setting')}
             variant="contained"
-            sx={{ height: '35px', marginRight: 1, ml: 'auto', bgcolor:'#398adb'}}
+            sx={{ height: '35px', marginRight: 1, ml: 'auto', bgcolor: '#398adb' }}
           >
             close
           </Button>

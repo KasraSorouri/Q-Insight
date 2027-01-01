@@ -100,11 +100,11 @@ const ReworkChooseList = ({
       maxWidth: '25px',
       borderRight: true,
     },
-    { id: 'nokCode', lable: 'NOK Code', width: '12%', minWidth: '13px', maxWidth: '40px', borderRight: true },
+    { id: 'nokCode', lable: 'NOK Code', width: '10%', minWidth: '13px', maxWidth: '35px', borderRight: true },
     { id: 'station', lable: 'Station', width: '20%', minWidth: '15px', maxWidth: '30px', borderRight: true },
     { id: 'order', lable: 'order', width: '7%', minWidth: '20px', maxWidth: '30px', borderRight: true },
-    { id: 'creationDate', lable: 'Creation Date', width: '10%', minWidth: '10px', maxWidth: '30px', borderRight: true },
-    { id: 'active', lable: 'Active', width: '20px', maxWidth: '35px' },
+    { id: 'creationDate', lable: 'Creation Date', width: '12%', minWidth: '10px', maxWidth: '30px', borderRight: true },
+    { id: 'active', lable: 'Active', width: '20px', maxWidth: '35px', vertical: true },
   ];
 
   const EnhancedTableHead: React.FC<EnhancedTableHeadProps> = ({ order, orderBy, onRequestSort }) => {
@@ -122,7 +122,6 @@ const ReworkChooseList = ({
               backgroundColor: '#1976d2',
               color: 'white',
               width: '40px',
-              padding: '0px',
               borderRight: '1px solid white',
             }}
           />
@@ -131,14 +130,13 @@ const ReworkChooseList = ({
               key={column.id}
               align="center"
               sx={{
-                width: column.width ? column.width : undefined,
+                width: column.width ?? undefined,
                 minWidth: column.minWidth,
-                maxWidth: column.maxWidth ? column.maxWidth : undefined,
                 padding: '5px',
                 backgroundColor: '#1976d2',
                 color: 'white',
                 borderRight: column.borderRight ? '1px solid white' : undefined,
-                whiteSpace: 'wrap',
+                verticalAlign: 'middle',
               }}
               sortDirection={orderBy === column.id ? order : false}
             >
@@ -146,12 +144,51 @@ const ReworkChooseList = ({
                 active={orderBy === column.id}
                 direction={orderBy === column.id ? order : 'asc'}
                 onClick={createSortHandler(column.id)}
-                sx={{ padding: 0, margin: 0, display: 'contents', alignItems: 'center' }}
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  width: '100%',
+                  height: '100%',
+                  color: 'white',
+                  '&.Mui-active': { color: 'white' },
+                  '& .MuiTableSortLabel-icon': {
+                    color: 'rgba(255, 255, 255, 0.7) !important',
+                    flexShrink: 0,
+                    margin: column.vertical ? '0 0 0 0' : '0 0 0 0',
+                  },
+                  marginLeft: 1,
+                }}
               >
                 {orderBy === column.id ? (
                   <Box sx={visuallyHidden}>{order === 'desc' ? 'sorted descending' : 'sorted ascending'}</Box>
                 ) : null}
-                {column.lable}
+
+                <Box
+                  component="span"
+                  sx={{
+                    display: 'inline-flex',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    textAlign: 'center',
+                    ...(column.vertical
+                      ? {
+                          writingMode: 'vertical-rl',
+                          textOrientation: 'mixed',
+                          whiteSpace: 'normal',
+                          overflowWrap: 'anywhere',
+                          wordBreak: 'break-word',
+                          maxHeight: '70px',
+                          lineHeight: 1.15,
+                        }
+                      : {
+                          whiteSpace: 'normal',
+                          overflowWrap: 'break-word',
+                        }),
+                  }}
+                >
+                  {column.lable}
+                </Box>
               </TableSortLabel>
             </TableCell>
           ))}

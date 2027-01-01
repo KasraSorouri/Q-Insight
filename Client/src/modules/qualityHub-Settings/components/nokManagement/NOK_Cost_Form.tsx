@@ -201,7 +201,9 @@ const NokCostForm = ({ nokId, readonly }: NokCostProps) => {
           slotProps={{ input: { readOnly: true } }}
         />
       </Box>
-      <TableContainer sx={{ maxHeight: '550px', width: '100%', maxWidth: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
+      <TableContainer
+        sx={{ maxHeight: '550px', width: '100%', maxWidth: '100%', overflowY: 'auto', overflowX: 'hidden' }}
+      >
         <Table
           stickyHeader
           aria-label="sticky table"

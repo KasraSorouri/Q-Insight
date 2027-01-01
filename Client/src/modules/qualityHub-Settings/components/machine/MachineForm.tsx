@@ -112,9 +112,9 @@ const MachineForm = ({ machineData, formType, submitHandler, displayMachineForm 
         <Typography variant="h6" sx={{ marginLeft: 2 }}>
           {formTitle}
         </Typography>
-        <Button 
-          variant="contained" 
-          size="small" 
+        <Button
+          variant="contained"
+          size="small"
           onClick={() => displayMachineForm({ show: false, formType: 'ADD' })}
           sx={{ marginRight: 1, bgcolor: '#398adb' }}
         >

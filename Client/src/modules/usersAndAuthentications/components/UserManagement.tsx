@@ -260,34 +260,52 @@ const UserManagement = () => {
   return (
     <Paper
       sx={{
+        marginTop: 1,
         border: 'solid',
         borderRadius: 2,
         borderColor: '#1976d270',
-        width: '100%',
-        marginTop: 1,
-        marginRight: '2px',
-        height: '98%',
+        width: '99.7%',
+        height: '88vh',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
       }}
     >
       <Box
         sx={{
-          ...{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', bgcolor: '#1976d270' },
+          ...{
+            ...{ flexShrink: 0 },
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            bgcolor: '#1976d270',
+          },
           borderRadius: 2,
         }}
       >
         <Grid
           container
-          color={'white'}
-          sx={{ bgcolor: '#1976d2d9', justifyContent: 'space-between', flexDirection: 'row' }}
+          sx={{
+            bgcolor: '#1976D2',
+            display: 'flex',
+            width: '100%',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexDirection: 'row',
+          }}
         >
           <Typography sx={{ margin: 1 }}>USER CONFIGURATION</Typography>
-          <Button onClick={() => navigate('/config')} size="small">
+          <Button
+            onClick={() => navigate('/')}
+            variant="contained"
+            sx={{ height: '35px', marginRight: 1, ml: 'auto', bgcolor: '#398adb' }}
+          >
             close
           </Button>
         </Grid>
       </Box>
       <Grid container spacing={1}>
-        <Grid size={{ xs: 7 }}>
+        <Grid size={{ xs: 12, md: 7, xl: 7 }}>
           <Paper>
             <Filter HandleFilter={handleFilter} />
             <Grid container spacing={1}>
@@ -331,33 +349,35 @@ const UserManagement = () => {
             </Grid>
           </Paper>
         </Grid>
-        <Grid size={{ xs: 5 }}>
-          {showRoleForm.show && (
-            <RoleForm
-              roleData={selectedRole}
-              displayRoleForm={setShowRoleForm}
-              submitHandler={handleRoleFormSubmit}
-              rightList={rightResults.data ? rightResults.data : []}
-              formType={showRoleForm.formType}
-            />
-          )}
-          {showRightForm.show && (
-            <RightForm
-              rightData={selectedRight}
-              displayRightForm={setShowRightForm}
-              submitHandler={handleRightFormSubmit}
-              formType={showRightForm.formType}
-            />
-          )}
-          {showUserForm.show && (
-            <UserForm
-              userData={selectedUser}
-              formType={showUserForm.formType}
-              submitHandler={handleUserFormSubmit}
-              displayUserForm={setShowUserForm}
-              roleList={roleResults.data ? roleResults.data?.filter((role) => role.active) : []}
-            />
-          )}
+        <Grid size={{ xl: 5, md: 5, xs: 12 }}>
+          <Stack direction={'column'} spacing={0.5}>
+            {showRoleForm.show && (
+              <RoleForm
+                roleData={selectedRole}
+                displayRoleForm={setShowRoleForm}
+                submitHandler={handleRoleFormSubmit}
+                rightList={rightResults.data ? rightResults.data : []}
+                formType={showRoleForm.formType}
+              />
+            )}
+            {showRightForm.show && (
+              <RightForm
+                rightData={selectedRight}
+                displayRightForm={setShowRightForm}
+                submitHandler={handleRightFormSubmit}
+                formType={showRightForm.formType}
+              />
+            )}
+            {showUserForm.show && (
+              <UserForm
+                userData={selectedUser}
+                formType={showUserForm.formType}
+                submitHandler={handleUserFormSubmit}
+                displayUserForm={setShowUserForm}
+                roleList={roleResults.data ? roleResults.data?.filter((role) => role.active) : []}
+              />
+            )}
+          </Stack>
         </Grid>
       </Grid>
     </Paper>

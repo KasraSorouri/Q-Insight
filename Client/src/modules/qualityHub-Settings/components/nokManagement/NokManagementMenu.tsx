@@ -33,7 +33,7 @@ const HomePageSubMenu = () => {
         flexGrow: 1,
       }}
     >
-      <Stack direction={'row'} sx={{ width: '100%', flexDirection: 'row', AlignItems: 'stretch', height: '100%'}}>
+      <Stack direction={'row'} sx={{ width: '100%', flexDirection: 'row', AlignItems: 'stretch', height: '100%' }}>
         <Grid
           color={'white'}
           sx={{ minWidth: '200px', bgcolor: '#E5E7E9', flexDirection: 'column', borderColor: '#1976d270' }}

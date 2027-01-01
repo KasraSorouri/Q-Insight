@@ -1,15 +1,5 @@
 import React, { useState } from 'react';
-import {
-  TextField,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  SelectChangeEvent,
-  Button,
-  Grid,
-  Stack,
-} from '@mui/material';
+import { TextField, Select, MenuItem, FormControl, InputLabel, SelectChangeEvent, Button, Stack } from '@mui/material';
 import { IQCData, MaterialStatus } from '../../../../types/QualityHubTypes';
 import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import dayjs, { Dayjs } from 'dayjs';
@@ -80,7 +70,7 @@ const MaterialStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
   };
 
   return (
-    <Grid container spacing={1} sx={{ ...{ margin: 1 }, flexDirection: 'row' }}>
+    <Stack direction={'row'} spacing={1} sx={{ ...{ margin: 2 }, flexDirection: 'row' }}>
       <TextField
         required
         name="user"
@@ -96,7 +86,7 @@ const MaterialStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
           label="Date"
           value={formData.date}
           onChange={(newValue: Dayjs | null) => timeHandler(newValue)}
-          sx={{ marginLeft: 1, marginTop: 1, maxWidth: '150px', '& .MuiInputBase-root': { height: '40px' } }}
+          slotProps={{ textField: { size: 'small', sx: { margin: 1, width: '150px' } } }}
           disableFuture
           format="YYYY.MM.DD"
           maxDate={dayjs(new Date())}
@@ -115,7 +105,7 @@ const MaterialStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
         name="description"
         label="Description"
         size="small"
-        sx={{ margin: 1, minWidth: '200px' }}
+        sx={{ margin: 1, minWidth: '200px', width: '50%' }}
         value={formData.description}
         onChange={handleInputChange}
       />
@@ -127,7 +117,7 @@ const MaterialStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
             value={formData.status}
             label="Status"
             size="small"
-            sx={{ margin: 1 }}
+            sx={{ margin: 0 }}
             onChange={handleSelectChange}
           >
             {statusOptions.map((option) => (
@@ -140,14 +130,14 @@ const MaterialStatusUpdateForm = ({ materialId, onSubmit }: FormProps) => {
             variant="contained"
             color="primary"
             size="small"
-            sx={{ margin: 1, height: '40px' }}
+            sx={{ height: '40px', marginLeft: 1 }}
             onClick={updateStatus}
           >
             Update
           </Button>
         </Stack>
       </FormControl>
-    </Grid>
+    </Stack>
   );
 };
 
